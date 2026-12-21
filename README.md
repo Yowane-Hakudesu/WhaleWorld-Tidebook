@@ -1,4 +1,4 @@
-![Whale World · 潮汐手账｜和溟月一起，过海边小镇的日子。](images/cover.png)
+![Whale World · 潮汐手账🐋｜和溟月一起，过海边小镇的日子。](images/cover.png)
 
 <p align="center">
   <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.7/WhaleWorld-1.3.7.apk">下载安卓版 v1.3.7 · 39.2 MiB</a></strong>
@@ -10,6 +10,8 @@
 **Whale World · 潮汐手账** 是一款竖屏 2D 安卓生活游戏。你可以带着溟月走遍小镇，也可以点「自己逛」，看她追海鸥、赴朋友的约，或在下雨的时候找人共伞。
 
 小镇跟着手机过早晚，天气和潮汐各有自己的节奏。出门前看一眼右上角的时钟，说不定今天正适合赶海。
+
+由GPT-6.3 Astra 辅助制作
 
 ## v1.3.7 · 潮边来客
 
