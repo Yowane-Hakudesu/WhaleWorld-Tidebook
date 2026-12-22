@@ -1,9 +1,9 @@
 ![Whale World · 潮汐手账🐋｜和溟月一起，过海边小镇的日子。](images/cover.png)
 
 <p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.7/WhaleWorld-1.3.7.apk">下载安卓版 v1.3.7 · 39.2 MiB</a></strong>
+  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.8/WhaleWorld-1.3.8.apk">下载安卓版 v1.3.8 · 41.3 MiB</a></strong>
  　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest">最新发布</a>
- 　·　<a href="#版本档案">全部 11 个版本</a>
+ 　·　<a href="#版本档案">全部 12 个版本</a>
  　·　<a href="SHA256SUMS">文件校验</a>
 </p>
 
@@ -13,19 +13,20 @@
 
 由GPT-6.3 Astra 辅助制作
 
-## v1.3.7 · 潮边来客
+## v1.3.8 · 她们也有生活
 
-靠岸的船上，有人双手捧着碗，有人索性把银盆扣在头上。点开左上角头像，选「海岸旅人」，就能知道她们叫什么、从哪里来。
+露露把一枚四叶草夹进了书里。带块点心去她的花房，听她讲讲这枚书签的来历吧。
 
 <p align="center">
-  <img width="30%" alt="溟月在广场遇见两位旅人" src="images/1.3.7.png">
-  <img width="30%" alt="抱碗和顶碗两种造型的动作册" src="images/poses.png">
-  <img width="30%" alt="地面晃动时溟月的反应" src="images/shake.png">
+  <img width="30%" alt="潮汐手账里八位街坊的近况和串门入口" src="images/1.3.8.png">
+  <img width="30%" alt="在花房与露露分享点心" src="images/visit138.png">
+  <img width="30%" alt="旅人受惊后与玩家交谈" src="images/chat138.png">
 </p>
 
-- **在街上相遇**　每隔 5 至 8 分钟，镇上会来 1 至 3 位讨饭的旅人。你可以分给她们海莓、蛋糕或热汤。有人会帮忙，有人会走开，还有人会推搡她们。
-- **在岸边重读往事**　旅人的寿命随机为 10 秒至 30 分钟。食物能让她开心，寿命仍按原定时间计算。离世后，她会随浪浮在附近的海面。点她就能看到生平，曾照顾她的居民也会偶尔提起她。
-- **街坊互助**　手机连续晃动时，附近的角色可能跌倒，站稳的人会试着去扶她。打开「设置 → 体验一次晃动」也能看到反应，传感器可以单独关闭。
+- **去朋友家串门**　点「委托 → 潮汐手账 → 街坊」，查看八位居民的日常、积蓄和朋友关系。带上海莓或蛋糕，聊天时选「分点心」。街坊偶遇时，走近也能加入聊天。
+- **陪溟月完成心愿**　点她头上的小气泡，或在手账里看她接下来想做什么。日记取材于当天经历，最近 30 篇存在本机，珍藏的片段可以长期保留。
+- **听旅人讲故事**　点旅人选「聊天」，问问她从哪儿来。长按约半秒可以抱起她，轻放、反复拉扯和猛甩会引起不同反应。新旅人寿命为 65 秒至 30 分钟。离世后会漂向外海，约半小时后淡出地图，生平仍可在名册中查到。溟月在岸边和水里看到她们时，会有不同的感想。
+- **直接回答资料问题**　沫沫会回答自己的性别。常见的职业、住处和爱好问题也可以直接查角色资料，不消耗在线额度。
 
 ## 第一次到鲸鱼镇
 
@@ -49,7 +50,7 @@
 基本游玩和本地对白无需填写密钥。想使用在线聊天，可在「设置 → 配置 DeepSeek」填写自己的服务信息并测试连接。请勿在公开反馈中粘贴密钥。
 
 - 在线对话会向你选择的服务发送当前角色的近期对话、相关记忆和游戏状态。模型服务可能收费。
-- 开启在线自主规划后，前台自动请求每天最多 60 次，间隔至少两分钟。手动聊天单独计算。退到后台后不会发起新的自主规划请求。
+- 开启在线自主规划后，前台自动请求每天最多 60 次，间隔至少两分钟。自动夜眠时可把当天几条事件交给在线服务挑选，计入相同额度。手动聊天单独计算。退到后台后不会发起新的自主规划请求。
 - 存档与旅人名册保存在当前设备。已安装旧版时请直接覆盖更新。卸载或清除应用数据会移除本地存档。
 
 </details>
@@ -60,6 +61,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.3.8](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.8) | 她们也有生活 | [APK · 41.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.8/WhaleWorld-1.3.8.apk) |
 | [v1.3.7](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.7) | 潮边来客 | [APK · 39.2 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.7/WhaleWorld-1.3.7.apk) |
 | [v1.3.6](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.6) | 微光归途 | [APK · 37.5 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.6/WhaleWorld-1.3.6.apk) |
 | [v1.3.5](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.5) | 赶海日 | [APK · 35.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.5/WhaleWorld-1.3.5.apk) |
