@@ -1,9 +1,9 @@
 ![Whale World · 潮汐手账🐋｜和溟月一起，过海边小镇的日子。](images/cover.png)
 
 <p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.9/WhaleWorld-1.3.9.apk">🐋 下载安卓版 v1.3.9 · 43.8 MiB</a></strong>
+  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.10/WhaleWorld-1.3.10.apk">🐋 下载安卓版 v1.3.10 · 44.7 MiB</a></strong>
   　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest">更新手记</a>
-  　·　<a href="#archive">全部 13 个版本</a>
+  　·　<a href="#archive">全部 14 个版本</a>
   　·　<a href="SHA256SUMS">文件校验</a>
 </p>
 
@@ -39,11 +39,11 @@
 
 <p align="center">
   <img width="30%" src="images/1.3.9.png" alt="旅人在海边溅起水花">
-  <img width="30%" src="images/journal.png" alt="手账里记下的一天">
+  <img width="30%" src="images/1.3.10.png" alt="海岸追忆里的海花与街坊留言">
   <img width="30%" src="images/wisp.png" alt="小幽灵遇见旧日回忆">
 </p>
 
-- **听旅人的故事**　点捧碗或顶盆的旅人，问问她从哪里来，分她一点食物。落水后她会游向岸边，长按约半秒也能把她拖回陆地。轻轻放下，猛烈摔落可能致命。名册只显示还在岛上的旅人。
+- **听旅人的故事**　点捧碗或顶盆的旅人，问问她从哪里来，分她一点食物。落水后她会游向岸边，长按约半秒也能把她拖回陆地。打开「委托 → 海岸旅人」翻阅生平。曾经遇见的旅人离世后，还能在「海岸追忆」放一朵海花，听街坊讲她们的故事。
 - **留下一页日记**　手账里有溟月的心愿、街坊的近况和当天的见闻。每天的日记取材于真实游戏经历，保留最近 30 页。喜欢的片段可以单独珍藏。
 - **照顾溟月**　点状态栏看看饱食、生命和心情。深水会消耗体力，长按可以捞起她。离线也会计时，记得先上岸、处理伤势。变成小幽灵后，找能听见她的朋友，再去灯塔点亮归航灯。
 
@@ -66,6 +66,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.3.10](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.10) | 海岸追忆 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.10/WhaleWorld-1.3.10.apk) |
 | [v1.3.9](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.9) | 顺着潮汐过一天 | [APK · 43.8 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.9/WhaleWorld-1.3.9.apk) |
 | [v1.3.8](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.8) | 她们也有生活 | [APK · 41.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.8/WhaleWorld-1.3.8.apk) |
 | [v1.3.7](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.7) | 潮边来客 | [APK · 39.2 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.7/WhaleWorld-1.3.7.apk) |
