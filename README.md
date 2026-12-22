@@ -1,66 +1,72 @@
 ![Whale World · 潮汐手账🐋｜和溟月一起，过海边小镇的日子。](images/cover.png)
 
 <p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.8/WhaleWorld-1.3.8.apk">下载安卓版 v1.3.8 · 41.3 MiB</a></strong>
- 　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest">最新发布</a>
- 　·　<a href="#版本档案">全部 12 个版本</a>
- 　·　<a href="SHA256SUMS">文件校验</a>
+  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.9/WhaleWorld-1.3.9.apk">🐋 下载安卓版 v1.3.9 · 43.8 MiB</a></strong>
+  　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest">更新手记</a>
+  　·　<a href="#archive">全部 13 个版本</a>
+  　·　<a href="SHA256SUMS">文件校验</a>
 </p>
 
-**Whale World · 潮汐手账** 是一款竖屏 2D 安卓生活游戏。你可以带着溟月走遍小镇，也可以点「自己逛」，看她追海鸥、赴朋友的约，或在下雨的时候找人共伞。
-
-小镇跟着手机过早晚，天气和潮汐各有自己的节奏。出门前看一眼右上角的时钟，说不定今天正适合赶海。
+**Whale World · 潮汐手账** 是一款竖屏 2D 安卓海岛生活游戏。清早去月牙海滩等退潮，午后带块蛋糕去花房串门。到了夜里，翻开溟月的手账，看看她记住了今天的哪件小事。
 
 由GPT-6.3 Astra 辅助制作
 
-## v1.3.8 · 她们也有生活
-
-露露把一枚四叶草夹进了书里。带块点心去她的花房，听她讲讲这枚书签的来历吧。
+## 🐚 第一次来鲸鱼镇
 
 <p align="center">
-  <img width="30%" alt="潮汐手账里八位街坊的近况和串门入口" src="images/1.3.8.png">
-  <img width="30%" alt="在花房与露露分享点心" src="images/visit138.png">
-  <img width="30%" alt="旅人受惊后与玩家交谈" src="images/chat138.png">
+  <img width="30%" src="images/shore.png" alt="月牙海滩边的溟月">
+  <img width="30%" src="images/1.3.5.png" alt="海风杂货铺的赶集商品">
+  <img width="30%" src="images/1.3.6.png" alt="雨天在喷泉边共伞">
 </p>
 
-- **去朋友家串门**　点「委托 → 潮汐手账 → 街坊」，查看八位居民的日常、积蓄和朋友关系。带上海莓或蛋糕，聊天时选「分点心」。街坊偶遇时，走近也能加入聊天。
-- **陪溟月完成心愿**　点她头上的小气泡，或在手账里看她接下来想做什么。日记取材于当天经历，最近 30 篇存在本机，珍藏的片段可以长期保留。
-- **听旅人讲故事**　点旅人选「聊天」，问问她从哪儿来。长按约半秒可以抱起她，轻放、反复拉扯和猛甩会引起不同反应。新旅人寿命为 65 秒至 30 分钟。离世后会漂向外海，约半小时后淡出地图，生平仍可在名册中查到。溟月在岸边和水里看到她们时，会有不同的感想。
-- **直接回答资料问题**　沫沫会回答自己的性别。常见的职业、住处和爱好问题也可以直接查角色资料，不消耗在线额度。
+- **沿着小路走走**　点地面让溟月绕开树木和房屋。双指缩放，拖动地图看远处。想跨岛就去海鸥站，找不到路时点「去哪儿」。
+- **看潮汐，赶一场集**　退潮时去海滩找珍珠、海玻璃和漂流瓶。点贝壳币翻图鉴、看背包。赶集的价格和库存每半小时变化一次。
+- **赚到第一笔贝壳币**　去茶屋帮工、去牧舍喂羊，或在码头钓鱼。攒够材料可以烤派、做饰品，记得去「委托」领奖励。
 
-## 第一次到鲸鱼镇
+## 🌿 今天让溟月带路
 
 <p align="center">
-  <img width="30%" alt="雨天在喷泉边和露露共伞" src="images/1.3.6.png">
-  <img width="30%" alt="海风杂货铺的商品与赶集价格" src="images/1.3.5.png">
-  <img width="30%" alt="小幽灵在海莓牧场遇见旧日回忆" src="images/wisp.png">
+  <img width="30%" src="images/tempo.png" alt="自己逛时溟月当下的节奏和想法">
+  <img width="30%" src="images/street.png" alt="在广场遇见聊天的街坊">
+  <img width="30%" src="images/visit138.png" alt="去露露的花房分享点心">
 </p>
 
-| 想做什么 | 从这里开始 |
-| --- | --- |
-| 逛街和赶海 | 点地面自动绕路，双指缩放。点「去哪儿」找海滩，退潮时捡珍珠和漂流瓶。 |
-| 认识八位居民 | 点人物聊天。去海莓田问雪今天忙什么，再去灯塔问问汐。 |
-| 让溟月自己生活 | 点「自己逛」，在设置里选「陪我发呆」或「好奇探索」。想接手时点地面。 |
-| 照顾溟月 | 点状态栏查看生命、饱食和心情。离线也会计时，记得留意饥饿、重伤和深水。 |
-| 陪小幽灵回家 | 找一位能听见她的朋友，再去灯塔点灯。这条路线不花贝壳币。 |
+点 **「自己逛」**，溟月会看看心情、体力、天气和心愿，决定陪你发呆、悠闲散步、计划出门，还是跟着海鸥探索小路。设置里能看她正在想什么。点地面或「接手」就能重新带路。
+
+八位街坊各有住处、工作和爱好。点人物聊天，路过街谈时也能凑过去接话。打开 **「委托 → 潮汐手账 → 街坊」**，看看谁最近有空，去她家坐坐。带了蛋糕或海莓，别忘了「分点心」。
+
+## 🌊 海岸上的相遇
+
+<p align="center">
+  <img width="30%" src="images/1.3.9.png" alt="旅人在海边溅起水花">
+  <img width="30%" src="images/journal.png" alt="手账里记下的一天">
+  <img width="30%" src="images/wisp.png" alt="小幽灵遇见旧日回忆">
+</p>
+
+- **听旅人的故事**　点捧碗或顶盆的旅人，问问她从哪里来，分她一点食物。落水后她会游向岸边，长按约半秒也能把她拖回陆地。轻轻放下，猛烈摔落可能致命。名册只显示还在岛上的旅人。
+- **留下一页日记**　手账里有溟月的心愿、街坊的近况和当天的见闻。每天的日记取材于真实游戏经历，保留最近 30 页。喜欢的片段可以单独珍藏。
+- **照顾溟月**　点状态栏看看饱食、生命和心情。深水会消耗体力，长按可以捞起她。离线也会计时，记得先上岸、处理伤势。变成小幽灵后，找能听见她的朋友，再去灯塔点亮归航灯。
 
 <details>
-<summary><strong>在线 AI、费用与存档</strong></summary>
+<summary><strong>⚙️ 在线 AI、费用与存档</strong></summary>
 
-基本游玩和本地对白无需填写密钥。想使用在线聊天，可在「设置 → 配置 DeepSeek」填写自己的服务信息并测试连接。请勿在公开反馈中粘贴密钥。
+本地陪伴和基础对白不需要密钥。如果想在线聊天，可在设置里配置 DeepSeek 或兼容服务。请勿把密钥发到聊天、截图或公开反馈里。
 
-- 在线对话会向你选择的服务发送当前角色的近期对话、相关记忆和游戏状态。模型服务可能收费。
-- 开启在线自主规划后，前台自动请求每天最多 60 次，间隔至少两分钟。自动夜眠时可把当天几条事件交给在线服务挑选，计入相同额度。手动聊天单独计算。退到后台后不会发起新的自主规划请求。
-- 存档与旅人名册保存在当前设备。已安装旧版时请直接覆盖更新。卸载或清除应用数据会移除本地存档。
+- 在线请求会把当前角色的近期对话、相关记忆或游戏状态发给你选择的服务，服务商可能收费。
+- 在线接管需单独开启。前台自动请求每天最多 60 次，至少间隔两分钟，自动夜眠时的日记选记也计入额度。手动聊天另计。退到后台后不会发起新的自主规划请求。
+- 存档和旅人记录保存在当前设备。请直接覆盖安装，卸载或清除应用数据会移除本地进度。
 
 </details>
 
-## 版本档案
+<a id="archive"></a>
 
-适用于 **Android 10 及以上**。点版本号看当时的更新与截图，点右侧 APK 直接下载。首次安装建议选第一行。历史版本供回顾，请勿为了降级而卸载现有应用。
+## 📚 版本档案
+
+适用于 **Android 10 及以上**。点版本号查看对应的更新手记和截图。首次安装选第一行，已有存档请勿为降级而卸载应用。
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.3.9](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.9) | 顺着潮汐过一天 | [APK · 43.8 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.9/WhaleWorld-1.3.9.apk) |
 | [v1.3.8](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.8) | 她们也有生活 | [APK · 41.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.8/WhaleWorld-1.3.8.apk) |
 | [v1.3.7](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.7) | 潮边来客 | [APK · 39.2 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.7/WhaleWorld-1.3.7.apk) |
 | [v1.3.6](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.6) | 微光归途 | [APK · 37.5 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.6/WhaleWorld-1.3.6.apk) |
@@ -74,4 +80,5 @@
 | [v1.1.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.1.0) | 海盐手账 | [APK · 24.5 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.1.0/WhaleWorld-1.1.0.apk) |
 | [v1.0.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.0.0) | 初到鲸鱼镇 | [APK · 3.4 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.0.0/WhaleWorld-1.0.0.apk) |
 
-本仓库用于发布安卓安装包、游戏截图与版本手记。每个版本都附有独立的 SHA-256 校验文件。遇到问题可[提交反馈](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/issues/new)，请注明游戏版本、手机型号和复现步骤。
+本仓库提供安卓安装包、校验文件、游戏截图与版本手记。欢迎[提交反馈](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/issues/new)，请附游戏版本、手机型号和复现步骤。
+
