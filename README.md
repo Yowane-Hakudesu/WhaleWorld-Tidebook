@@ -1,9 +1,9 @@
 ![Whale World · 潮汐手账🐋｜和溟月一起，过海边小镇的日子。](images/cover.png)
 
 <p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.10/WhaleWorld-1.3.10.apk">🐋 下载安卓版 v1.3.10 · 44.7 MiB</a></strong>
+  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.11/WhaleWorld-1.3.11.apk">🐋 下载安卓版 v1.3.11 · 44.7 MiB</a></strong>
   　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest">更新手记</a>
-  　·　<a href="#archive">全部 14 个版本</a>
+  　·　<a href="#archive">全部 15 个版本</a>
   　·　<a href="SHA256SUMS">文件校验</a>
 </p>
 
@@ -34,6 +34,18 @@
 点 **「自己逛」**，溟月会看看心情、体力、天气和心愿，决定陪你发呆、悠闲散步、计划出门，还是跟着海鸥探索小路。设置里能看她正在想什么。点地面或「接手」就能重新带路。
 
 八位街坊各有住处、工作和爱好。点人物聊天，路过街谈时也能凑过去接话。打开 **「委托 → 潮汐手账 → 街坊」**，看看谁最近有空，去她家坐坐。带了蛋糕或海莓，别忘了「分点心」。
+
+## 🎵 和街坊一起听潮
+
+<img align="right" width="29%" src="images/1.3.11.png" alt="溟月在灯塔下和汐合奏《塔上的风》">
+
+到灯塔下找汐，听她弹一段鲸歌。跟着贝壳亮起的顺序接上下一句，弹错了也能从原处继续。每位居民都有自己的曲谱，学会三首就能听小镇联奏。
+
+- **「委托 → 一起听潮」**　出门找朋友当面合奏，也可以用传音贝远程接歌。去海边或雨里打开作曲台，试试不同的音色。
+- **写曲寄信**　写下四到十二个音，挑个人寄出去。翻开回信，听她添上的三个音。
+- **「委托 → 信任与约定」**　和溟月约好一起做件小事，或者陪她安静地走走。想知道她为什么更安心了，可以翻看最近的变化。
+
+<br clear="all">
 
 ## 🌊 海岸上的相遇
 
@@ -66,6 +78,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.3.11](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.11) | 一起听潮 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.11/WhaleWorld-1.3.11.apk) |
 | [v1.3.10](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.10) | 海岸追忆 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.10/WhaleWorld-1.3.10.apk) |
 | [v1.3.9](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.9) | 顺着潮汐过一天 | [APK · 43.8 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.9/WhaleWorld-1.3.9.apk) |
 | [v1.3.8](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.8) | 她们也有生活 | [APK · 41.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.8/WhaleWorld-1.3.8.apk) |
