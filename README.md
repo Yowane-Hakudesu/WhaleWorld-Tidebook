@@ -1,9 +1,9 @@
 ![Whale World · 潮汐手账🐋｜和溟月一起，过海边小镇的日子。](images/cover.png)
 
 <p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.11/WhaleWorld-1.3.11.apk">🐋 下载安卓版 v1.3.11 · 44.7 MiB</a></strong>
+  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.0/WhaleWorld-1.4.0.apk">🐋 下载安卓版 v1.4.0 · 52.3 MiB</a></strong>
   　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest">更新手记</a>
-  　·　<a href="#archive">全部 15 个版本</a>
+  　·　<a href="#archive">全部 16 个版本</a>
   　·　<a href="SHA256SUMS">文件校验</a>
 </p>
 
@@ -22,6 +22,18 @@
 - **沿着小路走走**　点地面让溟月绕开树木和房屋。双指缩放，拖动地图看远处。想跨岛就去海鸥站，找不到路时点「去哪儿」。
 - **看潮汐，赶一场集**　退潮时去海滩找珍珠、海玻璃和漂流瓶。点贝壳币翻图鉴、看背包。赶集的价格和库存每半小时变化一次。
 - **赚到第一笔贝壳币**　去茶屋帮工、去牧舍喂羊，或在码头钓鱼。攒够材料可以烤派、做饰品，记得去「委托」领奖励。
+
+## 🐚 鲸湾生活
+
+<p align="center">
+  <img width="30%" src="images/1.4.0.png" alt="月牙海滩边试穿柠檬雨衣">
+  <img width="30%" src="images/furniture140.png" alt="自己布置的鲸鱼小屋">
+  <img width="30%" src="images/dream140.png" alt="溟月在梦中群岛收集星贝">
+</p>
+
+打开 **「委托 → 鲸湾生活」**，给溟月挑件衣服，或让她随天气、时间和海风节自己换装。出门后跟着图鉴找橘猫和螃蟹，回到家摆一张茶桌，把喜欢的唱机放在窗边。躺上床点「入梦」，沿浅蓝格找回散落的记忆，把三枚星贝带回月亮。
+
+早上翻翻鲸湾小报，看看谁和谁和好了。路边的旅人吃过你分的食物后，可以帮她介绍工作。她会记得自己的名字和来时的故事。白天到店里找她，晚上去星灯旅舍坐一坐。
 
 ## 🌿 今天让溟月带路
 
@@ -78,6 +90,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.4.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.0) | 鲸湾生活 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.0/WhaleWorld-1.4.0.apk) |
 | [v1.3.11](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.11) | 一起听潮 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.11/WhaleWorld-1.3.11.apk) |
 | [v1.3.10](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.10) | 海岸追忆 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.10/WhaleWorld-1.3.10.apk) |
 | [v1.3.9](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.9) | 顺着潮汐过一天 | [APK · 43.8 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.9/WhaleWorld-1.3.9.apk) |
