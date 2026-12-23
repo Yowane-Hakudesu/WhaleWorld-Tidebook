@@ -1,9 +1,9 @@
 ![Whale World · 潮汐手账🐋｜和溟月一起，过海边小镇的日子。](images/cover.png)
 
 <p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.0/WhaleWorld-1.4.0.apk">🐋 下载安卓版 v1.4.0 · 52.3 MiB</a></strong>
+  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.1/WhaleWorld-1.4.1.apk">🐋 下载安卓版 v1.4.1 · 52.3 MiB</a></strong>
   　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest">更新手记</a>
-  　·　<a href="#archive">全部 16 个版本</a>
+  　·　<a href="#archive">全部 17 个版本</a>
   　·　<a href="SHA256SUMS">文件校验</a>
 </p>
 
@@ -33,7 +33,7 @@
 
 打开 **「委托 → 鲸湾生活」**，给溟月挑件衣服，或让她随天气、时间和海风节自己换装。出门后跟着图鉴找橘猫和螃蟹，回到家摆一张茶桌，把喜欢的唱机放在窗边。躺上床点「入梦」，沿浅蓝格找回散落的记忆，把三枚星贝带回月亮。
 
-早上翻翻鲸湾小报，看看谁和谁和好了。路边的旅人吃过你分的食物后，可以帮她介绍工作。她会记得自己的名字和来时的故事。白天到店里找她，晚上去星灯旅舍坐一坐。
+早上翻翻鲸湾小报，看看谁和谁和好了。想听新邻居的故事，就去星灯旅舍坐一坐。有人在牧舍照料小羊，有人刚学会烤面包，等她下班再去敲门吧。
 
 ## 🌿 今天让溟月带路
 
@@ -67,14 +67,25 @@
   <img width="30%" src="images/wisp.png" alt="小幽灵遇见旧日回忆">
 </p>
 
+<img align="right" width="29%" src="images/1.4.1.png" alt="为旅人挑选工作和班次">
+
+- **帮旅人安家**　在「委托 → 海岸旅人 → 生平」里免费收容。抵达后的前五分钟，即使重伤也有机会获救。星灯旅舍提供 60 个床位，入住后不再有离世纪时。
+- **一起找工作**　在「安家与工作」里看她的心愿，给她选一家店、挑早班或晚班。十家店共有 60 个岗位，做满三班就能涨薪。点「近况」能看到她攒下的贝壳币，也能换岗或去探望。
 - **听旅人的故事**　点捧碗或顶盆的旅人，问问她从哪里来，分她一点食物。落水后她会游向岸边，长按约半秒也能把她拖回陆地。打开「委托 → 海岸旅人」翻阅生平。曾经遇见的旅人离世后，还能在「海岸追忆」放一朵海花，听街坊讲她们的故事。
 - **留下一页日记**　手账里有溟月的心愿、街坊的近况和当天的见闻。每天的日记取材于真实游戏经历，保留最近 30 页。喜欢的片段可以单独珍藏。
 - **照顾溟月**　点状态栏看看饱食、生命和心情。深水会消耗体力，长按可以捞起她。离线也会计时，记得先上岸、处理伤势。变成小幽灵后，找能听见她的朋友，再去灯塔点亮归航灯。
 
+<br clear="all">
+
 <details>
 <summary><strong>⚙️ 在线 AI、费用与存档</strong></summary>
 
-本地陪伴和基础对白不需要密钥。如果想在线聊天，可在设置里配置 DeepSeek 或兼容服务。请勿把密钥发到聊天、截图或公开反馈里。
+本地陪伴和基础对白不需要密钥。在线聊天请打开「设置 → 配置 AI 服务」。有 DeepSeek 官方快捷配置，也能使用其他服务。请勿把密钥发到聊天、截图或公开反馈里。
+
+1. 点「自定义中转」，按服务商文档选协议。兼容 OpenAI 的中转通常选 Chat Completions，也可选新版输出参数、Responses、Claude Messages、Gemini generateContent 或 Ollama Chat。
+2. 填写 HTTPS 基础地址和服务商列出的模型 ID。例如 `https://example.com/group/v1` 选择兼容对话后会补上 `/chat/completions`。若服务商给了特殊的完整路径，勾选「原样使用完整地址」。
+3. 核对预览里的请求地址，再选鉴权方式、填入该站的密钥，测试成功后点保存。地址变更需重新输入密钥。只连接你信任的服务。测试也可能产生少量费用。
+4. 需要非流式 JSON 接口。暂不支持明文 HTTP、网址查询参数、仅流式输出或专用签名协议。
 
 - 在线请求会把当前角色的近期对话、相关记忆或游戏状态发给你选择的服务，服务商可能收费。
 - 在线接管需单独开启。前台自动请求每天最多 60 次，至少间隔两分钟，自动夜眠时的日记选记也计入额度。手动聊天另计。退到后台后不会发起新的自主规划请求。
@@ -90,6 +101,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.4.1](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.1) | 星灯安居 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.1/WhaleWorld-1.4.1.apk) |
 | [v1.4.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.0) | 鲸湾生活 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.0/WhaleWorld-1.4.0.apk) |
 | [v1.3.11](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.11) | 一起听潮 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.11/WhaleWorld-1.3.11.apk) |
 | [v1.3.10](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.10) | 海岸追忆 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.10/WhaleWorld-1.3.10.apk) |
