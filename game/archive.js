@@ -1,0 +1,158 @@
+// The WebView stores the archive in SQLite. The browser preview uses the same row format.
+let ledgerView=null,archiveSerial=0;
+const ledgerSession=Date.now().toString(36)+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
+function entry(kind,actor,body,stamp=clock(),star=0){
+ return {uid:ledgerSession+'-'+(++archiveSerial),kind,actor,body,stamp,star,hidden:0}
+}
+function storeEntries(rows){
+ if(!rows.length)return true;
+ try{
+  if(native?.chronicleAdd){
+   if(!native.chronicleAdd(JSON.stringify(rows)))throw Error();
+  }else{
+   const all=JSON.parse(localStorage.chronicle||'[]');
+   const seen=new Set(all.map(r=>r.uid));
+   localStorage.chronicle=JSON.stringify(all.concat(rows.filter(r=>!seen.has(r.uid))))
+  }
+  return true
+ }catch{show('记录写入失败，请检查本机剩余空间。',6500);return false}
+}
+function records(spec){
+ try{
+  if(native?.chronicleRead){
+   const data=JSON.parse(native.chronicleRead(JSON.stringify(spec)));
+   if(!data)throw Error();
+   return data
+  }
+  const rows=JSON.parse(localStorage.chronicle||'[]').reverse().filter(r=>
+   (!spec.kind||r.kind===spec.kind)&&(!spec.actor||r.actor===spec.actor)&&(!spec.star||r.star)&&
+   (!spec.active||!r.hidden)&&(!spec.query||r.body.toLowerCase().includes(spec.query.toLowerCase()))&&
+   (!spec.since||r.stamp>=spec.since&&r.stamp<spec.until));
+  if(spec.keys){
+   const score=r=>r.star*3+4*spec.keys.filter(k=>r.body.toLowerCase().includes(k)).length;
+   rows.sort((a,b)=>score(b)-score(a))
+  }
+  const start=spec.offset||0;
+  return rows.slice(start,start+(spec.limit||13))
+ }catch{show('历史记录暂时无法读取。');return []}
+}
+function markRecord(r,star,hidden=false){
+ try{
+  if(native?.chronicleMark){
+   if(!native.chronicleMark(r.uid,star,hidden))throw Error();
+  }else{
+   const all=JSON.parse(localStorage.chronicle||'[]');
+   Object.assign(all.find(x=>x.uid===r.uid),{star,hidden:+hidden});
+   localStorage.chronicle=JSON.stringify(all)
+  }
+ }catch{show('标记未保存，请检查设备空间。')}
+}
+function priority(q){
+ if(/^(?:你|还)?(?:记不记得|记得吗|还记得)/.test(q))return 0;
+ if(/请记住|一定要记|务必记|要记住|记牢|别忘|不要忘|记好了|^记住|很重要|最重要|永远记|帮我记|记下来/.test(q))return 2;
+ return /我叫|我姓|我的名字|我喜欢|我最爱|我讨厌|生日|纪念日|过敏|约好|约定|答应我|以后叫我|下次一起/.test(q)&&!/[吗呢？?]|什么/.test(q)?1:0
+}
+function chatEntry(id,q,r,stamp){
+ return entry('chat',id,JSON.stringify([q,r]),stamp,priority(q))
+}
+function migrateArchive(){
+ if(S.chronicle)return;
+ const rows=[];
+ for(const id of allPeople)for(const [q,r] of historyOf(id))rows.push(chatEntry(id,q,r,0));
+ for(const v of [...S.travel.list,...S.isle.locals])for(const [q,r] of v.dialog||[])rows.push(chatEntry(visitorId(v),q,r,0));
+ for(const m of [...S.memories].reverse())rows.push(entry('memory',m.id,m.note,m.at));
+ for(const p of [...S.book.pages].reverse())rows.push(entry('diary','me',p.date+'　'+(p.prose||p.lines.map(e=>e.note).join(' '))+p.end,p.at));
+ for(const t of [...S.book.talks].reverse())rows.push(townEntry(t));
+ const past=new Set();
+ for(const e of [...S.book.pages.flatMap(p=>p.lines),...S.book.events]){
+  const key=e.at+e.note;
+  if(!past.has(key))rows.push(entry('event','me',e.site+' · '+e.note,e.at));
+  past.add(key)
+ }
+ for(const line of [...logs].reverse())if(!rows.some(r=>r.kind==='event'&&r.body.endsWith(line)))rows.push(entry('event','me',line,0));
+ rows.sort((a,b)=>a.stamp-b.stamp).forEach((row,i)=>row.uid='legacy-'+i);
+ if(storeEntries(rows))S.chronicle=1
+}
+function townEntry(t){
+ return entry('town','street',people[t.a][0]+'　'+t.hello+'\n'+people[t.d][0]+'　'+t.reply,t.at)
+}
+function lookupKeys(q){
+ const clean=q.toLowerCase().replace(/你还记得|记不记得|还记得|记得|知道|告诉过你|是什么|什么|多少|怎么|以前|之前|上次|我的|那个|[\s？?。，！呀嘛吗呢啊]/g,' ');
+ const keys=new Set(clean.match(/[a-z0-9]+/g)||[]);
+ if(/生辰|生日|几月几号/.test(q))['生日','生辰'].forEach(x=>keys.add(x));
+ if(/小猫|猫咪|猫猫/.test(q))['猫咪','小猫','猫猫'].forEach(x=>keys.add(x));
+ if(/名字|叫啥|我叫|称呼/.test(q))['我叫','叫我','名字'].forEach(x=>keys.add(x));
+ if(/喜欢|爱吃|最爱/.test(q))['喜欢','最爱'].forEach(x=>keys.add(x));
+ for(const part of clean.split(' '))for(let i=0;i<part.length-1;i++)keys.add(part.slice(i,i+2));
+ return [...keys].slice(0,18)
+}
+function longContext(actor,q){
+ const keys=lookupKeys(q);
+ const hits=records({kind:'chat',actor,active:true,keys,limit:10});
+ const marked=records({kind:'chat',actor,active:true,star:true,limit:4});
+ const out=[],seen=new Set();
+ for(const row of [...marked.slice(0,2),...hits,...marked]){
+  const [ask,answer]=JSON.parse(row.body);
+  if(!ask&&!row.star||seen.has(ask||answer)||!row.star&&!keys.some(k=>row.body.toLowerCase().includes(k)))continue;
+  seen.add(ask||answer);
+  out.push((row.star?'★ ':'')+short(ask,row.star?420:130)+(row.star&&ask?'':' → '+short(answer,90)));
+  if(out.length>=6)break
+ }
+ return out
+}
+function lifeContext(actor,q){
+ const keys=lookupKeys(q);
+ if(!keys.length)return [];
+ const pick=kind=>records({kind,actor,active:true,keys,limit:5})
+  .filter(r=>!r.body.startsWith('你说过「')&&keys.some(k=>r.body.toLowerCase().includes(k)));
+ const facts=pick('memory');
+ if(actor==='me')facts.push(...pick('event'));
+ return [...new Set(facts.map(r=>short(r.body,105)))].slice(0,3)
+}
+function pastAnswer(id,q){
+ if(!/记得|上次说|我叫什|我的.{0,12}(是什么|几月|多少)|还记不记/.test(q))return '';
+ const keys=lookupKeys(q);
+ const rows=records({kind:'chat',actor:id,active:true,keys,limit:32});
+ const candidates=rows.map(x=>JSON.parse(x.body)[0]).filter(a=>a&&!/[?？]|记得|什么/.test(a));
+ const r=candidates.find(a=>keys.some(k=>a.toLowerCase().includes(k)))||
+  (/说过什么|让你记|记住了什么/.test(q)?candidates[0]:'');
+ return r?'你那时说「'+r+'」。':''
+}
+function ledgerTitle(id){return people[id]?.[0]||(id.startsWith('wander')?travelName(+id.slice(6)):'街坊')}
+const sections={chat:'聊天',memory:'记忆',event:'足迹',diary:'日记',note:'小本子',town:'街谈'};
+function ledger(kind='chat',actor='',page=0,query='',star=false){
+ const rows=records({kind,actor,offset:page*12,query,star});
+ ledgerView={kind,actor,page,query,star,rows};
+ const tabs=Object.entries(sections).map(([key,label])=>btn('archive/'+key,label,key===kind?'major':'option')).join('');
+ const items=rows.slice(0,12).map((r,i)=>{
+  const name=ledgerTitle(r.actor);
+  let body=esc(r.body);
+  if(kind==='chat'){
+   const [q,a]=JSON.parse(r.body);
+   body=(q?'<p>你　'+esc(q)+'</p>':'')+'<p>'+esc(name)+'　'+esc(a)+'</p>'
+  }
+  return '<article class="dayCard"><small>'+(r.stamp?localDate(r.stamp)+'　'+when(r.stamp):'旧存档 · 时间未知')+(kind==='memory'?' · '+name:'')+'</small>'+body+
+    (kind==='chat'?'<div class="row">'+btn('shelf/star/'+i,r.star?'★ 已标记':'☆ 记住')+'</div>':'')+'</article>'
+ }).join('');
+ const back=actor?(actor.startsWith('wander')?btn('travel/bio/'+actor.slice(6),'回到生平'):btn('chat/'+actor,'回到聊天')):'';
+ openPanel((actor?ledgerTitle(actor)+' · ':'')+'时光档案','<div class="row">'+tabs+'</div><form id="ledgerSearch"><input maxlength="80" placeholder="查找原话或小事" value="'+esc(query)+'"><button>搜索</button></form><div class="row">'+back+
+ (kind==='chat'?btn('shelf/only',star?'全部对话':'★ 重点'):'')+(page?btn('shelf/prev','上一页'):'')+(rows.length>12?btn('shelf/next','下一页'):'')+'</div>'+ (items||'<p class="paper">这一页还没有记录。</p>'),'ledger');
+ $('ledgerSearch').onsubmit=e=>{e.preventDefault();ledger(kind,actor,0,e.target.elements[0].value.trim(),star)}
+}
+function shelfAction(k,t){
+ const {kind,actor,page,query,star,rows}=ledgerView;
+ const row=rows[+t];
+ if(row&&k==='star')markRecord(row,row.star?0:2);
+
+ ledger(kind,actor,k==='only'?0:Math.max(0,page+(k==='next'?1:k==='prev'?-1:0)),query,k==='only'?!star:star)
+}
+function tripIntent(q,goKeys){
+ const phrase=q.trim().replace(/[！!。~～吧呀啦啊\s]+$/g,'');
+ if(/[吗么呢？?]|何时|什么|多久|几时|几点|哪里|为何|为啥|怎么|会不会|是不是|能不能|要不要|可不可以|别|不|没|如果|等会|以后|昨天|明天|说|记住|梦到|想起|[，,。]/.test(phrase))return '';
+ const action=phrase.replace(/^(溟月|小鱼)?(请你|麻烦你|请)?(我们|咱们|你)?(现在|快点|快|一起|直接)?/,'');
+ for(const [label,id] of goKeys){
+  const verbs=['去','去趟','去一下','带我去','带我到','走去','我们去','出发去','找','去找','去看看','到'];
+  if(verbs.some(v=>action===v+label))return id
+ }
+ return Object.entries({'睡觉':'bed','上床':'bed','上床睡觉':'bed','回家睡觉':'bed','回家睡':'bed','去睡':'bed','去睡觉':'bed','泡温泉':'bath','去泡温泉':'bath','泡汤':'bath','回家':'home','捡贝壳':'sea','去捡贝壳':'sea','钓鱼':'spot','挂风铃':'window'}).find(([k])=>k===action)?.[1]||''
+}

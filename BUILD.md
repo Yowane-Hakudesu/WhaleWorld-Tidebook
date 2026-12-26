@@ -1,0 +1,62 @@
+# 从源码运行 Whale World
+
+建议先切换到对应的发布标签。正式版 1.5.0 为 `v1.5.0`，Android 版本码 10502，包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+
+## 浏览器预览
+
+在项目根目录运行以下命令，访问 [本地游戏](http://127.0.0.1:8105/)。
+
+```sh
+python -m http.server 8105 --bind 127.0.0.1 --directory game
+```
+
+这个入口便于调试触摸、地图和本地对白。浏览器使用本地存储，容量受限。SQLite 长期档案、传感器、通知、在线服务和生命周期需要安卓环境验证。
+
+## 在 Windows 构建 APK
+
+安装 JDK 17、Android SDK Platform 35、Build Tools 35.0.0。把 `JAVA_HOME` 指向 JDK 目录，`ANDROID_HOME` 指向 SDK 目录。也可以用 `-jdk` 和 `-sdk` 显式传入。项目使用原生工具链，无需 Gradle。下列命令均在仓库根目录执行。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1
+```
+
+默认生成已对齐、尚未签名的 `release/WhaleWorld-unsigned.apk`。如需安装到自己的测试机，可以按下列示例为本地测试生成一次个人签名。已有密钥时跳过第一条，并改成自己的文件名和别名。
+
+```powershell
+& "$env:JAVA_HOME\bin\keytool.exe" -genkeypair -alias localdev -keystore "$HOME\whale-local.p12" -storetype PKCS12 -keyalg RSA -keysize 3072 -validity 3650
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -keystore "$HOME\whale-local.p12" -aliasName localdev
+```
+
+按提示输入密码，输出为 `release/WhaleWorld-personal.apk`。自签名包不能直接覆盖官方签名包。请用单独的模拟器测试，避免卸载正式版丢失本机存档。不要提交个人签名、密码、模型凭据或存档。
+
+## 怎样找到实现
+
+| 路径 | 用途 |
+| --- | --- |
+| `game/index.html`、`game/life.js`、`game/world.js` | 加载顺序、时钟、主循环、地图和陆地路径 |
+| `game/view.js`、`game/cast.js`、`game/tail.js` | Canvas 场景、角色图集、原尾巴和呼吸动画 |
+| `game/archive.js`、`game/mind.js`、`game/everyday.js` | 档案、角色上下文、日记、心事 |
+| `game/baylife.js`、`game/harbor.js`、`game/swim.js` | 居民出入、赠礼、旅人作息、下水与返航 |
+| `android/Main.java`、`android/SeaAI.java`、`android/Chronicle.java` | WebView、在线模型适配、SQLite 档案 |
+| `tests/` | 浏览器回归测试、Android 侧测试探针 |
+
+## 回归测试
+
+使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖，执行本版两组重点用例。
+
+```powershell
+npm install --no-save --package-lock=false playwright-core@1.66.0
+node tests/long150.cjs
+node tests/bay150.cjs
+```
+
+用例通过独立的浏览器上下文和模拟接口运行，不使用真实服务凭据。截图写入 `tests/`。其余测试可按文件单独运行。旧档迁移用例 `surf139.cjs`、`flowers1310.cjs` 需要从 [历代 Release](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases) 的 1.3.7、1.3.8、1.3.9 APK 中解压各自的 `assets/` 内容，让对应的 `build/baseline-版本号/index.html` 存在。
+
+```powershell
+foreach ($test in Get-ChildItem tests -Filter *.cjs) {
+    node $test.FullName
+    if ($LASTEXITCODE) { throw $test.Name }
+}
+```
+
+再用模拟器核对覆盖升级、旧档迁移、后台恢复和权限提示。使用在线服务进行额外测试时，先确认地址、发送内容和费用。

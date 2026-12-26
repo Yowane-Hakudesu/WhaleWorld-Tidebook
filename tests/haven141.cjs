@@ -1,0 +1,48 @@
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{
+ const b=await chromium.launch({channel:'msedge',headless:true});
+ try{
+ const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+ const errors=[];p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
+ const ev=s=>p.evaluate(s),snap=k=>p.screenshot({path:path.join(__dirname,'v141-'+k+'.png')});
+ await p.addInitScript(()=>{let seed=35;Math.random=()=>((seed=seed*16807%2147483647)/2147483647);window.requestAnimationFrame=()=>0;window.calls=[];window.Harbor={hasAI:()=>!!window.online,ask:(id,s)=>calls.push({id,...JSON.parse(s)}),save:v=>localStorage.game=v,load:()=>localStorage.game||'null',notificationsOn:()=>false};window.utc=Number(sessionStorage.at)||+new Date(2026,11,20,11,0);Date.now=()=>utc});
+ await p.route("https://whale.invalid/**",r=>r.fulfill({path:path.join(__dirname,'../game',path.basename(r.request().url()))}));
+ await p.goto('https://whale.invalid/index.html');
+ await ev('Promise.all(Object.values(textures).map(i=>i.decode()))');
+ await ev(`$('boarding')?.remove();for(const o of walkers)o.nextWalk=1e9;
+ window.step=(n=1,dt=.05)=>{for(let i=0;i<n;i++){now+=dt*1000;utc+=dt*1000;update(dt)}measureControls();render()};
+ window.place=(m,x,y,z=1.55)=>{cancel();closePanel();map=m;hero.x=x;hero.y=y;hero.face='front';knock=rescue=null;follow();prefs.zoom=z;hintEnd=0;step()};
+
+ prefs.night=false;place(town,18,23,1.6);utc+=9100;step(8)`);
+ const check=async s=>assert.ok(await ev(s),s);
+ const tap=v=>p.locator('[data-ui="'+v+'"]').first().evaluate(el=>el.click());
+ await ev(`window.v=S.travel.list[0];S.travel.list=[v];v.x=17;v.y=23;v.until=utc+60000;loadTravel();v.impact=2800;resolveImpact(v);window.vid=v.id;utc=v.born+299900;step();travelPanel(vid)`);
+ await check("roadAlive(v)&&v.critical&&v.until>=v.born+305000");
+ const id=await ev("vid");await tap('isle/shelter/'+id);
+ await check("v.rescued&&v.job===-1&&tenantRoom(v)==='inn'&&!v.until&&roadLocal(v,'你好').includes('旅舍')");
+ await ev("save();utc+=600000;wake();step(2);window.v=lodger(vid);newNeighbor(vid)");
+ await check("!shoreById.has(vid)&&v.rescued&&v.vitality===100");
+ await tap('isle/job/'+id);await snap('haven');
+ await check("sheet.scrollWidth<=sheet.clientWidth+1");
+ await tap('isle/hire/'+id+'-0-0');
+ await check("v.job===0&&todayWork(v)");
+ await ev(`utc+=4*86400000;step(22);payday(v,utc);window.funds=v.savings`);
+ await check("v.shifts===4&&v.savings===(favoriteJob(v)===0?52:44)");
+ await ev("utc-=86400000;step(18);utc+=86400000;step(18)");
+ await check("funds===v.savings");
+ await ev(`while(S.travel.list.length<60)newPilgrims();for(const g of S.travel.list.slice(0,59))housingAction('shelter',g.id);
+ for(const [i,g] of S.isle.locals.entries())if(i)housingAction('hire',g.id+'-'+Math.floor(i/6)+'-'+(Math.floor(i/3)%2));
+ housingAction('shelter',S.travel.list[0].id);place(maps.bakery,6,10);step(5)`);
+ await check("S.isle.locals.length===60&&new Set(S.isle.locals.map(g=>[g.job,g.shift,g.seat].join('-'))).size===60&&S.isle.locals.filter(inRoom).length===3");
+ await ev("utc+=5*3600000;place(maps.inn,6,10);housingAction('visit',S.isle.locals[12].id);step(4)");
+ await check("S.isle.wing===2&&!inRoom(v)&&S.isle.locals.filter(inRoom).every(g=>g.bed>=12&&g.bed<18&&!todayWork(g))&&S.isle.locals.slice(12,18).every(g=>tenantRoom(g)===(todayWork(g)?openings[g.job][0]:dayGoal(g,clock())==='inn'?'inn':'town'))");
+ await ev("save();wake();step(5);housingAction('folk',2)");
+ await check("S.isle.locals.length===60&&sheet.querySelectorAll('[data-traveler]').length===6");
+ await snap('wing');
+ await ev("newPilgrims();window.w=S.travel.list.at(-1);w.x=17;w.y=23;w.impact=2800;resolveImpact(w);housingAction('shelter',w.id);step(1)");
+ await check("!w.critical&&roadAlive(w)&&w.vitality===100&&!w.settled");
+ await ev("w.born=utc-310000;w.until=utc+50000;w.x=17;w.y=23;w.impact=2800;resolveImpact(w);utc+=26000;step(12)");
+ await check("shoreById.get(w.id).cause==='fall'");
+ assert.deepEqual(errors,[]);console.log('PASS rescue, shelter, migration, shifts, pay, rooms, capacity and farewell');
+ }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

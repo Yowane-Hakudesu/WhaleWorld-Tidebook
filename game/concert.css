@@ -1,0 +1,38 @@
+.scoreLink{display:block;width:100%;text-align:left;font-weight:700;min-height:40px}
+.tideBanner,.duet,.tideRow,#trustLog div{display:flex;align-items:center;gap:10px}
+.tideBanner,.duet{background:#d5efe5;border:2px solid #68a7a5;box-shadow:inset 0 0 0 3px #eaf8eb;border-radius:16px;padding:9px;color:#144768;margin:10px 0}
+.tideBanner>div,.duet>div,.tideRow>div{flex:1;min-width:0}
+.tideBanner canvas,.duet canvas,.tideRow canvas{position:static;image-rendering:auto;height:auto;width:min(19vw,86px);touch-action:pan-y;flex:none}
+.tideBanner span,.duet span{font-size:13px;display:block;line-height:1.5}
+.trustBar{height:9px;background:#fffbde;overflow:hidden;border-radius:6px;margin:7px 0}
+.trustBar i{display:block;height:100%;background:linear-gradient(90deg,#218c93,#37bca8)}
+#trustLog{font-size:14px;color:#365a66}
+#trustLog div{justify-content:space-between;padding:5px 8px;border-bottom:1px dashed #d8c7a0}
+#trustLog b{color:#147367}
+#trustLog .minus{color:#a04339}
+.pact p{width:100%;margin:0}.pact span{font-size:13px;color:#417576}
+.tideRow{border-top:1px dashed #c0b088;padding:9px 0;gap:6px}
+.tideRow canvas{width:min(14vw,58px);border-radius:45%;background:#deefdf}
+.tideRow p{font-size:14px;margin:4px 0}
+.tideRow small{font-size:12px;display:block;margin:3px 0}
+#sheet .tideRow button,#sheet #musicFooter button{font-size:14px;padding:9px;min-height:40px}
+.duet{justify-content:space-between;gap:3px;text-align:center;background:linear-gradient(#bde5eb 5%,#fff1c3 64%,#6bc4c3 65% 69%,#3f939e 70%);border-color:#4f8484;padding:9px 5px 0;overflow:hidden}
+.duet div{margin-bottom:20px}
+.duet strong{font-size:clamp(14px,4vw,19px)}
+.duet span{margin-top:3px}
+.lyric{text-align:center;color:#755138;font-size:14px;line-height:1.55;padding:4px}
+#score{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:13px 0 6px}
+#score i{font:700 16px/28px Georgia;color:#805d34;text-align:center;width:26px;background:#f2e6bc;border-radius:45% 45% 9px 9px}
+#score i.sung{background:#207b83;color:#fff}
+#score i.next{background:#ffcf7a;box-shadow:0 0 0 2px #ae642c;transform:translateY(-3px)}
+#cue{text-align:center;min-height:24px;font-size:14px;margin:6px 0;color:#155374;font-weight:700}
+.shellKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 8px 13px;background:#225366;border-radius:15px;border:2px solid #70482e;box-shadow:inset 0 0 0 3px #dfab67;margin:6px 0 13px}
+#sheet .shellKeys button{background:#fff4d8;box-shadow:0 4px #b37b4d;min-height:78px;font-size:16px;border:1px solid #77593e;color:#364758;border-radius:40px 40px 13px 13px;touch-action:manipulation}
+.shellKeys svg{display:block;width:38px;margin:0 auto 4px;stroke:#684934;stroke-width:1.5px;color:#72c9ce}
+.shellKeys button:nth-child(2) svg{color:#ff9b84}
+.shellKeys button:nth-child(3) svg{color:#facc63}
+.shellKeys button:nth-child(4) svg{color:#baaaf2}
+#sheet .shellKeys button.lit,#sheet .shellKeys button:active{transform:translateY(4px);background:#ffe075;box-shadow:0 0 0 3px #fff6cd}
+#musicFooter .instruments{gap:4px}
+#sheet #musicFooter .instruments button{font-size:13px;padding:6px}
+@media(max-width:360px){.tideRow canvas{width:39px}#sheet .tideRow button{padding:7px}.tideRow small{font-size:11px}.tideRow b{font-size:14px}#score i{width:23px}}

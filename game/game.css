@@ -1,0 +1,34 @@
+body,main,.phone{width:100%;height:100%;height:100dvh;overflow:hidden;min-height:0;min-width:0;aspect-ratio:auto;padding:0;border:0;border-radius:0;outline:none}
+body,button,input{font-family:system-ui,"Microsoft YaHei",sans-serif}
+.phone{--pad:12px}
+.hud .clock{margin-left:auto;padding:5px 10px}.hud button.settings{padding:11px;align-self:center;border-radius:50%}.settings svg{width:23px;height:23px;fill:none;stroke:#235868;stroke-width:1.8;stroke-linejoin:round}
+.hud>button:first-child{min-width:0;max-width:59%}.hud #where{overflow:hidden;white-space:nowrap}.hud small{overflow:hidden;text-overflow:ellipsis}.avatar{flex-shrink:0}
+#focusBtn,#wallet{position:absolute;top:calc(77px + env(safe-area-inset-top));padding:6px 11px;border-radius:18px;background:#1a424bee;color:#fff9df;font-size:13px;box-shadow:0 2px 3px #353c3925;line-height:1.55}
+#wallet{left:14px}#wallet:before{content:"";display:inline-block;width:9px;height:9px;border:2px solid #ffe8a0;background:#edac4d;box-shadow:0 0 0 1px #b3763e;border-radius:50%;margin:0 7px -1px 0}
+#focusBtn{right:14px}.bar button{min-width:41px}.bar button:first-child{flex:1.13}.bar{gap:6px}
+#tasks.hot{background:#ffd886;color:#5b3619}
+#sheet{max-height:80%;padding:0 16px 16px;user-select:text;overscroll-behavior:contain}
+.sheetHead{position:sticky;top:0;z-index:3;background:#fffbed;padding:14px 0 9px;margin:0}
+#sheet h3{font-size:14px;color:#397973;margin:10px 0 6px}
+#sheet .paper{line-height:1.7}#sheet small{margin:6px 0}
+#sheet .spots{gap:7px}#sheet .spots button{padding:9px 10px;border-color:#c4d8ca}
+#sheet .spots .picked{background:#28716e;color:#fffdee}
+#sheet .spots .picked:after{content:"✓";color:white;font-size:14px}
+.settingsline,.quest{padding:10px 0;border-bottom:1px solid #e5ddc6;display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:6px}
+.settingsline .option{min-width:65px;text-align:center}.quest div{flex:1}.quest b{display:block}.quest small{color:#507578}
+.gold{color:#996127;font-weight:bold}
+.portrait{width:98px;height:103px;background-size:200% 200%;flex:none;background-image:url(faces.png)}
+.dialogue{align-items:center;gap:6px;margin:5px 0}.dialogue p{overflow-wrap:anywhere;max-height:25vh;overflow:auto;min-width:0;font-size:14px}
+.dialogue canvas,.person canvas{position:static;width:87px;height:104px;image-rendering:auto;cursor:default}
+.person canvas{width:46px;height:55px}.person{font-size:13px}
+.history{max-height:18vh;overflow:auto;font-size:13px;color:#345a62;white-space:pre-wrap;overflow-wrap:anywhere}
+#chart{width:100%;height:auto;position:static;background:#60b7c3;border-radius:12px;touch-action:pan-y;image-rendering:auto}
+#sheet .major,#sheet .option{padding:9px 11px}
+#sheet .row{gap:6px}.logEntry{font-size:14px;padding:8px 0;border-bottom:1px solid #ecdcc4}
+#meter{position:relative;height:27px;background:#badfd9;border-radius:15px;overflow:hidden;margin:18px 0}
+#zone{position:absolute;top:0;bottom:0;background:#f7aa3e}
+#needle{position:absolute;top:0;bottom:0;width:5px;background:#163a4d}
+#sheet .wide{width:100%;font-size:16px;padding:14px}
+#sheet .preview{display:block;width:100%;max-height:34vh;object-fit:contain}
+@media(max-height:520px){#sheet{max-height:99%}.history{display:none}.dialogue{min-height:46px}.dialogue .portrait,.dialogue canvas{width:62px;height:65px}.dialogue p{max-height:22vh}.sheetHead{padding:4px 0}}
+@media(max-width:350px){.phone{--pad:7px}.bar{gap:4px}.hud{gap:4px}.hud button{gap:5px}.settingsline{font-size:13px}.avatar{width:35px;height:35px}}

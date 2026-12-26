@@ -1,0 +1,33 @@
+.gazette{display:flex;align-items:center;justify-content:space-between;padding:13px 12px;margin:9px 0;width:100%;color:#fff6d9;background:#156477;border:2px solid #6a4e37;box-shadow:inset 0 0 0 2px #ffdc93,0 2px #c38e52;border-radius:12px;font-size:13px}
+.gazette span{font-size:16px;font-weight:800}
+#sheet canvas[data-stamp],#sheet .tideRow canvas[data-traveler]{position:static;display:block;image-rendering:auto;touch-action:pan-y;pointer-events:none;flex:none;width:52px;height:52px}
+#sheet .tideBanner canvas[data-stamp]{width:74px;height:74px}
+.dayIntro{display:flex;justify-content:space-between;align-items:center;color:#23636a;font-size:13px;margin:12px 1px}
+.whaleTiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+#sheet .islet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(#fffef3,#fcf0cd);border:1px solid #ceab74;box-shadow:inset 0 0 0 3px #fff9df,0 2px #cda473;border-radius:14px;font-size:15px;color:#244b64;padding:7px 0}
+#sheet .islet:nth-child(4n+1),#sheet .islet:nth-child(4n){background:linear-gradient(#f6fffe,#d3f0e8);border-color:#8db6aa;box-shadow:inset 0 0 0 3px #f5fff8,0 2px #649b96}
+#sheet .islet small{font-size:12px;line-height:1.2;margin:1px}
+#sheet .dressTile canvas{width:95px;height:95px}
+#sheet .twins canvas{width:min(11vw,46px)}
+#sheet .twins canvas+canvas{margin-left:-11px}
+.trait{margin:15px 0;font-size:15px}
+.trait .trustBar{background:#dfd9b6}
+.news{font-family:Georgia,"Songti SC",serif;color:#24475a;border:1px solid #b3a17c;padding:12px;background:#fff9e9;box-shadow:0 3px #e7c895}
+.news>div{font-size:12px;text-align:center;letter-spacing:1px}
+#sheet .news h2{font-size:29px;text-align:center;margin:7px 0;border-block:3px double #24475a;padding:6px}
+.news article{border-top:1px dashed #a49c85;margin-top:13px;padding:10px 3px 0}
+.news article b{font-size:13px;color:#9c5429}.news article p{margin:6px 0;font-size:15px;line-height:1.6}
+.floorPlan,.dreamMap{display:grid;gap:2px;border:4px solid #875439;background:#ac774c;border-radius:9px;grid-template-columns:repeat(11,1fr);margin:10px auto;max-width:min(42vh,362px);padding:4px}
+#sheet .floorPlan>*,#sheet .dreamMap button{display:grid;place-items:center;width:100%;min-width:0;min-height:0;aspect-ratio:1;padding:0;font-size:11px;color:#fffdec;background:#84523b;border:0;border-radius:3px}
+#sheet .floorPlan .available{background:#ffdf9d;box-shadow:inset 0 -3px #efbd81}
+#sheet .floorPlan .selected{background:#7fcabe}
+#sheet .floorPlan .walkway{background:#398aa1}
+#sheet .floorPlan canvas,#sheet .dreamMap canvas{height:auto;width:100%}
+.dreamMap{max-width:min(49vh,408px);background:#173152;grid-template-columns:repeat(7,1fr);border-color:#4b6991;gap:4px;box-shadow:0 2px #234064;padding:7px}
+#sheet .dreamMap button{border-radius:38% 48% 39% 45%;background:#3e5785;color:#ffe5ad;font-size:19px;opacity:1}
+#sheet .dreamMap .rock{background:transparent;color:#64a1c3}
+#sheet .dreamMap .next{background:#69b5d3;box-shadow:inset 0 0 0 2px #bfeefa}
+#sheet .dreamMap .at{background:#deceff}
+.dreamLine{padding:12px;border-radius:10px;background:#ebe6f6;color:#414170;font-size:14px;line-height:1.5}
+#restBar button{padding:6px 11px}
+@media(max-width:350px){.gazette span{font-size:14px}.gazette b{font-size:11px}#sheet .twins b{font-size:13px}}

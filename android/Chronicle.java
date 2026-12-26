@@ -1,0 +1,73 @@
+package world.whale.mingyue;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import org.json.*;
+import java.util.ArrayList;
+
+// Kept separate from the small, frequently rewritten game snapshot.
+final class Chronicle extends SQLiteOpenHelper {
+ Chronicle(Context context){super(context,"chronicle.db",null,1);}
+ public void onCreate(SQLiteDatabase db){
+  db.execSQL("CREATE TABLE log(seq INTEGER PRIMARY KEY,uid TEXT UNIQUE,kind TEXT,actor TEXT,stamp INTEGER,body TEXT,star INTEGER,hidden INTEGER DEFAULT 0)");
+  db.execSQL("CREATE INDEX thread ON log(kind,actor,seq)");
+  db.execSQL("CREATE INDEX by_day ON log(kind,stamp)");
+ }
+ public void onUpgrade(SQLiteDatabase db,int from,int to){}
+ void add(String input)throws JSONException{
+  JSONArray batch=new JSONArray(input);
+  SQLiteDatabase db=getWritableDatabase();
+  db.beginTransaction();
+  try{
+   for(int i=0;i<batch.length();i++){
+    JSONObject row=batch.getJSONObject(i);
+    ContentValues v=new ContentValues();
+    for(String key:new String[]{"uid","kind","actor","body"})v.put(key,row.getString(key));
+    v.put("stamp",row.getLong("stamp"));
+    v.put("star",row.optInt("star"));
+    db.insertWithOnConflict("log",null,v,SQLiteDatabase.CONFLICT_IGNORE);
+   }
+   db.setTransactionSuccessful();
+  }finally{db.endTransaction();}
+ }
+ String read(String input)throws JSONException{
+  JSONObject spec=new JSONObject(input);
+  ArrayList<String> args=new ArrayList<>();
+  StringBuilder sql=new StringBuilder("SELECT uid,actor,body,stamp,star,kind,hidden FROM log WHERE 1");
+  for(String key:new String[]{"kind","actor"}){
+   String s=spec.optString(key);
+   if(!s.isEmpty()){sql.append(" AND ").append(key).append("=?");args.add(s);}
+  }
+  if(spec.optBoolean("star"))sql.append(" AND star>0");
+  if(spec.optBoolean("active"))sql.append(" AND hidden=0");
+  String query=spec.optString("query");
+  if(!query.isEmpty()){sql.append(" AND instr(lower(body),lower(?))>0");args.add(query);}
+  if(spec.has("since")){sql.append(" AND stamp>=? AND stamp<?");args.add(spec.getString("since"));args.add(spec.getString("until"));}
+  JSONArray keys=spec.optJSONArray("keys");
+  if(keys!=null){
+   sql.append(" ORDER BY (star*3");
+   for(int i=0;i<Math.min(keys.length(),18);i++){
+    sql.append("+ 4*(instr(lower(body),lower(?))>0)");args.add(keys.getString(i));
+   }
+   sql.append(") DESC, ");
+  }else sql.append(" ORDER BY ");
+  sql.append("seq DESC LIMIT ").append(Math.min(100,Math.max(1,spec.optInt("limit",13)))).append(" OFFSET ").append(Math.max(0,spec.optInt("offset")));
+  JSONArray out=new JSONArray();
+  try(Cursor c=getReadableDatabase().rawQuery(sql.toString(),args.toArray(new String[0]))){
+   while(c.moveToNext()){
+    JSONObject row=new JSONObject();
+    for(int i=0;i<7;i++)row.put(c.getColumnName(i),i==3||i==4||i==6?c.getLong(i):c.getString(i));
+    out.put(row);
+   }
+  }
+  return out.toString();
+ }
+ void mark(String uid,int star,boolean hidden){
+  ContentValues v=new ContentValues();
+  v.put("star",star);v.put("hidden",hidden?1:0);
+  getWritableDatabase().update("log",v,"uid=?",new String[]{uid});
+ }
+}

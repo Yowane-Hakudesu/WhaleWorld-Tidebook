@@ -1,0 +1,67 @@
+#swimBar:not([hidden]){position:absolute;bottom:calc(122px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;white-space:nowrap;background:#163e57f5;color:#fff9de;padding:6px 7px 6px 13px;border-radius:14px;border:2px solid #9bd7d5;box-shadow:0 3px #11314555;font-size:13px;z-index:2}
+#swimBar.danger{background:#993f3a;border-color:#fbd6a7}
+#swimBar button{font-size:13px;color:#1b4356;background:#ffedbe;min-height:38px;padding:5px 10px;border-radius:8px}
+.fairInfo,.goodsRow,.fair nav{display:flex;align-items:center;gap:9px}
+.fairInfo{background:#195375;color:#fffbde;padding:12px;border-radius:10px;justify-content:space-between;font-size:13px;margin:8px 0}
+.fairInfo span{color:#b9e5ec;font-weight:600}
+.fair nav{gap:4px;margin:10px 0}
+#sheet .fair nav button{flex:1;min-width:0;white-space:nowrap;padding:9px 2px;font-size:13px}
+.goodsRow{padding:12px 1px;border-bottom:1px dashed #bcac8f;min-height:69px}
+.goodsRow>div{flex:1;min-width:0;line-height:1.45;font-size:14px}
+#sheet .goodsRow small{display:block;margin:3px 0 0;font-size:12px;color:#506772}
+#sheet .goodsRow .major{min-width:63px;padding:10px 8px}
+#sheet .saleNote{background:#ebeed3;color:#2c644a;border-left:3px solid #78a783;padding:8px;font-size:13px}
+.itemMark{width:40px;height:40px;padding:5px;border-radius:10px;stroke:#2a4b60;stroke-width:1;stroke-linejoin:round;fill:#9dcee8;background:#e2f0f2}
+.itemMark.food{background:#ffe6c2;fill:#f59669}
+.itemMark.gift{background:#ffe0dc;fill:#f28c99}
+.itemMark.gear{background:#cdece3;fill:#56beae}
+
+#swimBar:not([hidden])~#hint{bottom:calc(185px + env(safe-area-inset-bottom))}
+@media(max-width:355px){#swimBar:not([hidden]){font-size:12px;gap:4px}#swimBar button{font-size:12px;padding:4px 7px}}
+
+#dayClock{position:relative;cursor:pointer;pointer-events:auto}
+#dayClock.letter:after{content:'';position:absolute;right:-3px;top:-3px;border:2px solid #fff7dc;background:#d74d43;border-radius:50%;width:10px;height:10px}
+.dayCard,#echoNote{padding:12px;background:#fff8df;border:2px solid #b99263;border-radius:14px;margin:10px 0;color:#22455a;text-align:left;line-height:1.55;font-size:14px}
+.dayCard p{margin:7px 0}
+.dayFrom,#echoNote:not([hidden]){display:flex;align-items:center;gap:11px}
+.dayFrom canvas,#echoNote canvas{position:static;width:53px;height:53px;background:#cceeee;border-radius:50%;image-rendering:auto;flex:none}
+.dayFrom small,#echoNote span{display:block}
+#echoNote{position:absolute;left:5%;width:90%;bottom:calc(105px + env(safe-area-inset-bottom));box-shadow:0 3px #73483044;z-index:2}
+#echoNote span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#phone:has(#echoNote:not([hidden])) #hint{display:none}
+
+#phone #boarding{pointer-events:auto}
+
+#sheet canvas[data-traveler]{position:static;display:block;width:52px;height:52px;flex:none;border-radius:48% 48% 38% 38%;background:#d7eee6;image-rendering:auto;pointer-events:none}
+#sheet[data-open=travelBio] .dayCard canvas[data-traveler]{width:84px;height:84px}
+#sheet[data-open=travel] .goodsRow{gap:6px}
+#sheet[data-open=travel] .goodsRow button{padding:9px 10px;min-width:0}
+
+.pilgrimGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pilgrimGrid div{min-width:0;text-align:center;font-size:12px;padding:4px 2px 6px;background:#e3f2ea;border-radius:12px;color:#275569;font-weight:bold}
+#sheet .pilgrimGrid canvas{position:static;width:100%;height:auto;image-rendering:auto;pointer-events:none}
+
+#penny{position:absolute;z-index:1;width:40px;height:30px;border-radius:18px;border:2px solid #43637b;box-shadow:0 2px 0 #28445952;background:#fff9de;color:#235170;letter-spacing:2px;text-align:center;padding:0 0 4px 3px;font-size:21px;font-weight:bold}
+#penny:after{content:'';position:absolute;bottom:-8px;left:16px;background:#fff9de;border:2px solid #43637b;width:5px;height:5px;border-radius:50%}
+#sheet .bookTabs{flex-wrap:nowrap;gap:4px}
+#sheet .bookTabs button{flex:1;min-width:0;padding:9px 2px;font-size:13px}
+#sheet[data-open=book] .dayCard{padding:14px 15px}
+#sheet[data-open=book] .dayCard small{margin:0 0 4px;color:#6e624e}
+#sheet[data-open=book] .dayCard h3{font-size:17px;line-height:1.6;margin:6px 0}
+.roadHead{display:flex;gap:12px;align-items:center}
+.roadHead div{flex:1}
+#sheet .roadHead small{margin:0}
+#sheet .roadHead canvas[data-traveler]{width:78px;height:78px}
+#roadLog{max-height:27dvh;overflow:auto;margin:10px 0;overscroll-behavior:contain;font-size:15px;line-height:1.6}
+#roadLog p{background:#deeff2;padding:9px 14px;border-radius:4px 16px 16px;width:fit-content;max-width:87%;margin:7px 0;overflow-wrap:anywhere}
+#roadLog .fromYou{background:#ffe7ac;margin-left:auto;border-radius:16px 4px 16px 16px}
+
+.tempoCard{background:linear-gradient(120deg,#e3f6ee,#eff7fa);border:1px solid #96cac9;border-radius:14px;padding:13px 14px;color:#235573}.tempoCard p{font-size:14px;margin:5px 0 9px;line-height:1.5}.tempoCard div{display:flex;gap:4px;flex-wrap:wrap}.tempoCard span{font-size:12px;border-radius:12px;padding:4px 6px;color:#40657b;background:#fffaf0}.tempoCard span.active{background:#206a81;color:white}.tempoCard small{display:block;margin-top:8px}
+
+.shoreCard,.shoreQuote{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:12px 0;color:#215470;border-radius:16px}
+.shoreCard{background:linear-gradient(120deg,#d8f1eb,#edf7fc);border:1px solid #9dc9ca}
+.shoreCard img{width:25%;max-width:92px;image-rendering:pixelated}
+.shoreCard small{margin:4px 0}
+.shoreQuote{background:#fff5d9;border:1px solid #e2c899;font-size:15px;line-height:1.65}
+.shoreQuote canvas{position:static;flex:none;width:56px;height:56px;image-rendering:auto;pointer-events:none;border-radius:50%;background:#cde9ee}
+.shoreQuote div{min-width:0}.shoreQuote small{display:block}.shoreCard strong{letter-spacing:1px}

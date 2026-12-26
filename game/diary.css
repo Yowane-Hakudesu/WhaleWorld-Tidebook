@@ -1,0 +1,20 @@
+#care{position:absolute;top:calc(63px + var(--edge));left:96px;padding:5px 10px;min-height:29px;border-radius:20px;border:1px solid #fff9e8;background:#fffbef;box-shadow:0 2px 4px #27495f38;line-height:1.25;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+#care{display:flex;align-items:center;gap:9px}#care i{font-style:normal;display:flex;align-items:center;gap:4px}
+#care.danger{background:#8b3e41;color:white}#care.danger i{color:#ffdfa8}#care.danger svg{background:#fff9eb;border-radius:50%}
+#focusBtn{top:calc(99px + var(--edge))}
+.careCard,.planCard{padding:14px;border-radius:16px;background:linear-gradient(119deg,#dff3f2,#e5f0f3);color:#174966;margin:10px 0}
+.careCard{display:flex;align-items:center;gap:12px}
+.careCard canvas{width:27%;aspect-ratio:1;height:auto;position:static;image-rendering:auto;background:#fffbef;border-radius:50%;cursor:default}
+.careCard div,.entry div{flex:1}
+.meter{display:flex;gap:9px;font-size:12px;font-weight:600;align-items:center;margin:6px 0}
+.meter span{flex:1;background:#fffdf6;height:8px;border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+#until{font-size:13px;color:#996338}
+#sheet .planCard small{margin:8px 0 0}
+.planCard p{font-size:14px;margin:5px 0;overflow-wrap:anywhere}
+.entry{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.6;padding:10px 0;border-bottom:1px dashed #b6ccc8;overflow-wrap:anywhere}
+.trouble{color:#a33e33;font-size:13px}
+#sheet #online .option{font-size:12px;padding:4px 8px;margin:4px 6px}
+#sheet[data-open=care] .row button{padding:10px}
+@media(max-width:350px){#care{left:84px;font-size:11px;padding-inline:8px}.careCard{padding:8px}}
+@media(max-height:510px){#care,#wallet{display:none}}

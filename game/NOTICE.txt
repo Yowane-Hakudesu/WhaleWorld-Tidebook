@@ -1,0 +1,16 @@
+Whale World · 潮汐手账
+Copyright (C) 2026 Yowane-Hakudesu and contributors
+由GPT-6.3 Astra 辅助制作
+
+The program code is free software. You may redistribute it and/or modify it
+under the terms of version 3 of the GNU General Public License as published
+by the Free Software Foundation. It is distributed without any warranty,
+including the implied warranties of merchantability or fitness for a particular
+purpose. See COPYING.txt for the full license.
+
+Corresponding source for v1.5.0
+https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/tree/v1.5.0
+
+The separate character designs, visual artwork, promotional images, name
+and branding are reserved to their respective rightsholders. The code
+license does not grant a license to those assets or trademarks.
