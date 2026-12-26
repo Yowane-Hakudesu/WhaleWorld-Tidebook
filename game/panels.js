@@ -21,7 +21,7 @@ function settings(){
  groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify','通知栏陪伴'))+
  groupBox('画面与声音',group('zoom',[[1,'标准'],[1.35,'近看'],[.76,'远眺']])+toggle('bubbles','对话气泡')+toggle('marks','地图名称')+toggle('night','跟随昼夜')+toggle('sound','互动音效'))+
  groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion','摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
- '<small class="edition">Whale World　1.5.0<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月为第三方角色<br>项目作者不主张角色形象权利<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
+ '<small class="edition">Whale World　1.5.0<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
  for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent)
 }
 function help(){
