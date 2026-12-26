@@ -1,7 +1,7 @@
 ![Whale World · 潮汐手账，溟月和八位居民在鲸鱼镇的栈桥上](images/cover.png)
 
 <p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.0/WhaleWorld-1.5.0.apk">下载 v1.5.0 安卓版 · 60.4 MiB</a></strong>
+  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.0/WhaleWorld-1.5.0.apk">下载 v1.5.0 睡姿修正版 · 65.3 MiB</a></strong>
   　｜　<a href="#v150">1.5.0 完整更新</a>　｜　<a href="#archive">历代版本</a>　｜　<a href="BUILD.md">从源码构建</a>
 </p>
 
@@ -49,6 +49,14 @@
 <a id="v150"></a>
 
 ## 1.5.0 · 潮声长记
+
+### 鲸鱼小屋的晚安时间 · 同版修正 10503
+
+在衣柜里换上星星睡衣，回小屋点床。溟月会坐下来揉揉眼睛，躺好，慢慢合眼。点「翻身」，她会蜷起腿，把手垫在脸旁。叫醒她时，能看到她先睁眼，再坐起来。
+
+![游戏实机画面。三行依次是星星睡衣、柠檬雨衣、海风浴衣，每行依次是揉眼、睁眼、仰睡和侧睡。](images/bedwear150.png)
+
+精绘模式为这三套换装增加了独立睡姿。四套衣服都加了躺卧睁眼图和站立闭眼图，左上角头像跟随睡姿。已装原版的玩家可以直接覆盖安装。下载文件名仍为 `WhaleWorld-1.5.0.apk`，对应[构建 10503 的源码](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/tree/v1.5.0-build10503)。
 
 ### 01　想记住的话，能翻回原来那一页
 
@@ -116,7 +124,7 @@
 从 **v1.5.0** 开始公开游戏源码。[构建、测试与目录说明](BUILD.md) · [Android 外壳](android/) · [小镇与角色逻辑](game/) · [测试](tests/)
 
 - 程序代码按 [GNU GPL 第 3 版](LICENSE)（GPL-3.0-only）发布。分发修改后的程序时请遵循同一许可，按许可要求提供对应源码。
-- 角色形象、美术、游戏截图、宣传图、表情及品牌保留权利。详情见 [素材说明](ASSETS.md)。
+- 溟月的原始角色形象来自公开的第三方作品，项目作者并非原作者，也不主张角色权利。代码许可不涵盖角色、美术及品牌。详情见 [素材说明](ASSETS.md)。
 - [提交反馈](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/issues/new) 时，请说明版本、手机型号、复现步骤和预期结果。
 
 <a id="archive"></a>
@@ -125,7 +133,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
-| [v1.5.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.0) | 潮声长记 | [APK · 60.4 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.0/WhaleWorld-1.5.0.apk) |
+| [v1.5.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.0) | 潮声长记 | [APK · 65.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.0/WhaleWorld-1.5.0.apk) |
 | [v1.4.1](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.1) | 星灯安居 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.1/WhaleWorld-1.4.1.apk) |
 | [v1.4.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.0) | 鲸湾生活 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.0/WhaleWorld-1.4.0.apk) |
 | [v1.3.11](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.3.11) | 一起听潮 | [APK · 44.7 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.3.11/WhaleWorld-1.3.11.apk) |
@@ -143,4 +151,3 @@
 | [v1.2.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.2.0) | 溟月的手账 | [APK · 24.5 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.2.0/WhaleWorld-1.2.0.apk) |
 | [v1.1.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.1.0) | 海盐手账 | [APK · 24.5 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.1.0/WhaleWorld-1.1.0.apk) |
 | [v1.0.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.0.0) | 初到鲸鱼镇 | [APK · 3.4 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.0.0/WhaleWorld-1.0.0.apk) |
-

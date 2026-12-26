@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-建议先切换到对应的发布标签。正式版 1.5.0 为 `v1.5.0`，Android 版本码 10502，包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.5.0 睡姿修正版的 Android 版本码为 10503。复现此构建时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。两个安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## 浏览器预览
 
@@ -42,12 +42,13 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 
 ## 回归测试
 
-使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖，执行本版两组重点用例。
+使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖，执行本版三组重点用例。
 
 ```powershell
 npm install --no-save --package-lock=false playwright-core@1.66.0
 node tests/long150.cjs
 node tests/bay150.cjs
+node tests/sleep150.cjs
 ```
 
 用例通过独立的浏览器上下文和模拟接口运行，不使用真实服务凭据。截图写入 `tests/`。其余测试可按文件单独运行。旧档迁移用例 `surf139.cjs`、`flowers1310.cjs` 需要从 [历代 Release](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases) 的 1.3.7、1.3.8、1.3.9 APK 中解压各自的 `assets/` 内容，让对应的 `build/baseline-版本号/index.html` 存在。

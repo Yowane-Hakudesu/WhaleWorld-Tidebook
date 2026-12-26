@@ -1,7 +1,37 @@
 // Keep the path and save on the approach tile. Bed, pool and bench own the
 // character layer while occupied, with their foreground drawn over her.
 let resting=null;
-const restArt=art('rest');
+const restArt=art('rest'),bedwear=art('bedwear'),awakeArt=art('awake');
+// Share one pose clock between the bed, dialogue portrait and HUD. A manual
+// wake-up has just 1200 ms left, including the opening of the eyes.
+function bedPose(r=resting){
+ if(r?.o.id!=='bed')return '';
+ const t=now-r.at,left=r.duration-t;
+ if(t<420||left<300)return '';
+ if(t<1100||left<790)return 'sit';
+ if(left<1260||t<1940)return 'awake';
+ if(t<2500||now-(r.turned??-5000)<135)return 'back';
+ return ['back','left','right'][r.side]||'back'
+}
+function bedFrame(pose){
+ const i=dressIndex();
+ if(pose==='awake'&&awakeArt.naturalWidth)return [awakeArt,i%2*627,i>=2?627:0,627];
+ const col=pose==='sit'?0:pose==='left'||pose==='right'?2:1;
+ // Alternate wardrobe sheet rows are nightcap, raincoat, yukata.
+ if(i&&bedwear.naturalWidth)return [bedwear,col*418,[0,418,0,836][i],418];
+ return [restArt,col*512,0,512]
+}
+function paintBedPose(c,pose,x,y,h,portrait=false){
+ if(!pose||prefs.model!=='hd')return false;
+ const [img,sx,sy,size]=bedFrame(pose);
+ if(!img.naturalWidth)return false;
+ const side=pose==='left'||pose==='right';
+ c.save();c.imageSmoothingEnabled=true;
+ c.translate(x,y);if(pose==='right')c.scale(-1,1);
+ const cx=portrait&&side ? .40 : .5;
+ c.drawImage(img,sx,sy,size,size,-cx*h,-h,h,h);
+ c.restore();return true
+}
 const ease=v=>{const n=clamp(v,0,1);return n*n*(3-2*n)};
 const sleeps=['仰睡','向左睡','向右睡'];
 function beginRest(id){
@@ -71,7 +101,7 @@ function rise(){
  if(resting)resting.duration=Math.min(resting.duration,now-resting.at+(resting.o.id==='bed'?1200:1500))
 }
 function restSprite(n,x,y,h,flip=false){
- if(dressIndex()&&wearScene(x+(n===2?(flip?-7:7):0),y-(n===1||n===2?12:0),h*(n<3?.94:1),0,flip,['enter','sleep','side','enter','soak','ouch'][n]))return;
+ if(dressIndex()&&n!==1&&n!==2&&wearScene(x,y,n===0?h*.94:h,0,flip,n===4?'soak':n===5?'ouch':'enter'))return;
  if(prefs.model==='hd'&&restArt.naturalWidth){
   ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.imageSmoothingEnabled=true;
   ctx.drawImage(restArt,(n%3)*512,Math.floor(n/3)*512,512,512,-h/2,-h,h,h);
@@ -90,7 +120,7 @@ function restSprite(n,x,y,h,flip=false){
  ctx.restore()
 }
 function drawCot(o,x,y){
- const r=resting?.o===o?resting:null,t=r?now-r.at:0;
+ const r=resting?.o===o?resting:null,t=r?now-r.at:0,pose=bedPose(r),hd=prefs.model==='hd';
  frame(x-23,y-60,47,62,'#c47b49',brown);frame(x-21,y-57,43,56,'#ffe8bd',brown);
  for(const i of [-22,20]){frame(x+i,y-63,4,10,ochre,brown);p(x+i+1,y-62,2,2,light)}
  frame(x-18,y-55,37,19,white,'#c88a60');p(x-16,y-39,33,2,'#dfc6a8');
@@ -98,13 +128,15 @@ function drawCot(o,x,y){
  if(r){
   const leave=r.duration-t,phase=Math.min(t,leave);
   const u=ease((t-1270)/1510)*ease((leave-480)/660);
-  top=y-10-Math.round((prefs.model==='hd'?21:13)*u+(phase>3100?Math.sin(now/620):0));
-  if(phase>=1100){
+  // Let the folded hands and chin clear the hem even at peak inhalation.
+  top=y-10-Math.round((hd?16:13)*u+(phase>3100?Math.sin(now/620):0));
+  if(hd ? pose&&pose!=='sit' : phase>=1100){
    const roll=clamp((now-(r.turned??-5000))/480,0,1);
-   const side=t<2500||roll<.28?0:r.side;
+   const side=hd ? (pose==='left'?1:pose==='right'?2:0) : (t<2500||roll<.28?0:r.side);
    const offset=side===1?-2:side===2?2:0;
-   restSprite(side?2:1,x+offset,y-4+Math.round(5*(1-ease((phase-1100)/320))-Math.sin(Math.PI*roll)*2),51,side===2);
-   if(t>3250){
+   const bottom=y-(hd?6:4)+Math.round(5*(1-ease(((hd?t:phase)-1100)/320))-Math.sin(Math.PI*roll)*2);
+   if(!paintBedPose(ctx,pose,x+offset,bottom,51))restSprite(side?2:1,x+offset,bottom,51,side===2);
+   if(t>3250&&leave>1260){
     for(let j=0;j<2;j++){
      const a=(t/2300+j*.5)%1,xx=x+16+Math.round(6*a),yy=y-50-Math.round(13*a);
      ctx.save();ctx.globalAlpha=1-a;for(let i=0;i<2;i++){p(xx,yy+i*4,5,1,navy);p(xx+1,yy+i*4-1,4,1,white)}
@@ -117,12 +149,16 @@ function drawCot(o,x,y){
  frame(x-21,top,43,height,'#477eb0','#334c73');
  p(x-19,top+2,39,Math.max(1,height-4),'#659ecc');p(x-19,top+1,39,5,'#c3f2ea');p(x-19,top+6,39,1,'#406b9b');
  for(let j=top+10;j<y-3;j+=8)for(let i=-15;i<=15;i+=10)patch(x+i,j,'#ddf6ed');
- if(r&&t>1280&&t<2980)for(const i of [-9,9]){oval(x+i,top,3,2,'#a05c52');oval(x+i,top-1,2,2,'#ffdbbb')}
+ if(!hd&&r&&t>1280&&t<2980&&r.duration-t>1260)for(const i of [-9,9]){oval(x+i,top,3,2,'#a05c52');oval(x+i,top-1,2,2,'#ffdbbb')}
  frame(x-23,y-4,47,7,'#d48f55',brown);p(x-21,y-3,43,1,'#ffcf85');
  if(r){
   const phase=Math.min(t,r.duration-t);
-  if(phase<420){const k=ease(phase/420);actor(x,y+15-k*13-Math.sin(k*Math.PI)*6,'me','front')}
-  else if(phase<1100)restSprite(0,x,y+3-4*ease((phase-420)/680),43)
+  const entry=hd&&t>r.duration/2?300:420;
+  if(phase<entry){const k=ease(phase/entry);actor(x,y+15-k*13-Math.sin(k*Math.PI)*6,'me','front')}
+  else if(hd ? pose==='sit' : phase<1100){
+   const bottom=y+3-4*ease((phase-entry)/(1100-entry));
+   if(!paintBedPose(ctx,pose,x,bottom,43))restSprite(0,x,bottom,43)
+  }
  }
 }
 function drawOnsen(o,x,y){

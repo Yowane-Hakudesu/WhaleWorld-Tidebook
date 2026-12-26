@@ -86,13 +86,24 @@ function cleanRig(body,fin,w,h){
  }
  body.putImageData(a,x,y);fin.putImageData(b,x,y)
 }
-function rigFor(f){
- const k=f.key+f.n;if(rigCache.has(k))return rigCache.get(k);
+const blinkArt=art('blink'),blinkCache=new Map();
+// Whole closed-eye frames. Register the feet and hair to the original
+// standing atlas before cutting its single moving tail.
+const blinkBounds={
+ mini:[68,26,494,575],raincoat:[728,26,424,575],
+ nightcap:[98,653,432,575],yukata:[718,653,445,575]
+};
+function rigFor(f,closed=false){
+ const cache=closed?blinkCache:rigCache,k=f.key+f.n;
+ if(cache.has(k))return cache.get(k);
  const [sx,sy,w,h,axis]=spriteRects[f.key][f.n],s=finSeams[f.key][f.n];
  const px=w-110,py=h-100;
  const layer=()=>{
   const el=document.createElement('canvas');el.width=w;el.height=h;
-  const c=el.getContext('2d');c.drawImage(art(f.key),sx,sy,w,h,0,0,w,h);return c
+  const c=el.getContext('2d');
+  if(closed)c.drawImage(blinkArt,...blinkBounds[f.key],0,0,w,h);
+  else c.drawImage(art(f.key),sx,sy,w,h,0,0,w,h);
+  return c
  };
  const body=layer(),fin=layer(),mask=new Path2D();
  mask.moveTo(px+s[0],h+1);
@@ -102,7 +113,7 @@ function rigFor(f){
  fin.globalCompositeOperation='destination-in';fin.fill(mask);
  try{cleanRig(body,fin,w,h)}catch(error){if(error.name!=='SecurityError')throw error}
  const r={w,h,axis,body:body.canvas,fin:fin.canvas,x:px+s[0]+6,y:py+s[1]-(f.n>=8&&f.n<12?12:3)};
- rigCache.set(k,r);return r
+ cache.set(k,r);return r
 }
 function wearScene(x,y,h,n=0,flip=false,style=''){
  const key=fabrics[dressIndex()][0];
@@ -111,54 +122,43 @@ function wearScene(x,y,h,n=0,flip=false,style=''){
 }
 function renderOutfit(f,x,y,surface=ctx){
  const ctx=surface;
- const {w,h,body,fin,axis,x:tx,y:ty}=rigFor(f),ratio=f.h/h;
  const idle=!walking&&!dash,breath=idle?Math.sin(now/570)*.015:0;
  const mood=f.mood||(f.style==='ouch'?'sad':tailMood()),pose=f.style?'':motion('me').poseNow;
  const wake=morningFace&&now<morningFace.end&&idle;
+ const blink=f.n===0&&blinkArt.naturalWidth&&f.style!=='portrait'&&
+  (f.style==='sleep'||f.style==='soak'||now%3860<118||wake&&morningFace.end-now>2800);
+ const {w,h,body,fin,axis,x:tx,y:ty}=rigFor(f,blink),ratio=f.h/h;
  const jump=idle&&pose==='jump'?5*Math.abs(Math.sin((poseEnd-now)/1450*Math.PI)):0;
  const bounce=idle&&S.moods.me===1&&reactionUntil.me>now?Math.abs(Math.sin(now/135))*1.6:0;
  ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(x,y-f.lift-jump-bounce);
  ctx.scale(f.flip?-ratio:ratio,ratio);
- if(f.style==='side')ctx.rotate(-.19);
  if(f.style==='soak')ctx.rotate(Math.sin(now/700)*.04);
  if(wake)ctx.rotate(.04*Math.sin(now/340));
  if(fear())ctx.translate(Math.sin(now/32),0);
  if(idle&&['work','water','gather'].includes(pose))ctx.rotate(-.15*Math.sin(now/220));
  if(idle&&['listen','sit','rest','brood'].includes(pose))ctx.scale(1,.93);
  ctx.translate(-axis,-h);
- const theta=f.style==='sleep'||f.style==='side'?.09*Math.sin(now/940):tailAngle();
+ const theta=f.style==='sleep'?.09*Math.sin(now/940):tailAngle();
  ctx.save();ctx.translate(tx-2-Math.abs(theta)*6,ty);ctx.rotate(theta);
  ctx.drawImage(fin,-tx,-ty);ctx.restore();
  // Ground the feet while the torso, shoulders and hair rise together.
  const rise=breath*h;
  ctx.drawImage(body,0,-rise,w,h+rise);
- if(f.n===0||f.n===3){
+ if(!blink&&(f.n===0||f.n===3)&&(mood==='scared'||mood==='sad')){
   const cy=([152,143,147,147][dressIndex()]||148)-rise*.5;
-  const blink=['sleep','side','soak'].includes(f.style)||f.style!=='portrait'&&now%3860<118||wake&&morningFace.end-now>2800;
-  if(blink||mood==='scared'||mood==='sad'||mood==='joy'&&f.n===0&&reactionUntil.me>now){
-   for(const side of [-1,1]){
-    const ex=w/2+side*26;
-    ctx.save();ctx.translate(ex,cy);
-    if(blink||mood==='joy'){
-     ctx.beginPath();ctx.ellipse(0,1,17,15,0,0,Math.PI*2);ctx.fillStyle='#ffdfd3';ctx.fill();
-     ctx.beginPath();ctx.moveTo(-13,0);ctx.quadraticCurveTo(0,blink?9:-14,13,0);
-     ctx.strokeStyle='#33233d';ctx.lineWidth=4;ctx.lineCap='round';ctx.stroke()
-    }else{
-     ctx.beginPath();ctx.moveTo(side*13,-14);ctx.quadraticCurveTo(0,-20,-side*10,-21);
-     ctx.strokeStyle='#3d385f';ctx.lineWidth=3;ctx.lineCap='round';ctx.stroke();
-     ctx.fillStyle='#91dbf5';ctx.beginPath();ctx.ellipse(9*side,16+Math.sin(now/170)*2,4,6,0,0,Math.PI*2);ctx.fill()
-    }
-    ctx.restore()
-   }
-   if(!blink&&(mood==='sad'||mood==='scared')){
-    ctx.save();ctx.translate(w/2,cy+17);
-    ctx.fillStyle='#ffdfd3';ctx.beginPath();ctx.ellipse(0,0,10,8,0,0,Math.PI*2);ctx.fill();
-    ctx.lineWidth=2;ctx.strokeStyle='#984c62';ctx.beginPath();
-    if(mood==='sad'){ctx.moveTo(-6,2);ctx.quadraticCurveTo(0,-4,6,2)}
-    else{ctx.ellipse(0,0,4,5,0,0,Math.PI*2);ctx.fillStyle='#a95564';ctx.fill()}
-    ctx.stroke();ctx.restore()
-   }
+  for(const side of [-1,1]){
+   ctx.save();ctx.translate(w/2+side*26,cy);
+   ctx.beginPath();ctx.moveTo(side*13,-14);ctx.quadraticCurveTo(0,-20,-side*10,-21);
+   ctx.strokeStyle='#3d385f';ctx.lineWidth=3;ctx.lineCap='round';ctx.stroke();
+   ctx.fillStyle='#91dbf5';ctx.beginPath();ctx.ellipse(9*side,16+Math.sin(now/170)*2,4,6,0,0,Math.PI*2);ctx.fill();
+   ctx.restore()
   }
+  ctx.save();ctx.translate(w/2,cy+17);
+  ctx.fillStyle='#ffdfd3';ctx.beginPath();ctx.ellipse(0,0,10,8,0,0,Math.PI*2);ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle='#984c62';ctx.beginPath();
+  if(mood==='sad'){ctx.moveTo(-6,2);ctx.quadraticCurveTo(0,-4,6,2)}
+  else{ctx.ellipse(0,0,4,5,0,0,Math.PI*2);ctx.fillStyle='#a95564';ctx.fill()}
+  ctx.stroke();ctx.restore()
  }
  ctx.restore()
 }

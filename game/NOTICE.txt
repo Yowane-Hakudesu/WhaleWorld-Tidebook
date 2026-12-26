@@ -1,5 +1,5 @@
 Whale World · 潮汐手账
-Copyright (C) 2026 Yowane-Hakudesu and contributors
+Program code copyright (C) 2026 Yowane-Hakudesu and contributors
 由GPT-6.3 Astra 辅助制作
 
 The program code is free software. You may redistribute it and/or modify it
@@ -8,9 +8,12 @@ by the Free Software Foundation. It is distributed without any warranty,
 including the implied warranties of merchantability or fitness for a particular
 purpose. See COPYING.txt for the full license.
 
-Corresponding source for v1.5.0
-https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/tree/v1.5.0
+Corresponding source for v1.5.0 (Android build 10503)
+https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/tree/v1.5.0-build10503
 
-The separate character designs, visual artwork, promotional images, name
-and branding are reserved to their respective rightsholders. The code
-license does not grant a license to those assets or trademarks.
+溟月的原始角色形象来自公开的第三方作品，项目作者并非原作者，
+不主张对该角色形象享有权利。代码许可不涵盖角色、美术或品牌。
+The project author did not create the original character depicted as Mingyue
+and claims no rights to that character. The GPL applies to the program code.
+Rights in the artwork, character designs and branding remain with their
+respective holders. No third-party rights are granted by this notice.

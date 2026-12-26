@@ -103,10 +103,11 @@ function drawBust(canvas,id){
  const [file,offset]=portraitIndex[id]||['round',0],img=art(small?'porthole':file);
  if(!img.naturalWidth)return;
  c.imageSmoothingEnabled=true;
- if(id==='me'&&!S.echo&&dressIndex()&&prefs.model==='hd'){
-  const key=fabrics[dressIndex()][0],asleep=resting?.o.id==='bed';
+ if(id==='me'&&paintBedPose(c,bedPose(),128,398,398,true))return;
+ if(id==='me'&&dressIndex()&&prefs.model==='hd'){
+  const key=fabrics[dressIndex()][0];
   if(art(key).naturalWidth){
-   renderOutfit({key,n:!asleep&&mood===1?3:0,h:364,lift:0,style:asleep?'sleep':'portrait',mood:['calm','joy','scared','sad'][mood]},128,360,c);return
+   renderOutfit({key,n:mood===1?3:0,h:364,lift:0,style:'portrait',mood:['calm','joy','scared','sad'][mood]},128,360,c);return
   }
  }
  if(small){c.drawImage(img,mood%2*627,Math.floor(mood/2)*627,627,627,0,0,256,256);return}
@@ -121,7 +122,7 @@ function drawBust(canvas,id){
 }
 function updatePortrait(){
  const el=$('portrait'),v=S.echo?'wisp'+ghostFace():troubled()?3:motion('me').emotion;
- const k=[v,dressIndex(),prefs.model,resting?.o.id].join('-');
+ const k=[v,dressIndex(),prefs.model,resting?.o.id,bedPose()].join('-');
  if(el.dataset.mood!==k){el.dataset.mood=k;drawBust(el,'me')}
 }
 function paintSamples(){
