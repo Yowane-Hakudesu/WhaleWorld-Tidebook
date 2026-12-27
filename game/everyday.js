@@ -202,7 +202,7 @@ function relation(a,b){
 }
 function linkName(r){return r.value<0?'有些隔阂':r.value>=45?'挚友':r.value>=20?'亲近':r.value>=5?'熟悉':'初识'}
 function startStreetTalk(){
- nextPair=now+12000;
+ nextPair=now+12000;if(stroll)return;
  if(!sheet.hidden||stunned()||meeting||helping||map!==town)return;
  const freeNow=o=>!o.walk&&!o.topple&&!voicesOnMap.has(o.id)&&!todo.includes(o)&&!(o.greetUntil>now)&&!(o.surprised>now)&&!S.travel.list.some(v=>v.talking===o.id&&v.wait>clock());
  const available=streetResidents().filter(freeNow);if(available.length<2)return;
@@ -279,7 +279,7 @@ function joinTalk(){
 function storiesFor(id){
  const b=S.book,m=b.talks.find(t=>t.a===id||t.d===id);
  const peer=m&&(id===m.a?m.d:m.a);
- return {最近街坊故事:peer?relation(id,peer).news:undefined,近况:routineLabel(id),爱好:neighborsBook[id][3],愿望:neighborsBook[id][5],...(peer?{最近往来:people[peer][0]+' · '+linkName(relation(id,peer))+'，'+(id===m.a?m.hello:m.reply)}:{})}
+ return {街角来信:letterContext(id),最近街坊故事:peer?relation(id,peer).news:undefined,近况:routineLabel(id),爱好:neighborsBook[id][3],愿望:neighborsBook[id][5],...(peer?{最近往来:people[peer][0]+' · '+linkName(relation(id,peer))+'，'+(id===m.a?m.hello:m.reply)}:{})}
 }
 function openNotebook(tab='wish',id){
  const b=S.book,p=b.plan;
@@ -290,7 +290,7 @@ function openNotebook(tab='wish',id){
   html=card('<small>'+locationName()+'　·　溟月在想</small><h3>'+esc(everydayThought())+'</h3><p>'+(status?'等好起来，再接着完成心愿。':p.done?'心愿已完成':(p.kind==='pie'?'采海莓 → 磨面粉 → 烤派':p.kind==='wind'?'捡贝壳 → 回家挂风铃':p.line))+'</p>'+
    (status?btn('care',status==='ghost'?'去复活':'照顾溟月','major'):p.done?'':btn('book/go','一起去 · '+places[wishStep()].label,'major')))+
    '<small>已完成 '+b.wins+' 个心愿。开启「自己逛」后她会找空闲时间出门。「陪我发呆」只在附近行动。</small>'+
-   '<h3>今天的小事</h3>'+btn('archive/event','全部足迹')+b.events.slice(-4).reverse().map(e=>'<p class="paper">'+when(e.at)+'　'+esc(e.note)+'</p>').join('');
+   '<h3>今天的小事</h3>'+btn('letters/day','时光轴')+btn('archive/event','全部足迹')+b.events.slice(-4).reverse().map(e=>'<p class="paper">'+when(e.at)+'　'+esc(e.note)+'</p>').join('');
  }
  if(tab==='town'){
   if(id&&neighborsBook[id]){

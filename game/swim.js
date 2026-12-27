@@ -84,6 +84,12 @@ function paddle(x,y){
  if(auto)setAuto(false);
  returning=false;follow();
  strokes=swimRoute(x,y);
+ // One diagonal key or tap is still two water cells. Face the same way
+ // through both strokes without cutting corners or skipping depth checks.
+ const dx=x-Math.round(hero.x),dy=y-Math.round(hero.y);
+ if(strokes.length===2&&Math.abs(dx)===1&&Math.abs(dy)===1&&swimmable(x,y)){
+  for(const tile of strokes)strideHeadings.set(tile,dx>0?'right':'left')
+ }
  if(!swimmable(x,y)&&!strokes.length)swimBack();
  else if(!strokes.length)show('这里游不过去，试试附近水面。')
 }
@@ -123,7 +129,7 @@ function waterUpdate(dt){
   }
   if(strokes.length){
    const [x,y]=strokes[0],a=x-hero.x,b=y-hero.y,d=Math.hypot(a,b),v=dt*(activeGood('fin')?3.5:2.35);
-   hero.face=Math.abs(a)>Math.abs(b)?a>0?'right':'left':b>0?'front':'back';
+   hero.face=travelFace(strokes,hero.x,hero.y,hero.face);
    if(d<=v){
     if(free(town,x,y)){dryLand(x,y);return}
     if(!swimmable(x,y)){swimBack();return}

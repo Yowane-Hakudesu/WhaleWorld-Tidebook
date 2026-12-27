@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 const runtime=process.env.WHALE_ELECTRON_DIST||'node_modules/electron/dist';
 if(!fs.existsSync(runtime+'/electron.exe'))throw Error('Install the Windows x64 Electron distribution first.');
-const out='../build/WhaleWorld-1.5.1-Windows',root=out+'/resources/app',src='./';
+const out='../build/WhaleWorld-1.5.2-Windows',root=out+'/resources/app',src='./';
 if(fs.existsSync(out))throw Error('Choose a clean build directory. Output already exists: '+out);
 {
  fs.cpSync(runtime,out,{recursive:true,filter:p=>!p.endsWith('electron.exe')&&!p.endsWith('default_app.asar')});
@@ -20,7 +20,7 @@ if(fs.existsSync(out))throw Error('Choose a clean build directory. Output alread
  const iconsNew=R.Data.IconFile.from(ico).icons.map(v=>v.data);
  for(const i of R.Resource.IconGroupEntry.fromEntries(res.entries))R.Resource.IconGroupEntry.replaceIconsForResource(res.entries,i.id,i.lang,iconsNew);
  for(const vi of R.Resource.VersionInfo.fromEntries(res.entries)){
-  vi.setFileVersion(1,5,1,0,1033);vi.setProductVersion(1,5,1,0,1033);
+  vi.setFileVersion(1,5,2,0,1033);vi.setProductVersion(1,5,2,0,1033);
   vi.setStringValues({lang:1033,codepage:1200},{FileDescription:'Whale World',ProductName:'Whale World',CompanyName:'Whale World',InternalName:'WhaleWorld',OriginalFilename:'WhaleWorld.exe'});
   vi.outputToResourceEntries(res.entries)
  }

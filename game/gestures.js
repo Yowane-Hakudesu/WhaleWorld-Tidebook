@@ -40,7 +40,8 @@ function finishZoom(){
  save()
 }
 function residentFacing(o){
- if(!o.walk&&o.watchSeaUntil>now)return o.face;
+ // Preserve the route heading for the single idle frame between two steps.
+ if(!o.walk&&(o.watchSeaUntil>now||stroll?.plans[o.id]||strollReturns.has(o)))return o.face;
  const dx=hero.x-o.x;
  return o.walk?o.face:Math.abs(hero.y-o.y)<1.5&&Math.abs(dx)<3&&Math.abs(dx)>.65?dx<0?'left':'right':'front'
 }

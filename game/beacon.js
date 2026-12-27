@@ -61,6 +61,7 @@ if(window.whalePC)(()=>{
  ['..bbbbbb','.bgggggb','ybggbbgb','.bgggggb','ybggbbgb','.bgggggb','ybgggggb','.bbbbbbb'],
  ['.rr..rr.','ryrrrrrr','ryrrrrrr','rrrrrrrr','.rrrrrr.','..rrrr..','...rr...','........'],
  ['...rr...','..rrrr..','.rrrrrr.','rrrrrrrr','.byyyyb.','.bygbyb.','.bygbyb.','.bbggbb.'],
+ ['........','yyyyyyyy','ybyyyyby','yybbbbyy','yybrrbyy','ybyrryby','yyyyyyyy','........'],
  ['....y...','.y.....y','...yyy..','..yyyyy.','y.yyyyy.','..ggggg.','.ggggggg','gggggggg']
  ];
  [...nav.children].forEach((button,i)=>{

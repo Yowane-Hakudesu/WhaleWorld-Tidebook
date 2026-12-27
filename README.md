@@ -3,10 +3,10 @@
 # Whale World · 潮汐手账
 
 <p align="center">
-  <strong>v1.5.1　鲸湾，抵达桌面</strong><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1-Windows.zip"><strong>下载 Windows x64 · ZIP · 217.4 MiB</strong></a>　｜　
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1.apk"><strong>下载 Android · APK · 69.9 MiB</strong></a><br>
-  <a href="#v151">本次更新</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.1">发布页</a>　·　<a href="SHA256SUMS">SHA-256</a>　·　<a href="BUILD.md">从源码构建</a>　·　<a href="#archive">历代版本</a>
+  <strong>v1.5.2　街角来信</strong><br>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.2/WhaleWorld-1.5.2-Windows.zip"><strong>下载 Windows x64 · ZIP · 217.5 MiB</strong></a>　｜　
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.2/WhaleWorld-1.5.2.apk"><strong>下载 Android · APK · 70.0 MiB</strong></a><br>
+  <a href="#v152">本次更新</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.2">发布页</a>　·　<a href="SHA256SUMS">SHA-256</a>　·　<a href="BUILD.md">从源码构建</a>　·　<a href="#archive">历代版本</a>
 </p>
 
 <img align="right" width="36%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸、摇尾巴">
@@ -17,8 +17,8 @@
 
 **离线可玩 · 在线 AI 自选 · 双端各自存档，暂不互通**
 
-- **Windows 10 / 11 x64**　把 ZIP 完整解压到新文件夹，运行 WhaleWorld.exe。更新前退出旧版，保留整个新目录。免安装版未做 Windows 代码签名。
-- **Android 10 及以上**　安装 APK。已有官方版或 1.5.1 测试版请直接覆盖升级。卸载或清除应用数据会删除本地进度。
+- **Windows 10 / 11 x64**　把 ZIP 完整解压到新文件夹，运行 WhaleWorld.exe。更新前请从托盘或窗口完全退出旧版，保留本机存档。免安装版未做 Windows 代码签名。
+- **Android 10 及以上**　安装 APK（构建 10508）。已有同签名的官方版或 1.5.2 测试版（10507），请直接覆盖升级。卸载或清除应用数据会删除本地进度。
 
 由GPT-6.3 Astra 辅助制作
 
@@ -31,6 +31,51 @@
  <a href="images/emotes/tear.gif"><img width="18%" src="images/emotes/tear.gif" alt="委屈"></a>
  <br><sub>点小表情看原图　·　<a href="images/mingyue.gif">查看 1∶1 游戏画面动图</a></sub>
 </p>
+
+<a id="v152"></a>
+
+## 1.5.2 · 街角来信
+
+泡泡在月牙海滩找到一片蓝玻璃。她想托溟月把它送到灯塔，看看汐会用它做什么。等到这张留言出现，陪她跑一趟吧。
+
+**Windows 按 N，或在两端点「委托 → 街角来信」。** 留言板每天换上三张新留言，一次可以接一张。来不及送完，明天再来，取好的东西还在。
+
+![Windows 版街角来信，右侧留言板上有汐写给空的「补上北边的星」](images/letters152/board.png)
+
+### 给朋友捎点东西
+
+1. **去取件**　点「接下留言 → 带我取件」。物品已经留好，免费领取。想把这趟路交给她，点「交给溟月」。
+2. **找收件人**　亲自带路时，取好东西再点地图左上方的小信封。街坊下班回家了，也可以送上门。交到对方手里，溟月能攒下 **10 枚零花钱**。
+3. **读回信**　八个故事各有一封回信。翻开「回信册」，能看到第一次送达的日期和一共跑了几趟。点「回看那天」，再读读当时发生的小事。
+
+<p align="center">
+ <img width="30%" src="images/letters152/pin.png" alt="在月牙海滩取好海玻璃后，左上角出现送给汐的小信封">
+ <img width="30%" src="images/letters152/replies.png" alt="回信册里的八枚邮戳和娜娜的回信">
+ <img width="30%" src="images/letters152/purse.png" alt="溟月的零钱包，可以选下一份礼物送给谁">
+ <br><sub>取件、回信与零钱包　·　手机尺寸的浏览器预览</sub>
+</p>
+
+### 她也有自己的零钱包
+
+想给凛挑贝壳邮票，还是给娜娜买条发带？在「零钱包」选一位朋友，攒够钱就能去海风杂货铺。溟月买礼物只花自己的零钱，保留你的钱包和背包。她和你共享店里的库存，路上遇到涨价或售罄，这一趟就先不买。
+
+「自己逛时接留言」和「自己逛时挑礼物」**默认都关闭**。可以分别在留言板、零钱包下方打开。开启后，溟月每天最多自己选一张留言、主动送一份礼物。下雨、肚子饿或已经有约，她会先忙眼前的事。试试问她「零花钱还剩多少？」
+
+<img align="right" width="26%" src="images/letters152/pair.png" alt="手机尺寸浏览器预览，沫沫和露露的共同行迹与海滩邀约">
+
+### 顺路看看街坊
+
+进「街坊往来 → 共同行迹」，约两位街坊去散步，或看看她们自己约在了哪里。沫沫想听贝壳里的潮声，凛想商量新邮戳的图案。点「看看她们」，镜头会移到约定地点。等两个人都走到了，才会留下这次见面的记录。每一对街坊都有自己的最近五件小事。
+
+**鲸湾小报** 会登出送件和碰面的消息，也能查今日天气、蛋糕价格与余量。**我的时光轴** 可以按日期翻看个人足迹、对话与日记。对话原文和「你说过」的记忆默认收起，私人聊天不会登上小报。
+
+### 斜着走也能稳稳迈步
+
+修复了斜走时侧身和背身反复切换的问题，四套衣装、像素与精绘模式一起受益。沿原路改点目的地时减少了回头，按住方向键连续走路更连贯。斜向游泳时，两个相邻水格之间的动作也会保持同一朝向。
+
+<br clear="all">
+
+[第一天可以做什么](#firstday) · [电脑操作和后台陪伴](#v151) · [长期记忆与旅舍](#v150)
 
 <a id="v151"></a>
 
@@ -67,10 +112,13 @@
 
 [回看 1.5.0 的长期记忆、旅舍与换装更新](#v150)
 
+<a id="firstday"></a>
+
 ## 第一天，沿海边走走
 
 | 想做什么 | 在哪里开始 |
 | --- | --- |
+| 接一张街坊留言 | Windows 按 N，或点「委托 → 街角来信」。接下留言去取件，送到后翻开回信册。 |
 | 看清溟月的表情 | 滚轮或双指放大到 380%，拖动地图看远处，点「回到溟月」继续跟随。轻点她试试摸头，长按可以抱起再轻轻放下。 |
 | 赶海、赶集 | 退潮时找珍珠、海玻璃和漂流瓶。到海风杂货铺看半小时一换的行情、限量商品和收购单。 |
 | 赚贝壳币 | 钓鱼、照料牧场、去茶屋帮工。把海莓和面粉做成蛋糕，或把珍珠串成项链。完成委托后别忘了领奖。 |
@@ -155,7 +203,7 @@
 2. 填入 HTTPS 地址、模型 ID 和鉴权信息。特殊路径可选「原样使用完整地址」。核对预览，再测试并保存。需要非流式 JSON。Android 仅支持 HTTPS，Windows 另允许本机回环地址使用 HTTP。不支持查询参数、仅流式输出或专用签名协议。
 3. 换服务后要重新开启在线接管。自动请求限前台，每天最多 60 次，间隔至少两分钟。自动规划、旅人在线互动和自动日记共用额度。手动聊天、写作和测试服务另计，可能收费。
 
-**你选择的服务会收到什么？** 根据功能，游戏会发送相关对话、记忆、经历和当前状态。切换服务后，相关旧记忆也可能发给新服务。只连接信任的地址，截图和反馈请遮住密钥与私人内容。存档没有云同步。
+**你选择的服务会收到什么？** 根据功能，游戏会发送相关对话、记忆、经历和当前状态。和溟月在线聊天时，这些信息可能包括零花钱余额、近期收支和手头的留言。和街坊在线聊天时，可能包括对方参与的近期往来。切换服务后，相关旧记忆也可能发给新服务。只连接信任的地址，截图和反馈请遮住密钥与私人内容。存档没有云同步。
 
 ## 源码与许可
 
@@ -171,6 +219,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.5.2](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.2) | 街角来信 | [Windows](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.2/WhaleWorld-1.5.2-Windows.zip) · [Android](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.2/WhaleWorld-1.5.2.apk) |
 | [v1.5.1](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.1) | 鲸湾，抵达桌面 | [Windows](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1-Windows.zip) · [Android](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1.apk) |
 | [v1.5.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.0) | 潮声长记 | [APK · 65.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.0/WhaleWorld-1.5.0.apk) |
 | [v1.4.1](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.1) | 星灯安居 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.1/WhaleWorld-1.4.1.apk) |

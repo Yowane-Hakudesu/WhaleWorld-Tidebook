@@ -19,14 +19,14 @@ if(window.whalePC) (() => {
  const rail=put('pcRail','aside','<div class="pcBinding"></div><div class="pcDate"><b>潮汐手账</b><time id="pcDate"></time></div>'+
   '<button data-ui="sky" id="pcSky"><span id="pcNow"></span><b id="pcWeather"></b><span id="pcNext"></span></button>'+
   '<section class="pcCard"><h3>溟月的近况</h3><div id="pcVitals"></div><p id="pcThought"></p></section>'+
-  '<nav>'+[['bag','随身背包','bag','B'],['notes','小本子','book','J'],['people','居民册','heart','R'],['isle','小镇生活','home','L'],['sky','天气手账','wave','T']].map(([v,l,k,h])=>'<button data-ui="'+v+'">'+icon(k)+l+'<kbd>'+h+'</kbd></button>').join('')+'</nav>'+
+  '<nav>'+[['bag','随身背包','bag','B'],['notes','小本子','book','J'],['people','居民册','heart','R'],['isle','小镇生活','home','L'],['letters','街角来信','book','N'],['sky','天气手账','wave','T']].map(([v,l,k,h])=>'<button data-ui="'+v+'">'+icon(k)+l+'<kbd>'+h+'</kbd></button>').join('')+'</nav>'+
   '<footer>W A S D　移动　 ·　滚轮缩放<br>按住溟月可以抱起她</footer>');
  function railVisible(v){body.classList.toggle('rail',v);$('sideToggle').classList.toggle('picked',v);resize();render()}
  function compact(on){body.classList.toggle('miniPC',on);$('miniToggle').title=on?'回到大窗口':'置顶小窗';$('miniToggle').lastElementChild.textContent=on?'还原':'置顶小窗';resize()}
  $('sideToggle').onclick=()=>{if(!sheet.hidden)closePanel();railVisible(!body.classList.contains('rail'))};
  $('miniToggle').onclick=()=>pc.command('compact');
  $('pcKeys').onclick=()=>openPanel('键盘与鼠标','<div class="pcShortcuts">'+[
-  ['W A S D / 方向键','移动或游泳'],['E','与近处的人或物互动'],['空格','自己逛 / 接手'],['C','聊天'],['M','去哪儿'],['B','背包'],['J','小本子'],['R','居民册'],['L','小镇生活'],['T','天气手账'],['Shift','瞄准冲刺，再点目的地'],['F','镜头跟随'],['Esc','收起面板或取消瞄准'],['Tab','展开 / 收起手账'],['F9','置顶小窗 / 还原'],['F11','全屏 / 还原']
+  ['W A S D / 方向键','移动或游泳'],['E','与近处的人或物互动'],['空格','自己逛 / 接手'],['C','聊天'],['M','去哪儿'],['B','背包'],['J','小本子'],['R','居民册'],['L','小镇生活'],['N','街角来信'],['T','天气手账'],['Shift','瞄准冲刺，再点目的地'],['F','镜头跟随'],['Esc','收起面板或取消瞄准'],['Tab','展开 / 收起手账'],['F9','置顶小窗 / 还原'],['F11','全屏 / 还原']
  ].map(([k,v])=>'<div><kbd>'+k+'</kbd>'+v+'</div>').join('')+'</div><p class="paper">鼠标点击行走，按住地图拖动，滚轮缩放。快速来回拖动标题栏会摇晃小镇，可在设置里关闭。</p>','keys');
  function railTick(){
   if(document.hidden||rail.offsetWidth===0)return;
@@ -50,9 +50,9 @@ if(window.whalePC) (() => {
  const keys=new Set(),dirs={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]};
  let keyboard=false;
  const textFocus=()=>document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
- function stride(){
+ function stride(continuing=false){
   if(!keys.size||paused||!sheet.hidden||textFocus()||lift||flight||drag||dash||stunned()||fear()||rescue||healthState()&&condition!=='ghost')return;
-  if(keyboard&&(walking||S.swim&&strokes.length))return;
+  if(!continuing&&keyboard&&(walking||S.swim&&strokes.length))return;
   let dx=0,dy=0;for(const k of keys){dx+=dirs[k][0];dy+=dirs[k][1]}
   dx=Math.sign(dx);dy=Math.sign(dy);if(!dx&&!dy)return;
   const x=Math.round(hero.x)+dx,y=Math.round(hero.y)+dy;
@@ -64,6 +64,8 @@ if(window.whalePC) (() => {
   if(!around(map,sx,sy).some(([a,b])=>a===x&&b===y))return;
   path=[[x,y]];walking=true;action='散步'
  }
+ // Keep the gait continuous across tile boundaries while keys stay down.
+ continueStride=()=>{if(keyboard&&keys.size&&!todo.length&&!auto&&condition!=='ghost')stride(true)};
  function clear(){keys.clear();keyboard=false}
  window.addEventListener('blur',clear);window.addEventListener('pointerdown',clear,true);
  window.addEventListener('keyup',e=>{keys.delete(e.code);if(!keys.size&&!walking)keyboard=false});
@@ -76,7 +78,7 @@ if(window.whalePC) (() => {
    e.preventDefault();if(!e.repeat){keys.add(k);stride()}return
   }
   if(e.repeat)return;
-  const v={KeyB:'bag',KeyC:'chat',KeyM:'map',KeyJ:'notes',KeyR:'people',KeyL:'isle',KeyT:'sky',KeyF:'focus',Space:'auto',ShiftLeft:'dash',ShiftRight:'dash'}[k];
+  const v={KeyB:'bag',KeyC:'chat',KeyM:'map',KeyJ:'notes',KeyR:'people',KeyL:'isle',KeyN:'letters',KeyT:'sky',KeyF:'focus',Space:'auto',ShiftLeft:'dash',ShiftRight:'dash'}[k];
   if(v){if(!sheet.hidden&&['auto','dash'].includes(v))return;e.preventDefault();enableSounds();dispatch(v);return}
   if(k==='KeyE'&&sheet.hidden){
    const distance=o=>Math.hypot(o.gx-hero.x,o.gy-hero.y);

@@ -54,7 +54,7 @@ function sensing(){
 function playerRequest(id,q){
  const n=++serial;ticket[id]=n;pending[id]=q;emote(id,socialTone(q)<0?3:feeling(q));chat(id);
  const history=historyOf(id).filter(([a,b])=>!a||!profileFact(id,a)||b===profileFact(id,a)).slice(-7).map(([a,b])=>[short(a,90),short(b,90)]);
- const role=id==='me'?{name:'溟月',状态:sensing(),作息:sleepInfo(),关系:ties(id)}:residentContext(id,q);
+ const role=id==='me'?{name:'溟月',状态:sensing(),街角来信:letterContext(id),作息:sleepInfo(),关系:ties(id)}:residentContext(id,q);
  const data={serial:n,...role,往事:longContext(id,q),记忆:recall(id),相关经历:lifeContext(id,q),珍藏:bestMemory(id,q).map(m=>short(m,85)),偏好:S.facts[id]||'',近期:history,玩家:q};
  try{native.ask(id,JSON.stringify(data))}catch{receiveAI(id,'','请求未发出',0,n)}
  setTimeout(()=>{if(ticket[id]===n)receiveAI(id,'','等待超时',0,n)},55000)
@@ -158,7 +158,8 @@ function worldTick(){
   return true
  }
  if(fullness()<25&&snack()){quietStop();return true}
- if(actWish())return true;
+ if(letterAuto()||actWish())return true;
+ if(now<letterRetry&&now<stopAt&&(S.letters.job?.auto||S.letters.free&&S.letters.shopping?.paid))return true;
  return think()
 }
 function handleWorld(task,text,error){

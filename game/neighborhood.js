@@ -13,7 +13,7 @@ function socialTurn(a,d,r,hello,reply,score){
   l[a].pay-=2;l[d].mood=Math.min(100,l[d].mood+4);r.gift=gift;r.giver=a;
   hello='送你一份'+gift+'，昨天特意留的。';reply='原来你还记得，谢谢你！';score=7;news=A+'把'+gift+'送给了'+D+'。'
  }else news=A+'和'+D+(r.count?'又聊起了各自的日常。':'第一次聊了起来。');
- r.news=news;reportIsland('street',news);
+ r.news=news;pairNote(a,d,news);reportIsland('street',news);
  return {hello,reply,score}
 }
 function linksPage(k,t){
@@ -27,7 +27,7 @@ function linksPage(k,t){
  }
  const rows=pairs.map(({a,d,r},i)=>({a,d,r,i})).sort((x,y)=>Number(!!y.r.dispute)-Number(!!x.r.dispute)||(y.r.at||0)-(x.r.at||0)||x.r.value-y.r.value);
  openPanel('街坊往来','<small>居民会结识、互赠小礼物，也会闹别扭。可以帮忙捎话，或等她们自己说开。</small>'+rows.map(({a,d,r,i})=>
- '<div class="tideRow twins"><canvas data-actor="'+a+'"></canvas><canvas data-actor="'+d+'"></canvas><div><b>'+people[a][0]+' × '+people[d][0]+' · '+(r.dispute?'误会':linkName(r))+'</b><small>'+esc(r.news||'还没有新消息')+(r.gift?'　留念 · '+r.gift:'')+'</small></div>'+((r.dispute||r.value<0)&&!healthState()?btn('isle/heal/'+i,'捎话'):'')+'</div>').join('')+backIsle(),'links')
+ '<div class="tideRow twins"><canvas data-actor="'+a+'"></canvas><canvas data-actor="'+d+'"></canvas><div><b>'+people[a][0]+' × '+people[d][0]+' · '+(r.dispute?'误会':linkName(r))+'</b><small>'+esc(r.news||'还没有新消息')+(r.gift?'　留念 · '+r.gift:'')+'</small>'+btn('letters/pair/'+a+'_'+d,'共同行迹 · '+r.count)+'</div>'+((r.dispute||r.value<0)&&!healthState()?btn('isle/heal/'+i,'捎话'):'')+'</div>').join('')+backIsle(),'links')
 }
 // Existing job numbers 0–5 are saved as-is. Three workstations per shift.
 const openings=[['bakery','烤面包'],['post','分信件'],['tea','沏花茶'],['fishery','理鱼筐'],['studio','穿珠饰'],['shop','理货架'],['mill','磨面粉'],['barn','照料小羊'],['museum','讲解展品'],['spa','叠浴巾']];

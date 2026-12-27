@@ -1,0 +1,78 @@
+/* A pocket post office, with the same paper and ink in both shells. */
+#sheet .postLink{width:100%;margin:9px 0 12px;padding:10px 13px;display:flex;align-items:center;text-align:left;gap:13px;line-height:1.45;background:linear-gradient(115deg,#173961,#205174);border:2px solid #bd9559;color:#ffe1a1;box-shadow:inset 0 0 0 2px #284564,0 3px #ac7c42;border-radius:13px}
+#sheet .postLink i{display:block;width:30px;height:21px;border:2px solid #cf9957;position:relative;background:#ffefca;transform:rotate(-9deg);box-shadow:2px 2px #132e4d}
+#sheet .postLink i:before{content:'';position:absolute;left:3px;top:-8px;width:17px;height:17px;transform:rotate(45deg);border:solid #cf9957;border-width:0 2px 2px 0}
+#sheet .postLink i:after{content:'';position:absolute;left:10px;top:7px;width:7px;height:7px;background:#c66147;border-radius:50%}
+#sheet .postLink strong{margin-left:auto;font-size:24px}
+#sheet .postLink small{display:block;font-size:12px;color:#deedf8}
+#sheet .postNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0 13px}
+#phone #sheet .postNav button{padding:8px 0;font-size:13px;min-width:0;white-space:nowrap;text-align:center}
+.postScene,.postWallet{background:#204b67;border:2px solid #b8874c;position:relative;color:#fff5cb;isolation:isolate;overflow:hidden;border-radius:10px;box-shadow:0 2px #9d7038}
+.postScene{width:100%;aspect-ratio:184/48;min-height:72px;display:flex;flex-direction:column;justify-content:center;padding-left:14px;gap:3px}
+.postScene canvas,.postScene:after{position:absolute;width:100%;height:100%;inset:0;z-index:-2;image-rendering:pixelated}
+.postScene:after{content:'';background:linear-gradient(90deg,#112e50f7,#153954d9 29%,#17304c00 64%);z-index:-1}
+.postScene span{color:#ffdf91;font-size:12px;letter-spacing:.3px}
+.postScene b{color:#fff8de;font-size:clamp(18px,5vw,22px);text-shadow:1px 2px #163551;letter-spacing:1px}
+#sheet .postCaption,.coinLine,.postCard header,.postRoad,.postButtons,.pairHead,#postDate{display:flex;gap:8px;align-items:center}
+#sheet .postCaption,.coinLine,.postRoad,.pairHead{justify-content:space-between}
+#sheet .postCaption{margin:15px 0 9px;font-size:13px;color:#305e6b;font-weight:bold}
+#sheet .postCaption button,#sheet .twins button[data-ui^="letters/"]{font-size:12px;padding:6px 10px}
+#sheet .postCard{background:#fffdf2;padding:13px;border:1px solid #dfc18c;border-radius:10px;box-shadow:0 3px #b6824526;line-height:1.55;font-size:14px;margin:10px 0 14px;color:#234557;overflow-wrap:anywhere}
+#sheet .postCard.ongoing{border:2px solid #369991;background:#f7fffa}
+#sheet .postCard.signed{background:#f3eee1;border-style:dashed}
+#sheet .postCard header{position:static;margin:0;padding:0;background:none;text-shadow:none;border:0;box-shadow:none;justify-content:flex-start}
+#sheet .postCard header canvas,.pairHead canvas{height:46px;width:46px;flex-shrink:0;border-radius:50%;background:#d6eee9;border:2px solid #a0cec6}
+#sheet .postCard header .goodsPic{margin:0 0 0 auto;flex:none;padding:4px;background:#fff2d7;border-radius:8px;border:1px dashed #d89e55}
+#sheet .postCard header b{display:block;font-size:16px;line-height:1.4;color:#1f4860}
+#sheet .postCard small,.postMoment small,.coinLine small{display:block;font-size:12px;color:#4a726e}
+#sheet .postCard p{font-size:14px;line-height:1.65;margin:9px 0;white-space:normal}
+#sheet .postRoad{border-top:1px dashed #d7b375;padding-top:9px;font-size:13px;font-weight:bold;color:#476672}
+.postRoad i{flex:1;position:relative;min-width:12px;border-top:2px dotted #6faba7}
+.postRoad i:after{content:"";position:absolute;right:0;top:-4px;border-left:5px solid #6faba7;border-block:3px solid transparent}
+.postRoad strong{font-size:12px;background:#ffedbf;color:#875212;border-radius:5px;padding:2px 6px}
+.postRoad .lit{color:#00786f;text-decoration:underline;text-underline-offset:4px}
+#sheet .postCard>button,#sheet .postButtons{width:100%;margin-top:11px}
+#sheet .postButtons>button{flex:1;font-size:14px;padding:9px 5px}
+#sheet .postCard>small{margin-top:9px}
+#sheet .postCard summary,#sheet .postMoment summary{cursor:pointer;padding-top:9px;color:#366d77}
+#sheet .postCard summary{font-size:12px;text-align:center}
+#sheet .postWallet{display:grid;grid-template-columns:1fr auto;gap:4px;padding:16px;background:linear-gradient(115deg,#132e54,#235674)}
+#sheet .postWallet small,#sheet .postWallet span{color:#d6eeef;font-size:13px}
+#sheet .postWallet b{grid-column:2;grid-row:1 / span 2;align-self:center;color:#ffda83;font-size:22px}
+.giftGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#phone #sheet .giftGrid .giftPick{background:#eaf8f4;border:1px solid #a3cbc5;color:#274d62;display:flex;align-items:center;flex-direction:column;gap:4px;padding:5px 0;font-size:13px}
+#sheet .giftPick canvas{width:42px;height:42px}
+.coinLine{padding:9px 0;border-bottom:1px dashed #c7b382;font-size:14px}
+.coinLine b{color:#14786e}
+.pairHead{background:#fff9e6;border-block:2px solid #c9a36c;text-align:center;font-size:14px;padding:12px;margin:8px 0}
+#sheet .postMoment{margin:0 6px;padding:10px 0 12px 16px;position:relative;border-left:2px solid #6aa9a5;line-height:1.6;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.postMoment:before{content:'';position:absolute;width:8px;height:8px;top:15px;left:-7px;border-radius:50%;background:#f3c675;border:2px solid #427979}
+#sheet .postMoment small{font-weight:bold;letter-spacing:.6px}
+#sheet .postMoment p{white-space:pre-wrap}
+#postDate{margin:0 0 12px}
+#postDate input{min-width:0;flex:1;padding:7px}
+#sheet .pressStrip{color:#266460;padding:9px;background:#244f5010;font-weight:bold;font-size:13px}
+.pc #sheet :is(.postCard,.postWallet,.postScene,.postLink){border-radius:3px}
+#sheet .postLink:hover,#sheet .giftPick:hover{filter:brightness(1.08)}
+@media(max-width:360px){#sheet .postCard{padding:10px}#sheet .postCard header b{font-size:14px}#sheet .postRoad{gap:4px;font-size:12px}#sheet .postCard header canvas{height:39px;width:39px}}
+
+#sheet :is(.postCard,.giftPick,.pairHead) canvas{position:static;inset:auto;display:block;pointer-events:none;touch-action:pan-y}
+#sheet .postCard header{width:100%;height:auto}
+#sheet .postCard header small{margin:0}
+#sheet .postCard header.postGift .goodsPic{margin-left:0}
+#sheet .postCard header.postGift canvas{margin-left:auto}
+#sheet .postScene canvas{pointer-events:none;touch-action:pan-y}
+
+#letterPin{position:absolute;left:var(--pad);top:calc(104px + var(--edge));display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:13px;line-height:1.5;font-weight:bold;border:2px solid #976735;border-radius:7px;background:#fff5ce;color:#214461;box-shadow:0 2px #59351c63}
+#letterPin:before{content:'';width:16px;height:11px;background:linear-gradient(32deg,transparent 46%,#b45e42 48% 53%,transparent 56%) left top / 53% 79% no-repeat,linear-gradient(-32deg,transparent 46%,#b45e42 48% 53%,transparent 56%) right top / 53% 79% no-repeat,#fffaf0;border:1.5px solid #b45e42;transform:rotate(-8deg)}
+.pc #letterPin{border-radius:0;color:#ffe8ab;background:#153253;border:2px solid #eec56f}
+#phone:has(#sheet:not([hidden])) #letterPin{display:none}
+@media(max-height:510px){#phone #letterPin{display:none}}
+
+#sheet .replyGrid .sealed{display:grid;place-content:center;color:#85745b;border:1px dashed #cbb28e;font-size:12px;text-align:center;line-height:1.5}
+#sheet .sealed i{font:26px/1.6 Georgia;color:#b19570}
+#phone #sheet .replyGrid .giftPick{background:#fffaf0;border:3px double #c59a5e;gap:2px;padding:4px 0}
+#phone #sheet .replyGrid .giftPick.opened{background:#d6f1e9;border-color:#337f81;color:#18565f}
+#sheet .postCard.postReply{margin-top:18px;border-top:4px dashed #bb6752;background:#fffcf2}
+#sheet .postReply p{font-size:16px;font-family:"Kaiti SC",KaiTi,serif;margin:12px 2px;line-height:1.75}
+#sheet .postReply .postSign{text-align:right}

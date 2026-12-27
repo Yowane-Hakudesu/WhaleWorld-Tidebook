@@ -1,7 +1,7 @@
 // 1.4 • Persist only observations and choices. Render caches and paths are transient.
 const ways={care:['热心肠','会多去找街坊，喜欢送点心。'],roam:['好奇心','更常去追海鸥、走小路。'],nest:['恋家','更喜欢在家摆弄东西，或在附近发呆。'],music:['乐感','独处时更常哼起学过的歌。']};
 const habitMap={friend:'care',chat:'care',help:'care',movein:'care',share:'care',visit:'care',wild:'roam',date:'roam',decor:'nest',dream:'nest',song:'music',music:'music'};
-const columns={street:'街坊往来',movein:'新邻居',wild:'自然笔记',date:'岛上活动',music:'小镇乐声',song:'小镇乐声'};
+const columns={errand:'街角来信',street:'街坊往来',movein:'新邻居',wild:'自然笔记',date:'岛上活动',music:'小镇乐声',song:'小镇乐声'};
 const islandMenu=[['folk','新邻居','探访与工作',11],['links','街坊往来','送礼与和好',2],['decor','布置小屋','家具与摆放',0],['cloth','衣装间','四季穿搭',-1],['wild','海岛生灵','观察与喂食',8],['dream','梦中群岛','找回旧时光',15],['traits','成长足迹','性格与习惯',5],['press','鲸湾小报','今日与往期',7]];
 let isleAfter=0;
 function loadIsland(){
@@ -59,8 +59,8 @@ function paintStamps(){
  }
 }
 function islandPanelHome(){
- openPanel('鲸湾生活','<div class="dayIntro"><b>'+localDate(clock()).slice(5).replace('-',' 月 ')+' 日　'+weather+'</b><span>'+esc(dressName())+' · '+temperament()+'</span></div><div class="whaleTiles">'+
- islandMenu.map(([k,title,sub,art])=>btn('isle/'+k,stampArt(k==='cloth'?-dressIndex()-1:art)+'<b>'+title+'</b><small>'+sub+'</small>','islet')).join('')+'</div><div class="row">'+btn('song','一起听潮')+btn('trust','小约定')+btn('tasks','委托')+'</div>','island');paintStamps()
+ openPanel('鲸湾生活','<div class="dayIntro"><b>'+localDate(clock()).slice(5).replace('-',' 月 ')+' 日　'+weather+'</b><span>'+esc(dressName())+' · '+temperament()+'</span></div>'+
+ boardLink()+'<div class="whaleTiles">'+islandMenu.map(([k,title,sub,art])=>btn('isle/'+k,stampArt(k==='cloth'?-dressIndex()-1:art)+'<b>'+title+'</b><small>'+sub+'</small>','islet')).join('')+'</div><div class="row">'+btn('song','一起听潮')+btn('trust','小约定')+btn('tasks','委托')+'</div>','island');paintStamps()
 }
 function showGrowth(){
  const a=S.isle;
@@ -72,8 +72,8 @@ function readPress(page=0){
  islandEdition();const list=S.isle.papers,p=list[page]||list[0];
  const items=p.items;
  openPanel('鲸湾小报','<section class="news"><div>潮 汐 手 账　 /　'+p.date+'</div><h2>鲸 湾 小 报</h2><div>开刊天气 · '+p.weather+'　｜　'+p.event.split(' · ')[0]+'</div>'+
- (items.length?items.map(e=>'<article><b>'+columns[e.kind]+'　'+when(e.at)+'</b><p>'+esc(e.text)+'</p></article>').join(''):'<p>今日还没有来稿。去探访新邻居、观察动物或与街坊合奏，回来就能看到动态。</p>')+
- '</section><div class="row">'+list.map((s,i)=>btn('isle/press/'+i,i?s.date.slice(5):'今天',s===p?'major':'option')).join('')+'</div><small>保留最近七个有记录的日子。私人对话和梦境不会刊登。</small>'+backIsle(),'press')
+ pressExtra(p)+(items.length?items.map(e=>'<article><b>'+columns[e.kind]+'　'+when(e.at)+'</b><p>'+esc(e.text)+'</p></article>').join(''):'<p>今日还没有来稿。去探访新邻居、观察动物或与街坊合奏，回来就能看到动态。</p>')+
+ '</section>'+btn('letters/day/'+p.date,'在我的时光轴回看这一天')+'<div class="row">'+list.map((s,i)=>btn('isle/press/'+i,i?s.date.slice(5):'今天',s===p?'major':'option')).join('')+'</div><small>保留最近七个有记录的日子。私人对话和梦境不会刊登。</small>'+backIsle(),'press')
 }
 function islandAction(k,t){
  const n=Number(t);

@@ -4,9 +4,9 @@ const walkers=town.things.filter(o=>o.type==='npc');
 const reserved=new Set(town.things.filter(o=>o.label&&o.type!=='npc').map(o=>o.gy*W+o.gx));
 // Prefer a two-tile conversation gap. Keep a clear line between both
 // characters so that the camera needn't hide a face behind a hat or a tail.
-function talkTile(o,x,y){
+function talkTile(o,x,y,avoid){
  const sign=o.homeX<18?1:-1;
- const occupied=(a,b)=>reserved.has(b*W+a)||walkers.some(n=>n!==o&&n.gx===a&&n.gy===b);
+ const occupied=(a,b)=>reserved.has(b*W+a)||avoid?.x===a&&avoid.y===b||walkers.some(n=>n!==o&&n.gx===a&&n.gy===b);
  // If a lamp or an interaction spot blocks the ideal row, move one
  // row diagonally. Reject a new NPC step if no clear conversation fits.
  for(const dy of [0,1,-1])for(const dx of [sign,-sign]){
@@ -22,6 +22,7 @@ for(let i=0;i<walkers.length;i++){
 }
 function tickResidents(dt){
  syncCottages();
+ strollTick();
  for(let o of walkers){
   if(scheduleResident(o))continue;
   if(streetAid(o))continue;
@@ -36,6 +37,7 @@ function tickResidents(dt){
    continue
   }
   if(streetStep(o))continue;
+  if(strollStep(o))continue;
   // Step out of the portrait directly behind/in front of us when at rest.
   if(map===town&&!walking&&!dash&&!lift&&!flight&&!rescue&&!stunned()&&!(o.greetUntil>now)&&Math.abs(hero.x-o.x)<.85&&Math.abs(hero.y-o.y)<2.6){
    for(const dx of [1,-1]){

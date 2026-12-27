@@ -12,8 +12,8 @@ function rhythm(t=clock()){
   morning:atMinute(eve,1440+400+Math.floor(seed(k,3)*70)),
   noon:atMinute(day,750+Math.floor(seed(n,9)*80)),nap:seed(n,12)<.55}
 }
-function sleepDue(t=clock()){
- if(!auto||S.wakeGrace>t||S.ready.sleepBonus>t)return;
+function sleepDue(t=clock(),planning=auto){
+ if(!planning||S.wakeGrace>t||S.ready.sleepBonus>t)return;
  const r=rhythm(t);
  if(t>=r.night&&t<r.morning-15000&&S.sleptNight!==r.morning)return {kind:'夜眠',until:r.morning};
  if(t>=r.noon&&t<r.noon+35*60000&&(r.nap||S.energy<45)&&S.sleptNoon!==r.noon)return {kind:'午睡',until:t+18*60000,noon:r.noon};
@@ -116,7 +116,7 @@ function guestTick(dt){
  if(walking||resting||dash||lift||flight)sendHome(a);
  if(a.path.length){
   const [x,y]=a.path[0],dx=x-a.cx,dy=y-a.fy,len=Math.hypot(dx,dy),step=dt*3;
-  a.face=Math.abs(dx)>Math.abs(dy)?dx<0?'left':'right':dy>0?'front':'back';
+  a.face=travelFace(a.path,a.cx,a.fy,a.face);
   if(len<=step){a.cx=x;a.fy=y;a.path.shift()}else{a.cx+=dx/len*step;a.fy+=dy/len*step}
   a.step=(a.step||0)+step*2;return
  }

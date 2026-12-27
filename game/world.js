@@ -96,6 +96,40 @@ function around(m,x,y){
  }
  return a
 }
+// Face a coherent run of tiles. Never compare shrinking floating-point
+// remainders on each frame: a diagonal can otherwise alternate two sprites.
+// A cardinal step and its adjacent diagonal share a facing until a real turn.
+const strideHeadings=new WeakMap();
+function travelFace(steps,x,y,previous){
+ const first=steps[0];
+ if(!first)return previous;
+ if(strideHeadings.has(first))return strideHeadings.get(first);
+ const sx=first[0]-x,sy=first[1]-y;
+ if(Math.hypot(sx,sy)<1e-7)return previous;
+ const horiz=sx>0?'right':'left',vert=sy>0?'front':'back';
+ const diagonal=Math.abs(Math.abs(sx)-Math.abs(sy))<1e-6;
+ let face=Math.abs(sx)+1e-6>=Math.abs(sy)?horiz:vert;
+ if(diagonal){
+  // Choose the neighboring straight direction for steep staircase paths.
+  for(let i=1;i<steps.length;i++){
+   const dx=steps[i][0]-steps[i-1][0],dy=steps[i][1]-steps[i-1][1];
+   if(dx*sx<0||dy*sy<0)break;
+   if(!dx||!dy){face=dx?horiz:vert;break}
+  }
+ }
+ strideHeadings.set(first,face);
+ // Carry the facing through following diagonals with matching signs.
+ // Stop at a new cardinal direction, reversal, or a transverse bend.
+ let ax=Math.sign(sx),ay=Math.sign(sy);
+ for(let i=1;i<steps.length;i++){
+  const a=steps[i-1],b=steps[i],dx=b[0]-a[0],dy=b[1]-a[1];
+  if(Math.abs(dx)>1||Math.abs(dy)>1||ax*dx<0||ay*dy<0)break;
+  if((face==='left'||face==='right')?!dx:!dy)break;
+  strideHeadings.set(b,face);
+  ax=Math.sign(dx)||ax;ay=Math.sign(dy)||ay
+ }
+ return face
+}
 function astar(m,x,y,tx,ty){
  if(!free(m,tx,ty)||!free(m,x,y))return null;
  const open=[{x,y,d:0,f:0}],cost=new Map([[y*m.w+x,0]]);
@@ -132,7 +166,7 @@ function log(s){recordDay(s);
   logs.unshift(s);logs.length=Math.min(logs.length,60);show(s);save()}
 function follow(){camera.offset=null;camera.pan=false;camera.x=hero.x;camera.y=hero.y;$('focusBtn').hidden=true}
 function setAuto(v){bedtime=null;checkRoutineAt=now+10000;outing=bird=null;abandonPlan();auto=v;if(v)startCompany();else daydream.home=null;$('auto').classList.toggle('on',auto);$('auto').lastElementChild.textContent=v?'接手':'自己逛'}
-function cancel(){offering=stillPose=null;dayScene=dayRoute=null;huntTarget=null;solace=greeting=null;endRest();bedtime=null;dash=null;aiming=false;paintDash();setAuto(false);path=[];todo=[];walking=false;action='';stopAt=0;poseEnd=0}
+function cancel(){letterRoute=null;offering=stillPose=null;dayScene=dayRoute=null;huntTarget=null;solace=greeting=null;endRest();bedtime=null;dash=null;aiming=false;paintDash();setAuto(false);path=[];todo=[];walking=false;action='';stopAt=0;poseEnd=0}
 function closePanel(){
  silenceConcert();
  if(startled?.pending){
@@ -145,11 +179,11 @@ function go(id,automatic=false){
  if(healthState()&&condition!=='ghost'&&!(solace&&condition==='sad'))return care();
  if(stunned())return show('等一下，先缓口气。');
   if(!automatic){if(condition==='sad')return care();cancel()}closePanel();follow();
- let goal=places[id];if(!goal)return;
+ let goal=places[id];if(!goal)return;letterRoute=null;
  if(goal.type==='host'&&(!places[maps[goal.map].host].indoors||guest?.id===maps[goal.map].host))return show('她出门了，去居民册看看吧。');
  if(goal.type==='npc'&&goal.indoors){
   const host=places['host'+id];
-  goal={...goal,map:host.map,gx:host.gx,gy:host.gy,x:host.x,y:host.y}
+  goal={...goal,map:host.map,gx:host.gx,gy:host.gy,x:host.x,y:host.y,cx:host.cx,fy:host.fy}
  }
  todo=[];
  if(map.id!==goal.map){
@@ -167,8 +201,12 @@ function route(x,y,label=''){
  endRest();poseEnd=0; const sx=Math.round(hero.x),sy=Math.round(hero.y);
  if(condition==='ghost')return drift(x,y);
  const p=astar(map,sx,sy,x,y);
- if(!p){show('这里走不到，试试旁边的空地。');todo=[];path=[];walking=false;stopAt=now+(auto?27000:1000);return}
- if(Math.hypot(hero.x-sx,hero.y-sy)>.01)p.unshift([sx,sy]);
+ if(!p){letterRoute=null;show('这里走不到，试试旁边的空地。');todo=[];path=[];walking=false;stopAt=now+(auto?27000:1000);return}
+ if(Math.hypot(hero.x-sx,hero.y-sy)>.01){
+  // Retargeting midway along this same edge must not take a step backwards.
+  const a=hero.x-sx,b=hero.y-sy,i=p[0]?.[0]-sx,j=p[0]?.[1]-sy;
+  if(!p.length||a*i+b*j<=0||Math.abs(a*j-b*i)>1e-6)p.unshift([sx,sy])
+ }
  path=p;walking=true;
  const verb=/^(回到|拾|买)/.test(label);
  action=label?(verb?'':'去')+label:'散步';follow();

@@ -19,6 +19,7 @@ function save(){
  nextSave=now+5000
 }
 function wake(){
+ if(letterRoute){letterRoute=null;todo=[];path=[];walking=false;action=""}
  paused=false;nextRecall=nextIsland=0;dayScene=dayRoute=null;nextSearch=0;solace=greeting=null;rescue=null;resting=null;$('restBar').hidden=true;guest=startled=lift=flight=bedtime=null;voicesOnMap.clear();let d=null;
  try{d=JSON.parse(native?native.load():localStorage.getItem('whale.town1'))}catch{}
  if(d?.S){
@@ -33,7 +34,7 @@ function wake(){
    show('离开期间 · '+note,6500);save()
   }
  }else{daily();initCare();initDays()}
- loadTravel();loadIsland();syncCottages();migrateArchive();
+ loadTravel();loadIsland();initLetters();syncCottages();migrateArchive();
  aiError=S.aiError||'';
  checkCare(false);
  if(condition)show(stateText[condition]+'，点上方状态栏查看。',5300);
@@ -179,6 +180,7 @@ function arrive(){
  if(maps[id]){transit(maps[id],6,12,'back');if(id==='shop'&&!auto&&!todo.length&&condition!=='ghost')fair()}
  else if(o.type==='exit'){const z=places[map.id];transit(town,z.gx,z.gy,'front')}
  else if(condition==='ghost'){ghostArrive(o);save();return}
+ else if(receiveLetter(o))return;
  else if(dayArrival(o))return;
  else if(o.type==='npc'&&S.danger&&auto){launchRescue(0,true);save();return}
  else if(o.type==='npc'&&solace?.id===id){confide(o);save();return}
@@ -256,6 +258,7 @@ function refreshHud(){
  $('wallet').textContent=cash+'  ›';
  $('tasks').classList.toggle('hot',missions.some(q=>!paid(q)&&progress(q)>=q[2]))
 }
+let continueStride=null;
 function update(dt){
  if(paused)return;
  if(S.swim)waterClock();
@@ -273,11 +276,12 @@ function update(dt){
   let d=dt*(map===town&&weather==='大雾'?.82:1)*((activeGood('soda')?1.24:1)*(activeGood('plum')?.77:1))*(condition==='ghost'?1.4:recovering()?.62:troubled()?.8:1)*(auto?3.1:(prefs.pace>1?6.3:3.75));
   while(path.length&&d>0){
    const [x,y]=path[0],dx=x-hero.x,dy=y-hero.y,len=Math.hypot(dx,dy);
-   if(len>0)hero.face=Math.abs(dx)>=Math.abs(dy)?dx>0?'right':'left':dy>0?'front':'back';
+   if(len>0)hero.face=travelFace(path,hero.x,hero.y,hero.face);
    hero.step+=Math.min(len,d)*(prefs.model==='hd'?2.08:1.85);
    if(len<=d){hero.x=x;hero.y=y;path.shift();d-=len}
    else{hero.x+=dx*d/len;hero.y+=dy*d/len;d=0}
   }
+  if(!path.length)continueStride?.();
   if(!path.length)arrive()
  }else if(!lift&&!flight&&!rescue&&(auto||condition==='sad'||solace)&&sheet.hidden&&!stunned()&&(!camera.pan||condition==='sad'||solace)&&!resting&&!guest&&!fear()){
   if(condition==='ghost')ghostTick();
@@ -289,7 +293,7 @@ function update(dt){
  updatePortrait();
  const hud=locationName()+'<small>'+(condition==='sad'?(walking?(solace?.id?'去找'+people[solace.id][0]:'去安静的角落'):'想静一静'):auto&&S.danger&&!S.swim&&condition!=='faint'?(rescue?'街坊救援中':cryForAidUntil>now?'正在呼救':'等待救援'):condition?stateText[condition].split(' · ')[0]:(auto?(remote()&&usage().calls<60?'AI · ':'陪伴 · '):'溟月 · ')+(action||(meeting?'和'+people[meeting.id][0]+'聊天':'')||poseName()||(auto?tempoNames[daydream.mode]:'歇一会儿')))+'</small>';
  if($('where').innerHTML!==hud)$('where').innerHTML=hud;
- if(now-stamp>500||stamp===0){stamp=now;refreshHud();tideClock()}
+ if(now-stamp>500||stamp===0){stamp=now;refreshHud();tideClock();letterPin()}
  travelTick(dt);islandTick();everydayTick();togetherTick(dt);isleTick(dt);if(now>=nextSave)save();
  if(fishing&&$('needle'))$('needle').style.left=(50+47*Math.sin((now-fishing.at)/430))+'%'
 }
