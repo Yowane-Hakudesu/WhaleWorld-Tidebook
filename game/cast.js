@@ -16,10 +16,13 @@ spriteRects.mini=[
 spriteRects.round=[0,1,2,3,4,5,6,7,8].map(i=>[418*(i%3),i<3?0:i<6?373:746,418,i<6?373:508,210]);
 spriteRects.tea=Array.from({length:8},(_,i)=>[Math.floor(i%4*443.5),i<4?0:444,443,443,222]);
 const textures={};
+let castReady=false;
 function art(name){
  if(!textures[name]){
    const image=textures[name]=new Image();
    image.onload=()=>{
+    // Image events can precede the later pose scripts and the initial save load.
+    if(!castReady)return;
     for(const el of document.querySelectorAll('[data-actor]'))drawBust(el,el.dataset.actor);
     if($('samples'))paintSamples()
    };
@@ -104,6 +107,7 @@ function drawBust(canvas,id){
  if(!img.naturalWidth)return;
  c.imageSmoothingEnabled=true;
  if(id==='me'&&paintBedPose(c,bedPose(),128,398,398,true))return;
+ if(id==='me'&&drawReaction(c,sceneAct(),0,0,true))return;
  if(id==='me'&&dressIndex()&&prefs.model==='hd'){
   const key=fabrics[dressIndex()][0];
   if(art(key).naturalWidth){
@@ -122,7 +126,7 @@ function drawBust(canvas,id){
 }
 function updatePortrait(){
  const el=$('portrait'),v=S.echo?'wisp'+ghostFace():troubled()?3:motion('me').emotion;
- const k=[v,dressIndex(),prefs.model,resting?.o.id,bedPose()].join('-');
+ const k=[v,sceneAct(),dressIndex(),prefs.model,resting?.o.id,bedPose()].join('-');
  if(el.dataset.mood!==k){el.dataset.mood=k;drawBust(el,'me')}
 }
 function paintSamples(){

@@ -15,12 +15,12 @@ function silenceConcert(){concert=null}
 function tuneScene(){
  if(map===home)return 'home';
  if(map===tower)return 'tower';
- if(map===town&&['小雨','暴雨'].includes(weather))return 'rain';
+ if(map===town&&wetSky())return 'rain';
  return surroundings()==='shore'?'shore':'plain'
 }
 function shellSound(n,style,back=false){
  if(!prefs.sound||!audioCtx||audioCtx.state!=='running')return;
- const t=audioCtx.currentTime,f=[392,440,523.25,659.25][+n-1]*(back?.5:1);
+ const t=audioCtx.currentTime,f=[392,440,523.25,659.25][+n-1]*(back?.5:1)*(weather==='赤雾蜃潮'&&map===town?.979:1);
  const [tail,ratio]=({plain:[.68,2],home:[.26,3],tower:[1.28,2.71],shore:[.95,1.012],rain:[.33,2.04]})[style];
  for(const freq of [f,f*ratio]){
   const o=audioCtx.createOscillator(),g=audioCtx.createGain();

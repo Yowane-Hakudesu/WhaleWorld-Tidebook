@@ -96,7 +96,7 @@ function rescueTick(){
  if(now-r.near<900||t<2050)return;
  rescue=null;
  const heal=Math.min(100-S.hp,r.bandage?32:5);
- S.hp+=heal;if(r.bandage)S.bleedUntil=0;
+ S.hp+=heal;if(r.bandage){S.bleedUntil=0;dressingUntil=now+1450}
  if(knock)knock.end=now+560;
  checkCare(false);bond(o.id,2);emote(o.id,0);
  const line=r.bandage?'替我包扎了伤口':'把我扶了起来';

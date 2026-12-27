@@ -29,6 +29,10 @@ function checkCare(report=true){
  criticalTick();mendMood();easeDistress();
  const next=healthState(),changed=condition!==next;
  condition=next;
+ if(!S.danger||changed){
+  if(cryForAidUntil>now)voicesOnMap.delete('me');
+  cryForAidUntil=0
+ }
  if(changed&&next){
   const resume=auto||!!S.resumeAfter;
   cancel();knock=null;fishing=null;solace=null;emote('me',3);
@@ -37,6 +41,7 @@ function checkCare(report=true){
    S.resumeAfter=false;if(resume)setAuto(true);
    speak('me',S.thought,4500)
   }else if(next==='sad'){S.withdraw=true;S.supportAfter=0;S.calmAt??=clock()+45000;if(resume)setAuto(true);S.resumeAfter=false}
+  else if(next==='hurt'){S.resumeAfter=false;if(resume)setAuto(true)}
   else S.resumeAfter=resume;
   if(report){log(stateText[next]);if(!sheet.hidden&&next!=='sad')care()}
  }
@@ -70,7 +75,7 @@ function care(){
  const feed=(S.aid?btn('care/parcel','朋友的便当','major'):'')+(cake?btn('care/cake','海莓蛋糕 ×'+cake):'')+(S.berry?btn('care/berry','海莓 ×'+S.berry):'')+btn('care/meal','热汤 · 5 枚')+(!cake&&!S.berry&&cash<5?btn('care/porridge','领取救急粥','major'):'');
  const helper=bestFriend();
  const acts=ghost?spiritButtons()+btn('care/coin','归航灯 · 60 枚','major')+btn('care/pearl','用 1 颗珍珠')+(cash<60&&S.pearl<1?btn('care/friend','请'+people[helper][0]+'帮忙','major'):''):
- (v==='sad'?btn('close','让她自己缓缓','major'):'')+(v==='faint'?'':(S.hp<100?btn('care/bandage','包扎伤口'):'')+btn('care/comfort',v==='sad'?'认真道歉':'陪她坐坐'))+feed;
+ (v==='hurt'&&!S.swim?btn('auto',auto?'停止呼救':'让溟月呼救','major'):'')+(v==='sad'?btn('close','让她自己缓缓','major'):'')+(v==='faint'?'':(S.hp<100?btn('care/bandage','包扎伤口'):'')+btn('care/comfort',v==='sad'?'认真道歉':'陪她坐坐'))+feed;
  openPanel('溟月的近况','<div class="careCard"><canvas data-actor="me"></canvas><div>'+meters+'</div></div><p class="paper">'+desc+(ghost?'':' '+moodNote()+' 压力 '+pressure()+' / 100。'+sleepInfo())+'</p><button class="trust scoreLink" data-ui="trust" id="trustLink">'+trustLabel()+'</button><b id="until">'+careTime()+'</b><div class="row">'+acts+'</div><small>生命连续 5 分钟不超过 10 会变成幽灵。饱食从满到空约 24 小时，饿晕 6 小时后会变成小幽灵。离线也计时。复活保留物品、关系和记忆。</small><div class="row">'+btn('mind','记忆与接管')+btn('people','小镇居民')+btn('bag','背包 · '+cash+' 枚')+'</div>','care')
 }
 function bestFriend(){return walkers.slice().sort((a,b)=>(S.bond[b.id]||0)-(S.bond[a.id]||0))[0].id}
@@ -92,7 +97,7 @@ function tend(kind){
  }else if(kind==='comfort'&&v!=='faint'){
   S.cryUntil=0;upset(18);mood(28,3);line='谢谢你愿意陪我。';keep('me','你陪我坐了很久。')
  }else if(kind==='bandage'&&v!=='faint'){
-  S.hp=Math.min(100,S.hp+32);line='包扎好了。'
+  dressingUntil=now+2300;stopAt=Math.max(stopAt,dressingUntil);S.hp=Math.min(100,S.hp+32);line='包扎好了。'
  }else{
   if(kind==='parcel'&&S.aid){S.aid=0;nourish(48);line='吃掉了朋友带来的便当。'}
   else if(kind==='cake'&&cake){cake--;nourish(55);line='海莓蛋糕好甜。'}
@@ -104,6 +109,7 @@ function tend(kind){
  if(kind==='bandage'||S.hp>=100||v==='ghost')S.bleedUntil=0;
  clearWitness();if(v!=='ghost')trustEvent(kind==='comfort'?'care':kind==='bandage'?'bandage':'meal',kind==='comfort'?2:3);
  checkCare(false);if(v==='ghost'){emote('me',3);playPose('brood',8000);ring()}else if(!condition){emote('me',1);playPose('wave');ring()}
+ if(kind==='bandage')speak('me','包好了……谢谢你，我先坐一小会儿。',3000);
  log(line);if(condition)care();else closePanel()
 }
 function socialTone(q){

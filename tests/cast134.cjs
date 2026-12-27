@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),path=require('node:path');
  const errors=[];p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
  const ev=s=>p.evaluate(s),snap=k=>p.screenshot({path:path.join(__dirname,'v134-'+k+'.png')});
  await p.addInitScript(()=>{
-  window.requestAnimationFrame=()=>0;window.utc=Date.now();Date.now=()=>utc;
+  window.requestAnimationFrame=()=>0;window.utc=+new Date(2026,11,20,11,1);Date.now=()=>utc;
   window.calls=[];window.Harbor={
    load:()=>localStorage.game||'null',save:v=>localStorage.game=v,notificationsOn:()=>false,
    hasAI:()=>true,ask:(id,s)=>calls.push({id,...JSON.parse(s)})

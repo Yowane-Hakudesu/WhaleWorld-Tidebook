@@ -6,7 +6,7 @@ const assert=require('node:assert/strict'),path=require('node:path');
  const p=await b.newPage({viewport:{width:382,height:816},deviceScaleFactor:1.5,isMobile:true,hasTouch:true});
  const errors=[];p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
  const ev=s=>p.evaluate(s),snap=k=>p.screenshot({path:path.join(__dirname,'v131-'+k+'.png')});
- await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;window.utc=Date.now();Date.now=()=>utc});
+ await p.addInitScript(()=>{window.requestAnimationFrame=()=>0;window.utc=+new Date(2026,11,20,11,1);Date.now=()=>utc});
  await p.goto(require('url').pathToFileURL(path.join(__dirname,'../game/index.html')).href);
  await ev("Promise.all(Object.values(textures).map(i=>i.decode()))");
  await ev(`$('boarding')?.remove();prefs.night=false;for(const o of walkers)o.nextWalk=1e8;

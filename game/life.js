@@ -42,7 +42,16 @@ function wake(){
 }
 function sleepGame(){if(!paused){if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
 window.addEventListener('pagehide',sleepGame);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)sleepGame();else if(paused)wake()});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  if(window.whalePC&&prefs.notify){
+   resetFingers();landTraveler();if(flight)land();abandonPlan();
+   if(sheet.dataset.open==='concert')closePanel();
+   frameT=0;save()
+  }else sleepGame()
+ }else if(paused)wake();
+ else if(window.whalePC){frameT=0;resize();render()}
+});
 function count(k,n=1){daily();S.counts[k]=(S.counts[k]||0)+n;S.daily[k]=(S.daily[k]||0)+n}
 function earn(n){cash+=n;S.earned+=n}
 function pay(n){if(cash<n)return false;cash-=n;S.spent+=n;return true}
@@ -242,7 +251,7 @@ function choose(){
 }
 function refreshHud(){
  daily();updatePortrait();const date=new Date(clock()),h=date.getHours();
- night=h<6||h>=19;weather=skyNow();
+ night=h<6||h>=19;weather=skyNow();sheet.classList.toggle('redTide',weather==='赤雾蜃潮');
  $('time').textContent=date.toTimeString().slice(0,5);$('details').textContent=(night?'夜':'昼')+' · '+weather;
  $('wallet').textContent=cash+'  ›';
  $('tasks').classList.toggle('hot',missions.some(q=>!paid(q)&&progress(q)>=q[2]))
@@ -254,14 +263,14 @@ function update(dt){
  carryTick(dt);tickResidents(dt);
  if(S.swim)waterUpdate(dt);
  else {
- rescueTick();restTick();guestTick(dt);
+ callForAid();rescueTick();restTick();guestTick(dt);
  if(!lift&&!flight&&!guest&&!fear()&&condition!=='ghost'&&!rescue){villageTick();relationTick()}
  for(const o of walkers)if(o.surprised&&now>=o.surprised){o.surprised=0;emote(o.id,0)}
  if(knock&&now>=knock.end){knock=null;emote('me',0);stopAt=now+1400;save()}
  if(lift?.passenger||roadAir){/* Keep the camera on the carried traveler. */}
  else if(dash)tickDash(dt);
  else if(walking&&!(stunned()&&knock.shake)){
-  let d=dt*((activeGood('soda')?1.24:1)*(activeGood('plum')?.77:1))*(condition==='ghost'?1.4:recovering()?.62:troubled()?.8:1)*(auto?3.1:(prefs.pace>1?6.3:3.75));
+  let d=dt*(map===town&&weather==='大雾'?.82:1)*((activeGood('soda')?1.24:1)*(activeGood('plum')?.77:1))*(condition==='ghost'?1.4:recovering()?.62:troubled()?.8:1)*(auto?3.1:(prefs.pace>1?6.3:3.75));
   while(path.length&&d>0){
    const [x,y]=path[0],dx=x-hero.x,dy=y-hero.y,len=Math.hypot(dx,dy);
    if(len>0)hero.face=Math.abs(dx)>=Math.abs(dy)?dx>0?'right':'left':dy>0?'front':'back';
@@ -278,7 +287,7 @@ function update(dt){
  if(!camera.pan){camera.x=hero.x;camera.y=hero.y}
  if(hintEnd<now)$('hint').hidden=true;
  updatePortrait();
- const hud=locationName()+'<small>'+(condition==='sad'?(walking?(solace?.id?'去找'+people[solace.id][0]:'去安静的角落'):'想静一静'):condition?stateText[condition].split(' · ')[0]:(auto?(remote()&&usage().calls<60?'AI · ':'陪伴 · '):'溟月 · ')+(action||(meeting?'和'+people[meeting.id][0]+'聊天':'')||poseName()||(auto?tempoNames[daydream.mode]:'歇一会儿')))+'</small>';
+ const hud=locationName()+'<small>'+(condition==='sad'?(walking?(solace?.id?'去找'+people[solace.id][0]:'去安静的角落'):'想静一静'):auto&&S.danger&&!S.swim&&condition!=='faint'?(rescue?'街坊救援中':cryForAidUntil>now?'正在呼救':'等待救援'):condition?stateText[condition].split(' · ')[0]:(auto?(remote()&&usage().calls<60?'AI · ':'陪伴 · '):'溟月 · ')+(action||(meeting?'和'+people[meeting.id][0]+'聊天':'')||poseName()||(auto?tempoNames[daydream.mode]:'歇一会儿')))+'</small>';
  if($('where').innerHTML!==hud)$('where').innerHTML=hud;
  if(now-stamp>500||stamp===0){stamp=now;refreshHud();tideClock()}
  travelTick(dt);islandTick();everydayTick();togetherTick(dt);isleTick(dt);if(now>=nextSave)save();

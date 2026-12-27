@@ -1,0 +1,71 @@
+/* Nightwatch. Leave mobile layout and world projection untouched. */
+body.pc{--gold:#ffd47e;--navy:#102242;--sea:#203b60;--rim:#577fa1;--dock:clamp(344px,29vw,428px);background:#0f1d38}
+.pc #pcTitle{background:#0f1d38;border-bottom:2px solid #e6b460;padding-left:18px;color:#ffe29b;letter-spacing:1px}
+#pcTitle em{color:#c8e4fa;font:13px Consolas,monospace}
+#pcTitle button{border-left:1px solid #334e73;color:#cfdeed}
+#pcTitle button:hover,#pcTitle button.picked{background:#274467;color:#ffda86;box-shadow:inset 0 -3px #ffd687}
+.pc main,.pc #phone,.pc #view{background:#18324d;outline:none}
+.pc #phone{border:none;transition:none}
+@media(min-width:1010px){
+ .pc.rail{--rail:var(--dock)}
+ .pc:not(.rail):has(#sheet:not([hidden])){--rail:0px}
+ .pc:not(.rail) #phone #sheet{right:0}
+}
+.pc #pcRail{
+ padding:18px 19px 12px 22px;color:#d9e8f0;border-left:3px solid #091630;
+ background:linear-gradient(90deg,#ebb861 0 2px,#533943 2px 4px,transparent 4px),radial-gradient(#30507a 1px,transparent 1px) 3px 7px/28px 28px,#10213d;
+ box-shadow:inset 0 0 0 6px #182d4b;scrollbar-width:thin;scrollbar-color:#577fa1 #102242
+}
+.pcDate{align-items:center;padding:0 0 14px}
+.pcDate b{color:#ffe19b;font-size:20px;text-shadow:2px 2px #040f27}
+.pcDate b:before{content:'✦';margin-right:10px}
+.pcDate time{color:#accae0}
+.pc #pcSky{position:relative;isolation:isolate;overflow:hidden;background:#132748;border:2px solid #ecc676;border-radius:0;padding:15px;height:134px;justify-content:center;box-shadow:0 3px #050f22,0 0 0 2px #070f25}
+#pcSky canvas{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}
+#pcSky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061534e0,transparent 76%);z-index:-1}
+.pc #pcSky b{font-size:24px;letter-spacing:2px;color:#ffe8a8;text-shadow:2px 2px #112349;margin:5px 0 10px}
+.pc #pcSky #pcNext{border-radius:0;padding:2px 7px;color:#c6edff;background:#102348de;}
+.pcCard{border:2px solid #435e89;background:#162f52;box-shadow:inset 0 0 0 3px #112545,0 3px #060f22;border-radius:0;padding:14px 16px 9px;margin:16px 0}
+.pcCard h3{color:#ffdc91;margin-bottom:7px}
+.pcCard h3:before{content:"✦";margin-right:7px;color:#ffe7aa}
+#pcVitals>div{line-height:26px;font-size:14px}
+#pcVitals i{border-radius:0;background:#0b1930;outline:2px solid #0a1831}
+#pcVitals b{background-image:repeating-linear-gradient(90deg,transparent 0 16px,#0a183185 16px 18px)!important}
+#pcThought{color:#c1e9f2;border-color:#557598;font-size:13px;min-height:40px}
+#pcRail nav{display:grid;gap:8px}
+#pcRail nav button{padding:10px 13px;background:#1a3559;border:2px solid #43638a;box-shadow:0 2px #030f22,inset 0 2px #284970;color:#dbedfd;letter-spacing:1px}
+#pcRail nav button:hover{color:#ffe19b;background:#254a70;border-color:#eeba6c}
+#pcRail nav canvas{position:static;pointer-events:none;flex:none;width:20px;height:20px;image-rendering:pixelated;margin-right:3px}
+.pc kbd{border-radius:0;background:#0c1e3b;border:1px solid #5d83a1;box-shadow:0 2px #06122b;color:#ffe5ad}
+#pcRail footer{color:#9dbfdb;line-height:1.7;text-align:center;margin-top:14px}
+.pc #phone .hud button,.pc #phone .bar,.pc #phone #hint,.pc #phone #wallet,.pc #phone #focusBtn{
+ color:#fce7b2;border:2px solid #e9be79;border-radius:1px;background:#122443f5;box-shadow:0 0 0 2px #0a1229,0 5px #07142a7d,inset 0 0 0 2px #355078;text-shadow:1px 1px #0007
+}
+.pc #phone #where,.pc #phone .hud .clock b{color:#ffe7aa}
+.pc #phone .hud small{color:#b6ddec}
+.pc #phone .settings svg{fill:#deeff8;stroke:#69a8c6}
+.pc #phone #care{border-radius:0;border:2px solid #f4c976;box-shadow:0 0 0 2px #0e1a35,0 4px #0e1a3570;background:#fff0c8;color:#152d4a}
+.pc #phone #care.danger{background:#8c3445;color:#fff6d6}
+.pc #phone .bar{gap:5px;padding:7px}
+.pc #phone .bar button:not(#auto),.pc #phone .bar button,.pc #phone #restBar button{border-radius:0;background:#213f63;border:2px solid #577fa5;box-shadow:inset 0 2px #385e86,0 2px #061023;color:#eef8ff}
+.pc #phone .bar button:not(#auto):hover,.pc #phone .bar #auto,.pc #phone #restBar button:hover{background:#316b80;border-color:#efcd80;color:#ffeaaf}
+.pc #phone .bar button svg{stroke:#95d5ee}
+.pc #phone .bar #auto b{border-radius:4px;background:#132e49;border:2px solid #f8d280;box-shadow:0 2px #111932}
+.pc #phone .bar #auto.on{color:#fff0ab;background:#22657d;box-shadow:inset 0 3px #ffe29c}
+.pc #phone .bar #auto b svg{stroke:#e7a975}
+.pc #phone #sheet{border:0;border-left:5px solid #c69854;background:#f9efd5;box-shadow:inset 3px 0 #ffe3a0,-3px 0 #0c1b34;animation:none;scrollbar-width:thin;scrollbar-color:#6483a2 #f9efd5}
+.pc #phone #sheet .sheetHead{border-radius:0;background:#132849;border:0;border-bottom:3px solid #d4a04e;box-shadow:0 3px #163958;top:0;padding:14px 16px}
+.pc #phone #sheet .sheetHead h2{color:#ffe8ac;text-shadow:1px 2px #020922}
+.pc #phone #sheet .sheetHead button{background:#234b70;color:white;border:2px solid #6996b5;box-shadow:none}
+.pc #phone #sheet button,.pc #phone #sheet :is(input,select,textarea,.skyLead,.careCard,.setGroup,.chatBar,.dialogue,.trust){border-radius:2px}
+.pc #phone #sheet button:is(.option,.major,.picked){box-shadow:0 2px #19365e;border:2px solid #45688b;background:#fff9e7;color:#1c395b}
+.pc #phone #sheet button:is(.major,.picked,.on),.pc #phone #sheet .skyLead{background:#1e4265;color:#fff1c1;border-color:#0a223f}
+.pc #phone #sheet .settingsline button.option.on{background:#215174!important;color:#fff0b9!important;border-color:#112a4f}
+.pc #phone #sheet button:hover{outline:2px solid #d89852;outline-offset:-2px}
+.pc #phone #sheet.redTide .sheetHead{background:#6c345e}
+@media(max-height:775px){
+ .pc #pcRail{padding-top:11px}.pc #pcSky{height:110px}.pcCard{margin:12px 0;padding:9px 14px}
+ #pcVitals>div{line-height:22px}#pcRail nav button{padding:6px 12px}#pcThought{min-height:30px;margin-top:7px;padding-top:5px}
+}
+@media(max-width:795px){.pc #pcWatch{display:none}}
+@media(max-width:460px){.pc #pcTitle>span{font-size:0}.pc #pcTitle>span:before{content:"鲸湾";font-size:13px}.pc #pcTitle{padding-right:144px}}

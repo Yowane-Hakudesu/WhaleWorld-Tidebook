@@ -99,7 +99,7 @@ function airborne(){
  ctx.save();oval(x,y,8,2,'#17385246');
  ctx.translate(x,y-h-35);ctx.rotate(swing);
  const n=lift&&now-a.at>900&&pressure()<20&&Math.abs(swing)<.25?7:6;
- if(!(dressIndex()&&wearScene(0,35,39,n===7?3:0,false,n===7?'lift':'ouch'))&&(prefs.model!=='hd'||!drawFrame(ctx,{key:'round',n,h:39,lift:0},0,35)))person(0,35,'me','front');
+ if(!drawReaction(ctx,0,0,35)&&(prefs.model!=='hd'||!drawFrame(ctx,{key:'round',n,h:39,lift:0},0,35)))person(0,35,'me','front');
  ctx.restore()
 }
 function distress(x,y){

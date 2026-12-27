@@ -7,7 +7,7 @@ function dressIndex(){
  const a=S.isle;if(!a)return 0;
  if(a.closet!=='auto')return +a.closet;
  if(map===home&&(night||resting?.o.id==='bed'||bedtime))return 2;
- if(map===town&&['暴雨','小雨'].includes(weather))return 1;
+ if(map===town&&wetSky())return 1;
  return eventNow()===2?3:0
 }
 function dressName(){return fabrics[dressIndex()][1]}

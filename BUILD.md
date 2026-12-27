@@ -1,6 +1,10 @@
 # 从源码运行 Whale World
 
-1.5.0 睡姿修正版的 Android 版本码为 10503。复现此构建时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。两个安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.5.1 的 Windows 与 Android 共用 game 目录，Android 版本码为 10506。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。两个安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+
+## Windows x64
+
+请按 [Windows 构建说明](pc/BUILD.md) 安装依赖并生成完整目录。发布包采用 Electron 45.8.2。Windows 和 Android 存档独立，两端均可离线游玩。
 
 ## 浏览器预览
 
@@ -10,7 +14,7 @@
 python -m http.server 8105 --bind 127.0.0.1 --directory game
 ```
 
-这个入口便于调试触摸、地图和本地对白。浏览器使用本地存储，容量受限。SQLite 长期档案、传感器、通知、在线服务和生命周期需要安卓环境验证。
+这个入口便于调试触摸、地图和本地对白。浏览器使用本地存储，容量受限。SQLite 长期档案、传感器、通知、在线服务和生命周期需要对应平台环境验证。
 
 ## 在 Windows 构建 APK
 
@@ -42,13 +46,16 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 
 ## 回归测试
 
-使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖，执行本版三组重点用例。
+使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖，执行本版六组重点用例。
 
 ```powershell
 npm install --no-save --package-lock=false playwright-core@1.66.0
 node tests/long150.cjs
 node tests/bay150.cjs
 node tests/sleep150.cjs
+node tests/sky151.cjs
+node tests/aid151.cjs
+node tests/startup151.cjs
 ```
 
 用例通过独立的浏览器上下文和模拟接口运行，不使用真实服务凭据。截图写入 `tests/`。其余测试可按文件单独运行。旧档迁移用例 `surf139.cjs`、`flowers1310.cjs` 需要从 [历代 Release](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases) 的 1.3.7、1.3.8、1.3.9 APK 中解压各自的 `assets/` 内容，让对应的 `build/baseline-版本号/index.html` 存在。

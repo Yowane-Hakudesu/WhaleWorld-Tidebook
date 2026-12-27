@@ -17,8 +17,9 @@ function abandonPlan(){
  waitingResult=thinking=meeting=visit=null;rushGoal='';nextThink=now+9000
 }
 let configured=!!native?.hasAI();
-function remote(){return prefs.remoteAuto&&configured&&!aiError}
+function remote(){return !window.pcBackground&&prefs.remoteAuto&&configured&&!aiError}
 function mindStatus(){
+ if(auto&&S.danger&&!S.swim&&condition!=='faint')return rescue?'街坊救援中':'呼救中 · 原地等待';
  if(auto&&condition==='ghost')return '小幽灵 · '+(S.echo.heard?'前往灯塔':'寻找引路人');
  if(auto&&solace)return solace.id?'去找朋友倾诉':'独处一会儿';
  const left=60-usage().calls;
@@ -73,7 +74,7 @@ function nearbyGoals(){
   return score(a)-score(b)
  });
  const due=friends.find(o=>S.quests[o.id]&&S.quests[o.id]<=clock());
- const ids=['stay',due?.id,friends[0]?.id,friends[1]?.id,...nearby.slice(0,4).map(o=>o.id),S.mail,S.energy<20?'bed':'sea',fullness()<40?'store':'serve',weather==='小雨'?'bath':'peak','berry','spot','music','wishing'];
+ const ids=['stay',due?.id,friends[0]?.id,friends[1]?.id,...nearby.slice(0,4).map(o=>o.id),S.mail,S.energy<20?'bed':'sea',fullness()<40?'store':'serve',wetSky()?'bath':'peak','berry','spot','music','wishing'];
  if(map===town)ids.push('gull','find');
  if(cake||S.berry)ids.push('eat');
  return [...new Set(ids.filter(k=>k&&!(S.cool[k]>clock())&&(!S.ready[k]||S.ready[k]<clock())))]

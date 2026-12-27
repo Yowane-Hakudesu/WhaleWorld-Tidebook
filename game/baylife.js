@@ -256,7 +256,7 @@ function beginSwimming(o){
 let nextBeachCheck=0;
 function seasideBreak(){
  if(map!==town||now<nextBeachCheck||S.nextSwim>clock()||S.energy<72||S.hp<70||fullness()<35||S.mood<50||
-  S.mail||meeting||outing||thinking||waitingResult||rushGoal||!/晴|海风/.test(weather)||!between(new Date(clock()).getHours(),9,17))return false;
+  S.mail||meeting||outing||thinking||waitingResult||rushGoal||!/晴|薄雾/.test(weather)||!between(new Date(clock()).getHours(),9,17))return false;
  nextBeachCheck=now+45000;
  if(Math.random()>.22||!goSwimming(null,null,true))return false;
  S.nextSwim=clock()+1800000;speak('me','太阳暖暖的，我去浅水里游一会儿。');return true

@@ -60,13 +60,14 @@ function drawProp(o,x,y){
   }finally{ctx=old}
   props.set(key,img)
  }
- ctx.drawImage(img,x-img.width/2,y-img.height+10)
+ ctx.drawImage(img,x-img.width/2,y-img.height+10);skyProp(o,x,y)
 }
 function draw(o){
  const x=Math.round(o.cx*T+T/2),y=Math.round((o.fy+.84)*V),t=o.type;
  ctx.save();
  if(t==='npc'&&Math.abs(o.cx-hero.x)<.85&&o.fy>hero.y&&o.fy-hero.y<2.55)ctx.globalAlpha=.48;
  if(o.solid&&t!='npc'&&hero.x>=o.x-.6&&hero.x<=o.x+o.w-.4&&hero.y<o.y&&hero.y>o.y-4)ctx.globalAlpha=.54;
+ if(map===town&&(t==='tree'||t==='lamp')&&(weather==='大风'||stormSky())){ctx.translate(x,y);ctx.rotate((t==='tree'?.047:.066)*(.9+.57*Math.sin(now/235+x*.018)));ctx.translate(-x,-y)}
  if(t==='wild'||t==='deco'||t==='lodger')drawIslandObject(o,x,y);
  else if(t==='host')drawGuest({id:map.host,face:hero.x<o.cx?'left':'right',sat:!offering},x,y);
  else if(t==='traveler')drawTraveler(o,x,y);
@@ -96,12 +97,19 @@ coverNodes.forEach(el=>controlsObserver.observe(el));
 function resize(){
  measureControls();
  const b=cv.getBoundingClientRect(),ratio=b.height/b.width;
- const w=Math.max(210,Math.min(305,Math.round(468/ratio)));
- vw=w;vh=Math.round(w*ratio);density=prefs.model==='hd'?Math.min(3,Math.max(2,Math.round(b.width/w*window.devicePixelRatio))):1;cv.width=vw*density;cv.height=vh*density;
+ if(!b.width||!b.height)return;
+ const w=window.whalePC?Math.max(220,Math.round(b.width/Math.max(1.65,Math.min(2.6,b.height/340)))):Math.max(210,Math.min(305,Math.round(468/ratio)));
+ vw=w;vh=Math.round(w*ratio);density=prefs.model==='hd'?Math.min(3,Math.max(2,Math.round(b.width/w*window.devicePixelRatio))):1;
  const scale=Math.max(1,Math.min(2,window.devicePixelRatio));
- overlay.width=Math.round(b.width*scale);overlay.height=Math.round(b.height*scale);
+ const ow=Math.round(b.width*scale),oh=Math.round(b.height*scale);
+ // Setting even the same width clears a canvas. Repaint both layers before
+ // the browser presents this layout, including on throttled panel frames.
+ if(cv.width===vw*density&&cv.height===vh*density&&overlay.width===ow&&overlay.height===oh)return;
+ cv.width=vw*density;cv.height=vh*density;
+ overlay.width=ow;overlay.height=oh;
  ui.setTransform(scale,0,0,scale,0,0);
- g.imageSmoothingEnabled=false
+ g.imageSmoothingEnabled=false;
+ if(window.whalePC)render()
 }
 function render(){
  const w=vw,h=vh,out=map===town;
@@ -119,15 +127,18 @@ function render(){
  const lw=Math.min(map.bg.width-lx,Math.ceil(w/zoom)+2),lh=Math.min(map.bg.height-ly,Math.ceil(h/zoom)+2);
  if(lw>0&&lh>0)g.drawImage(map.bg,lx,ly,lw,lh,lx,ly,lw,lh);
  const left=Math.floor(-ox/(T*zoom))-1,top=Math.floor(-oy/(V*zoom))-1,right=left+Math.ceil(w/(T*zoom))+3,bottom=top+Math.ceil(h/(V*zoom))+3;
+ if(out)beginWaterEffects();
  if(out)for(let j=top;j<bottom;j++)for(let i=left;i<right;i++){
   const c=cell(map,i,j);
   if(!c||c.kind==='sea'||c.kind==='pond'){
    const r=seed(i,j,4),k=Math.sin(now/780+r*17);
    if(c&&c.kind==='sea')reefFish(i,j,r);
+   skyWater(i,j,r,k);
    if(k>.2)p(i*T+Math.floor(k*3),j*V+5,Math.round(k*5),1,'#b0e2dc');
    if(!c)p(i*T+6,j*V+10,3,1,'#69c7cf')
-  }
+  }else if(c.kind==='stone'&&wetSky()&&seed(i,j,7)>.54)p(i*T+4,j*V+11,8,1,'#e4f6ff91')
  }
+ if(out)endWaterEffects();
  if(path.length){
   for(let [x,y] of path){p(x*T+8,y*V+7,3,3,'#578c8170');p(x*T+8,y*V+6,2,2,white)}
   let [a,b]=path[path.length-1];oval(a*T+9,b*V+7,5,3,cream);oval(a*T+9,b*V+7,3,2,'#f29b56')
@@ -138,14 +149,14 @@ function render(){
  islandActors(objects);
  if(map===home&&guest)objects.push({...guest,type:'visitor'});
  objects.push({type:'hero',cx:hero.x,fy:hero.y});objects.sort((a,b)=>(stunned()||condition==='ghost')&&a.type==='hero'?1:(stunned()||condition==='ghost')&&b.type==='hero'?-1:(a.type==='farm'?-1:a.fy)-(b.type==='farm'?-1:b.fy));objects.forEach(draw);drawBird();drawPet();offerFX();airborne();showThought();
- if(out&&prefs.night&&night){
+ if(out&&skyDark()){
    p(-ox/zoom,-oy/zoom,Math.ceil(w/zoom)+2,Math.ceil(h/zoom)+2,'#15204e50');
    for(const o of objects.filter(o=>o.type==='lamp'||maps[o.id])){
     let a=o.cx*T+9,b=(o.fy+.8)*V-20;oval(a,b,19,17,'#ffc64f27');oval(a,b,10,10,'#ffe58740');patch(a,b-3,light)
    }
  }
  if(out)drawDay(w,h,zoom);
- if(out&&(weather==='小雨'||weather==='暴雨'))for(let i=0;i<(weather==='暴雨'?105:42);i++)p(((i*73)%w-ox)/zoom,((now*.14+i*41)%h-oy)/zoom,1,4,'#effaff90');
+ if(out)skyOverlay(w,h,zoom);
  if(debug){
   for(const c of map.cells)if(c.x>=left&&c.x<=right&&c.y>=top&&c.y<=bottom){const x=c.x*T,y=c.y*V;if(c.solid)p(x,y,T,V,'#df40565e');else{p(x,y,T,1,'#176d793d');p(x,y,1,V,'#176d793d')}}
   for(const o of objects)if(o.label)frame(o.gx*T+6,o.gy*V+5,7,6,'#52fff3',navy);
@@ -213,15 +224,19 @@ function press(x,y){
  if(!free(map,tx,ty)){show('这里有障碍，点旁边的地面就能绕过去。',1700);return}
  wakeReaction();cancel();route(tx,ty)
 }
+let paintDue=0;
 function loop(t){
- if(paused){frameT=0;requestAnimationFrame(loop);return}
- const period=roadAir?16:now-rumbleAt<920?16:S.swim?25:dash||flight||lift?14:resting||walking||fear()||stunned()||drag||fishing?20:sheet.hidden?33:85;
- if(t-frameT+1<(sheet.hidden&&prefs.model==='hd'?Math.min(16,period):period)){requestAnimationFrame(loop);return}
+ if(paused||window.whalePC&&(document.hidden||window.pcBackground)){frameT=0;requestAnimationFrame(loop);return}
+ // A panel never changes the foreground frame budget. On high refresh
+ // displays keep the deadline aligned instead of skipping every other vsync.
+ const period=1000/60;
+ if(frameT&&t+1<paintDue){requestAnimationFrame(loop);return}
+ paintDue=frameT&&t-paintDue<period?paintDue+period:t+period;
  const elapsed=frameT?Math.min(t-frameT,420):0;now+=elapsed;frameT=t;
  update(Math.min(elapsed/1000,.135));render();requestAnimationFrame(loop)
 }
 window.addEventListener('resize',resize);
-wake();resize();update(0);render();
+wake();castReady=true;resize();update(0);render();
 const firstImages=[art('porthole'),art('splash')];
 if(prefs.model==='hd')firstImages.push(art('mini'),art('round'),art('mingyue'));
 Promise.all(firstImages.map(i=>i.decode().catch(()=>{}))).then(()=>{

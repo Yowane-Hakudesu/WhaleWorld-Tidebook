@@ -30,8 +30,8 @@ function tickResidents(dt){
    const {x,y,t}=o.walk;
    o.cx=o.x+(x-o.x)*t;o.fy=o.y+(y-o.y)*t;o.stride=t*Math.PI*2;
    if(t>=1){
-    cell(town,o.x,o.y).solid=false;o.x=x;o.y=y;o.walk=null;o.stride=0;
-    o.nextWalk=now+2500+seed(x,y,o.cycle)*7600
+    o.walkWeather=o.walk.weather;cell(town,o.x,o.y).solid=false;o.x=x;o.y=y;o.walk=null;o.stride=0;
+    o.nextWalk=o.walkWeather?now+170:now+2500+seed(x,y,o.cycle)*7600;o.walkWeather=false
    }
    continue
   }
@@ -48,6 +48,7 @@ function tickResidents(dt){
   }
   if(S.travel?.list.some(v=>v.talking===o.id&&v.wait>clock()))continue;
   if(now<o.nextWalk||!sheet.hidden||todo.some(p=>p===o)||map===town&&Math.hypot(hero.x-o.x,hero.y-o.y)<2.6)continue;
+  if(seekEaves(o))continue;
   o.nextWalk=now+1400;
   if(o.aidHome){
    const homeDistance=Math.hypot(o.homeX-o.x,o.homeY-o.y);

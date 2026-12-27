@@ -6,6 +6,8 @@ const {chromium}=require('playwright-core');
  const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2});
  const errors=[];p.on('pageerror',e=>{if(errors.length<4)console.log(e.message);errors.push(e.message)});
  p.setDefaultTimeout(6000);
+ // These routes meet street residents, before they go home for the night.
+ await p.addInitScript(()=>{const base=+new Date(2026,11,20,11,1);Date.now=()=>base+performance.now()});
  await p.goto(require('url').pathToFileURL(path.join(__dirname,'../game/index.html')).href);
  await p.waitForTimeout(400);const ev=s=>p.evaluate(s),tap=async id=>p.locator('[data-ui="'+id+'"]').first().tap();
  assert.deepEqual(errors,[]);

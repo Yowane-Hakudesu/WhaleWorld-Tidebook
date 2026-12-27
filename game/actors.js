@@ -22,12 +22,7 @@ function motion(id){
 function actor(x,y,id,face){
  const m=motion(id),me=id==='me';
  if(me&&spiritReturn(x,y))return;
- if(me&&dressIndex()&&prefs.model==='hd'&&!S.echo&&(m.k||condition==='hurt'||condition==='faint'||fear()&&startled.freeze&&now-startled.at>1300)){
-  const fallen=m.k?m.fall:1,sign=m.k?.sign||1;
-  ctx.save();ctx.translate(x-sign*16*fallen,y-7*fallen);ctx.rotate(sign*fallen*1.52);
-  if(m.hurt)ctx.translate(0,Math.sin(now/25)*.6);
-  const painted=wearScene(0,0,38,0,sign>0,condition==='faint'?'sleep':'ouch');ctx.restore();if(painted)return
- }
+ if(me&&drawReaction(ctx,sceneAct(),x,y)){if(!S.danger&&!condition&&!stunned()&&now>=dressingUntil)drawHeld(x,y,face);return}
  if(me&&fear()&&(startled.freeze&&now-startled.at>1300||prefs.model!=='hd')){distress(x,y);return}
  if(me&&!dressIndex()&&(!condition||condition==='sad')&&!m.k&&m.poseNow==='brood'){restSprite(5,x,y,39);return}
  if(me&&condition==='ghost'){spirit(x,y);return}
@@ -52,7 +47,6 @@ function actor(x,y,id,face){
  ctx.restore();
  }
  if(me)drawHeld(x,y,face);
- if(me&&(S.cryUntil>clock()||condition==='sad')){for(let i of [-1,1]){const b=y-28+Math.round((now/110+(i+1)*3)%9);oval(x+7*i,b,1,2,'#81d9ff');p(x+7*i,b-1,1,1,white)}}
  if(m.poseNow==='water'){
   ctx.save();ctx.translate(x-10,y-12);ctx.rotate(-.39+Math.sin(now/350)*.18);
   frame(-5,-4,11,9,'#64b6bb',ink);p(-9,-3,5,3,'#3985a1');p(-11,-5,3,4,ink);

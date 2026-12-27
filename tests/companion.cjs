@@ -15,7 +15,8 @@ const assert=require('node:assert/strict'),path=require('node:path');
   for(const [x,y,w,h] of r)if(x<0||y<0||w<10||h<10||x+w>textures[id].naturalWidth||y+h>textures[id].naturalHeight)throw Error(id);
   return n+r.length
  },0)`);
- assert.equal(total,198+48+16+16);
+ assert.equal(total,198+48+16+16+32);
+ assert(await ev("spriteRects.feelings.length===16&&spriteRects.firstaid.length===16"));
  assert(await ev('spriteRects.dawn.length===16&&spriteRects.greeting.length===16'));
  assert(await ev('spriteRects.wisp.length===9'));
  await ev(`window.advance=n=>{for(let i=0;i<n;i++){now+=100;update(.1)}measureControls();render()};

@@ -18,10 +18,10 @@ function settings(){
  '<div class="quickSettings">'+btn('ai','AI 服务','major')+btn('mind','接管与记忆')+btn('help','怎么玩')+'</div>'+
  '<h3>人物画风</h3>'+group('model',[['pixel','像素'],['hd','精绘 2D']])+
  '<h3>步速</h3>'+group('pace',[[1,'悠闲'],[1.65,'轻快']])+
- groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify','通知栏陪伴'))+
+ groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify',window.whalePC?'后台陪伴 · 最小化到托盘':'通知栏陪伴')+(window.whalePC?toggle('pcQuiet','接收桌面通知',!prefs.pcQuiet)+'<small>开启后台陪伴后，最小化仍会过日子。来访、奇景、心事和求助可在 Windows 提醒。后台不发起 AI 请求，点 × 退出。</small>':''))+
  groupBox('画面与声音',group('zoom',[[1,'标准'],[1.35,'近看'],[.76,'远眺']])+toggle('bubbles','对话气泡')+toggle('marks','地图名称')+toggle('night','跟随昼夜')+toggle('sound','互动音效'))+
- groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion','摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
- '<small class="edition">Whale World　1.5.0<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
+ groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion',window.whalePC?'大幅摇动窗口':'摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
+ '<small class="edition">Whale World　1.5.1<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
  for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent)
 }
 function help(){
@@ -169,6 +169,7 @@ function settle(id,q,r,e){
  if(sheet.dataset.open==='chat'&&talkId===id)chat(id)
 }
 function dispatch(v){
+ if(v==='sky'||v.startsWith('sky/'))return trySky(v.split('/')[1]);
  const [a,k,t]=v.split('/');
  if(lift||flight)return;
  if(S.swim){
@@ -187,7 +188,7 @@ function dispatch(v){
  if(a==='shelf')return shelfAction(k,t);
  if(a==='reflect')return reflectNow(k);
  if(a==='pocket')return pocketAction(k,t);
- if(a==='tryShake'){if(!prefs.motion){closePanel();return show('请先开启手机晃动。')}closePanel();if(!shakeTown())show('先站稳，稍后再试。');return}
+ if(a==='tryShake'){if(!prefs.motion){closePanel();return show(window.whalePC?'请先开启窗口摇动。':'请先开启手机晃动。')}closePanel();if(!shakeTown())show('先站稳，稍后再试。');return}
  if(a==='isle')return islandAction(k,t);
  if(a==='trust')return trustPanel(k);
  if(a==='song')return concertAction(k,t);
@@ -221,6 +222,12 @@ function dispatch(v){
   if(!native?.hasAI()){dispatch('ai');return}
   prefs.remoteAuto=a==='resumeMind'||!prefs.remoteAuto;aiError=S.aiError='';abandonPlan();save();return mind()
  }
+ if(a==='auto'&&S.danger&&!S.swim&&clock()<S.danger.until&&clock()<S.fullUntil){
+  const on=!auto;cancel();S.resumeAfter=false;setAuto(on);closePanel();follow();
+  if(on){callForAid();show(rescue?'已经有街坊赶来了。':'溟月会留在原地等人来帮忙。')}
+  else{cryForAidUntil=0;voicesOnMap.delete('me');show('已接手，可点状态栏包扎。')}
+  save();return
+ }
  if(['auto','dash','ride','hook','again','station','eat','gift'].includes(a)&&healthState()&&!(a==='auto'&&['ghost','sad'].includes(condition)))return care();
  if(a==='close'){closePanel();return}
  if(a==='focus'){follow();closePanel()}
@@ -243,8 +250,8 @@ function dispatch(v){
  if(a==='toggle'){
   const scroll=sheet.scrollTop;
   if(k==='debug')debug=!debug;
-  else if(k==='notify'){if(native)native.notifications(!prefs.notify);else return openPanel('安卓通知','请在安卓安装版中开启。')}
-  else prefs[k]=!prefs[k];if(k==='motion')native?.motion?.(prefs.motion);settings();sheet.scrollTop=scroll
+  else if(k==='notify'){if(native){native.notifications(!prefs.notify);prefs.notify=native.notificationsOn()}else return openPanel('安卓通知','请在安卓安装版中开启。')}
+  else prefs[k]=!prefs[k];if(window.whalePC&&(k==='notify'||k==='pcQuiet')){save();window.dispatchEvent(new Event('watchchange'))}if(k==='motion')native?.motion?.(prefs.motion);settings();sheet.scrollTop=scroll
  }
  if(a==='ai'){if(native)native.configure();else openPanel('在线 AI','请在安卓安装版中配置服务。')}
  if(a==='eat'&&cake){cake--;nourish(55);log('吃了一块海莓蛋糕。');bag()}

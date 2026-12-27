@@ -47,7 +47,7 @@ const assert=require('node:assert/strict'),path=require('node:path');
  await test("greeting?.act==='tell'&&S.memories.some(m=>m.note.includes('回答'))");await snap('confide');
  await ev("S.mood=0;checkCare();step(1000)");await test("!condition&&S.mood>0");
  await ev("place(home,6,10);S.hp=10;S.mood=80;checkCare();setAuto(true);step(1100)");
- await test("S.hp===42&&!S.danger&&map===town");
+ await test("S.hp===10&&S.danger.calls===2&&auto&&!walking&&map===home&&hero.x===6&&hero.y===10");
  await ev("place(home,6,10);S.hp=0;setAuto(true);checkCare();sleepGame();utc+=300005;wake();step()");
  await test("auto&&condition==='ghost'&&S.echo.friend!=='shio'");
  await ev("for(let i=0;i<420&&S.echo;i++)step(5)");

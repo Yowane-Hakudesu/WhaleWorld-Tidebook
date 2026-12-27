@@ -60,8 +60,8 @@ function callFromBank(v,rescued){
  if(!o)return;
  const name=travelName(v.id);
  o.surfAfter=now+8500;watchTraveler(o,v,4400,rescued?1:2);
- const line=rescued?name+'上岸了。先歇一歇吧。':weather==='暴雨'?'浪太大了！快把她拉回岸上！':
-  weather==='海雾'?'看不清就听我的声音，岸在这边！':o.id==='shio'?'看灯塔的光，往岸边游！':name+'，往浅水游！我在岸上看着你。';
+ const line=rescued?name+'上岸了。先歇一歇吧。':stormSky()?'浪太大了！快把她拉回岸上！':
+  mistSky()?'看不清就听我的声音，岸在这边！':o.id==='shio'?'看灯塔的光，往岸边游！':name+'，往浅水游！我在岸上看着你。';
  speak(o.id,line,4300,800)
 }
 function shoreFarewell(v,t){

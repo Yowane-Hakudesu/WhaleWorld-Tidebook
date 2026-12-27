@@ -1,0 +1,58 @@
+.skyLead{padding:14px 15px;margin:13px 0;border-radius:14px;color:#fffbed;background:linear-gradient(125deg,#14516b,#25898e);box-shadow:inset 0 -4px #13395233}
+.skyLead b{font-size:19px}.skyLead p{font-size:14px;margin:6px 0 0}
+.skyList{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#sheet .skyList button{padding:10px 0;text-align:center;font-size:14px}
+.skyList svg{display:block;width:60px;height:32px;margin:0 auto 6px;border-radius:6px;box-shadow:0 2px #13385244}
+#sheet .skyList .option.picked{color:white;background:#156779;border-color:#0b4959}
+#phone #sheet.redTide{border-color:#d78483;box-shadow:0 0 0 4px #dc98a4,0 0 24px #9e304579,inset 0 0 30px #ff82932a}
+.pc{--head:38px;--rail:0px;--dock:clamp(354px,33vw,436px);background:#15475a;font:15px/1.55 "Microsoft YaHei UI",sans-serif}
+.pc button{cursor:pointer}.pc button:hover{filter:brightness(1.05)}.pc button:active{filter:brightness(.94)}
+.pc :focus-visible{outline:3px solid #eeab59;outline-offset:-3px}
+.pc #pcTitle{position:fixed;left:0;top:0;width:100%;height:var(--head);padding:0 148px 0 16px;background:#15475a;color:#fff3d7;display:flex;align-items:center;user-select:none;app-region:drag;font-size:14px;font-weight:bold}
+#pcTitle>span{margin-right:auto}#pcTitle em{font-weight:400;font-size:13px;opacity:.78;letter-spacing:.6px}
+#pcTitle button{height:100%;background:transparent;color:#e9fffc;border:none;border-radius:0;padding:0 13px;display:flex;align-items:center;gap:6px;app-region:no-drag;font:13px 'Microsoft YaHei UI'}
+#pcTitle button:hover,#pcTitle button.picked{background:#287485}
+#pcTitle svg,#pcRail svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pc main{display:block;background:#15475a;position:absolute;top:var(--head);bottom:0;height:auto}
+.pc #phone{width:calc(100% - var(--rail));height:100%;border-radius:0;overflow:visible;box-shadow:none}
+.pc #phone #view,.pc #phone #labels{width:100%;height:100%;max-height:none}
+.pc #phone #view{cursor:default}
+.pc .bar{left:50%;right:auto;transform:translateX(-50%);width:min(530px,95%);margin:0}
+.pc #phone #sheet{z-index:10;top:0;bottom:0;left:auto;right:0;width:min(var(--dock),100%);height:100%;max-height:none;border-radius:0;border-left:4px solid #aa7847;box-shadow:-6px 0 18px #183e5844;padding:0 16px 18px}
+.pc #sheet .sheetHead{border-radius:0 0 13px 13px}
+.pc #sheet.redTide .sheetHead{background:linear-gradient(#fff2f1,#f0c3c1)}
+.pc #hint{max-width:min(460px,88%)}
+.pc #pcRail{display:none}
+@media(min-width:1010px){
+ .pc.rail{--rail:clamp(274px,23vw,330px)}
+ .pc:has(#sheet:not([hidden])){--rail:var(--dock)}
+ .pc #phone #sheet{right:calc(-1 * var(--dock))}
+ .pc.rail:not(:has(#sheet:not([hidden]))) #pcRail{display:block}
+}
+#pcRail{position:fixed;top:var(--head);bottom:0;right:0;width:var(--rail);overflow-y:auto;color:#244753;padding:20px 16px 14px 23px;background:linear-gradient(90deg,#9a6944 0 4px,#f7c77f 4px 8px,#c89a65 8px 10px,transparent 10px),repeating-linear-gradient(0deg,#fff7df 0 25px,#f5ecd3 25px 26px);box-shadow:-3px 0 12px #25485e33}
+.pcDate{display:flex;justify-content:space-between;align-items:baseline;padding:0 1px 13px}
+.pcDate b{font-size:21px;letter-spacing:1px}.pcDate time{font-size:12px;color:#7a6042}
+#pcSky{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;line-height:1.5;padding:13px 16px 15px;border:2px solid #37636a;border-radius:17px;background:radial-gradient(circle at 83% 32%,var(--orb,#ffe191) 0 17px,var(--halo,#ffd47845) 18px 24px,transparent 25px),linear-gradient(115deg,#133f55 0%,transparent),linear-gradient(0deg,#277587 0 22%,#92ded7 22% 25%,var(--tone) 25%);color:#fff;box-shadow:0 3px #93603345,inset 0 2px #fff5}
+#pcSky b{font-size:23px;margin:6px 0 11px}#pcSky span{font-size:13px}
+#pcSky #pcNext{background:#103953cf;border-radius:12px;padding:1px 10px}
+#pcSky.dusk{--orb:#fffad9;--halo:#a5deff4f}
+#pcSky.dusk b{text-shadow:0 1px 3px #11314f}
+.pcCard{margin:18px 0 12px;background:#fffdf4;border-radius:13px;border:1px solid #dfc59c;padding:13px}
+.pcCard h3{font-size:15px;color:#845439}
+#pcVitals>div{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:13px;line-height:24px;font-variant-numeric:tabular-nums}
+#pcVitals i{flex:1;background:#ecedde;height:9px;border-radius:4px;overflow:hidden}
+#pcVitals b{height:100%;display:block;box-shadow:inset 0 2px #ffffff50}
+#pcThought{border-top:1px dashed #d9c198;margin-top:11px;padding-top:9px;font-size:13px;color:#47727c;min-height:43px}
+#pcRail nav button{width:100%;border:0;border-bottom:1px solid #dcc99e;border-radius:0;background:#fff8e0;display:flex;align-items:center;gap:11px;padding:10px 9px;font-weight:bold;color:#225768;font-size:14px}
+#pcRail nav button:hover{background:#d3eee6}
+.pc kbd{font:600 12px/20px "Microsoft YaHei UI";border:1px solid #bba47e;border-radius:5px;background:#fffced;box-shadow:0 2px #d9ba8c;padding:0 6px;color:#735431}
+#pcRail kbd{margin-left:auto}
+#pcRail footer{margin-top:16px;font-size:12px;color:#846247;line-height:1.9}
+.pcShortcuts div{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #dbbe94;font-size:14px}
+#pcAI{display:block;margin-top:14px}#pcAI label{display:block;margin:10px 0;font-size:14px;color:#28526a;font-weight:bold}
+#pcAI input:not([type=checkbox]),#pcAI select{display:block;margin-top:4px;width:100%;padding:10px;border:1px solid #89b5b6;background:white;color:#214755;border-radius:8px;font-size:14px;user-select:text}
+#pcAI input[type=checkbox]{width:auto;margin-right:6px}
+#pcAI .row{margin:14px 0}#pcStatus{font-size:14px;color:#934935}
+@media(max-width:1009px){.pc #sideToggle{display:none}.pc #phone #sheet{width:min(410px,100%)}}
+@media(max-width:620px){.pc #pcTitle{padding-left:8px}.pc #pcTitle em,.pc #pcKeys{display:none}.pc #miniToggle{padding:0 6px}.pc #phone #sheet{width:100%;border:0}.pc .bar{width:97%}}
+@media(max-height:570px){.pc #hint{bottom:88px}.pc #phone .bar{bottom:5px}.pc .bar button{min-height:40px;padding:4px;font-size:12px}.pc #phone #restBar{bottom:126px}}

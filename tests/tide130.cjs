@@ -8,6 +8,7 @@ const {chromium}=require('playwright-core');
  const ev=s=>p.evaluate(s),snap=k=>p.screenshot({path:path.join(__dirname,'v13-'+k+'.png')});
  const device=await p.context().newCDPSession(p);
  const act=(type,coords)=>device.send('Input.dispatchTouchEvent',{type,touchPoints:coords.map(([x,y],id)=>({x,y,id:id+1}))});
+ await p.addInitScript(()=>{const base=+new Date(2026,11,20,11,1);Date.now=()=>base+performance.now()});
  await p.goto(require('url').pathToFileURL(path.join(__dirname,'../game/index.html')).href);
  await p.waitForTimeout(1200);
  await ev(`for(const o of walkers)o.nextWalk=9999999;

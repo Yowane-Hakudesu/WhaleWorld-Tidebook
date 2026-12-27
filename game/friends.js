@@ -87,19 +87,7 @@ function easeDistress(){
  mood(Math.min(40-S.mood,steps));S.calmAt+=steps*10000
 }
 function supportTick(){
- if(S.danger&&condition!=='sad'){
-  // If she can still walk, seek a familiar face without starting an errand.
-  if(!condition&&!(S.danger.seekAfter>clock())){
-   S.danger.seekAfter=clock()+20000;
-   const friend=confidant(true);
-   if(friend){
-    abandonPlan();solace=null;outing=bird=null;
-    speak('me','有点撑不住了……去找'+friend.label+'帮忙。');
-    go(friend.id,true)
-   }
-  }
-  return true
- }
+ if(S.danger)return true;
  if(!solace){
   if(greeting&&greeting.until>now&&condition!=='sad')return true;
   if((!troubled()&&pressure()<40)||S.supportAfter>clock()&&condition!=='sad'||bedtime||meeting||outing||visit)return false;

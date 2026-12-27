@@ -1,7 +1,7 @@
 // Time windows are wall-clock based. No network request is needed for an outing.
 let dayRoute=null,dayScene=null,nextIsland=0,nextRecall=0;
 const islandSlot=()=>Math.floor(clock()/600000);
-const skyNow=()=>['晴','小雨','海雾','阵风','暴雨','海风'][islandSlot()%6];
+const skyNow=()=>seaWeather();
 const when=t=>new Date(t).toTimeString().slice(0,5);
 function siteNote(id,note){
  if(!places[id]||id==='me'||S.echo||note.startsWith('你说过「'))return {};
@@ -57,18 +57,18 @@ function closeInvite(reason){
 }
 function skyJob(){
  const k=skyNow();
- if(k==='小雨'||k==='暴雨')return {name:'伞下的两个人',line:'去找一位身边的居民共伞，陪她等一阵雨。',kind:'rain'};
- if(k==='海雾')return {name:'雾里的灯塔',line:'先去鲸鱼广场认路，再沿灯光找到灯塔旁的汐。',kind:'fog'};
- if(k==='阵风')return {name:'暴雨前的旧码头',line:'去旧码头收好缆绳和木箱，领取 35 枚贝壳币。',kind:'storm'};
+ if(wetSky(k))return {name:'伞下的两个人',line:'去找一位身边的居民共伞，陪她等一阵雨。',kind:'rain'};
+ if(mistSky(k))return {name:'雾里的灯塔',line:'先去鲸鱼广场认路，再沿灯光找到灯塔旁的汐。',kind:'fog'};
+ if(k==='大风')return {name:'暴雨前的旧码头',line:'去旧码头收好缆绳和木箱，领取 35 枚贝壳币。',kind:'storm'};
  return null
 }
 function islandPanel(){
  const a=S.appointment,job=skyJob(),done=S.weatherDone===islandSlot(),late=a&&clock()>a.due;
- let rows='<div class="fairInfo"><b>'+skyNow()+' · '+when(clock())+'</b><span>'+when((islandSlot()+1)*600000)+' 天气变化</span></div>';
+ let rows='<div class="fairInfo"><b>'+skyNow()+' · '+when(clock())+'</b><span>'+when(skyTrial>=0?skyUntil:(islandSlot()+1)*600000)+' 天气变化</span></div>'+btn('sky','天气手账 · 体验九种天气','major');
  if(a)rows+='<article class="dayCard"><div class="dayFrom"><canvas data-actor="'+a.id+'"></canvas><div><b>'+people[a.id][0]+'约你'+(a.tide?'看潮':'吃点心')+'</b><small>'+(a.move?'已改期 · ':'')+when(a.due)+' 见面'+(late?' · 正在等你':'')+'</small></div></div><p>'+inviteWords(a)+'</p><div class="row">'+btn('days/invite','现在赴约','major')+(a.move?'':btn('days/later','改期'))+btn('days/skip','这次不去')+'</div></article>';
  else rows+='<p class="paper">'+esc(S.lastOuting||'今天还没收到邀约。居民会主动捎来口信。')+'</p>';
  if(job)rows+='<article class="dayCard"><b>'+job.name+'</b><p>'+job.line+'</p>'+(done?'这次已经完成':btn('days/weather',job.kind==='fog'&&S.fogAt===islandSlot()?'继续找汐':'出发','major'))+'</article>';
- else rows+='<p class="paper">天气晴稳。小雨时能共伞，海雾里可以找路，暴雨前记得去码头帮忙。</p>';
+ else rows+='<p class="paper">细雨时能共伞，雾里可以找路，大风时记得去码头帮忙。</p>';
  rows+='<small>每 10 分钟天气变化。赴约可以晚到 2 分钟。开启「自己逛」时溟月会考虑自己的状态。</small>';
  openPanel('小镇日历',rows,'days')
 }
@@ -150,18 +150,7 @@ function islandTick(){
 
 function drawDay(w,h,z){
  const cx=(hero.x+.5)*T,cy=(hero.y+.84)*V;
- if(weather==='海雾'){
-  const x=-ox/z,y=-oy/z;
-  const fog=ctx.createRadialGradient(cx,cy,18,cx,cy,Math.max(95,w/z*.6));
-  fog.addColorStop(0,'#edf8ff0f');fog.addColorStop(1,'#cae0eada');
-  ctx.fillStyle=fog;ctx.fillRect(x,y,w/z,h/z);
-  for(let j=0;j<12;j++)oval(x+((now/95+41*j)%(w/z+180))-90,y+(j*39)%(h/z),75,7,'#ffffff22');
-  if(dayRoute?.kind==='fog')for(let i=0;i<path.length;i+=2)patch(path[i][0]*T+9,path[i][1]*V+5,light)
- }
- if(weather==='阵风'||weather==='暴雨'){
-  if(weather==='暴雨')p(-ox/z,-oy/z,Math.ceil(w/z)+2,Math.ceil(h/z)+2,'#19356142');
-  for(let i=0;i<15;i++)p(((now*.18+173*i)%w-ox)/z,((i*53)%h-oy)/z,10+i%10,1,'#ffffff65')
- }
+ if(mistSky()&&dayRoute?.kind==='fog')for(let i=0;i<path.length;i+=2)patch(path[i][0]*T+9,path[i][1]*V+5,light);
  if(!dayScene)return;
  const {kind,id,at}=dayScene,dt=now-at,o=places[id],x=(cx+(o.cx+.5)*T)/2;
  if(kind==='storm'){

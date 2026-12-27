@@ -1,0 +1,8 @@
+{
+  "name": "whaleworld",
+  "version": "1.5.1",
+  "productName": "Whale World",
+  "main": "main.cjs",
+  "private": true,
+  "license": "GPL-3.0-only"
+}

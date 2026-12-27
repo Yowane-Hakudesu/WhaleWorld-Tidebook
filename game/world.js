@@ -124,7 +124,7 @@ function ring(){
  if(!prefs.sound||!audioCtx||audioCtx.state!=='running')return;
  [1318.51,1760,1975.53].forEach((hz,i)=>{
    const t=audioCtx.currentTime+[0,.14,.38][i],osc=audioCtx.createOscillator(),vol=audioCtx.createGain();
-   osc.frequency.value=hz;vol.gain.setValueAtTime(0,t);vol.gain.linearRampToValueAtTime(.028,t+.012);
+   osc.frequency.value=hz*(weather==='赤雾蜃潮'?.94:1);vol.gain.setValueAtTime(0,t);vol.gain.linearRampToValueAtTime(.028,t+.012);
    vol.gain.exponentialRampToValueAtTime(.0001,t+.82);osc.connect(vol);vol.connect(audioCtx.destination);osc.start(t);osc.stop(t+1)
  })
 }

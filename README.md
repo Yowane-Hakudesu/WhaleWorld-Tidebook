@@ -1,21 +1,24 @@
 ![Whale World · 潮汐手账，溟月和八位居民在鲸鱼镇的栈桥上](images/cover.png)
 
-<p align="center">
-  <strong><a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.0/WhaleWorld-1.5.0.apk">下载 v1.5.0 睡姿修正版 · 65.3 MiB</a></strong>
-  　｜　<a href="#v150">1.5.0 完整更新</a>　｜　<a href="#archive">历代版本</a>　｜　<a href="BUILD.md">从源码构建</a>
-</p>
-
 # Whale World · 潮汐手账
+
+<p align="center">
+  <strong>v1.5.1　鲸湾，抵达桌面</strong><br>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1-Windows.zip"><strong>下载 Windows x64 · ZIP · 217.4 MiB</strong></a>　｜　
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1.apk"><strong>下载 Android · APK · 69.9 MiB</strong></a><br>
+  <a href="#v151">本次更新</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.1">发布页</a>　·　<a href="SHA256SUMS">SHA-256</a>　·　<a href="BUILD.md">从源码构建</a>　·　<a href="#archive">历代版本</a>
+</p>
 
 <img align="right" width="36%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸、摇尾巴">
 
 跟溟月说「我家的猫叫海盐」。过几天，再问问她还记得吗？
 
-在潮汐小镇，时间跟着你的手机走。这是一款竖屏 2D 海岛生活游戏。你可以带溟月出门，去灯塔找汐合奏，或者干脆点一下**自己逛**，看看她今天想去哪里。夜里翻开手账，还能读到她惦记的小事。
+潮汐小镇跟着你设备上的时间过日子。早上，带溟月去海莓牧场转转。傍晚，去灯塔找汐合奏。也可以点一下 **自己逛**，看看她今天想去哪儿。夜里翻开手账，还能读到她惦记的小事。
 
-**Android 10 及以上** · 可离线游玩 · 在线 AI 自选 · 存档保存在本机
+**离线可玩 · 在线 AI 自选 · 双端各自存档，暂不互通**
 
-已有存档请直接覆盖安装。卸载或清除应用数据会删除本地进度。 [校验安装包](SHA256SUMS) · [版本发布页](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/latest)
+- **Windows 10 / 11 x64**　把 ZIP 完整解压到新文件夹，运行 WhaleWorld.exe。更新前退出旧版，保留整个新目录。免安装版未做 Windows 代码签名。
+- **Android 10 及以上**　安装 APK。已有官方版或 1.5.1 测试版请直接覆盖升级。卸载或清除应用数据会删除本地进度。
 
 由GPT-6.3 Astra 辅助制作
 
@@ -29,11 +32,46 @@
  <br><sub>点小表情看原图　·　<a href="images/mingyue.gif">查看 1∶1 游戏画面动图</a></sub>
 </p>
 
+<a id="v151"></a>
+
+## 1.5.1 · 鲸湾，抵达桌面
+
+![Windows 宽屏下的鲸鱼广场，右侧是夜航灯塔星图与溟月的状态](images/151-sun.png)
+
+### 把海风留在桌边
+
+用 **WASD 或方向键** 带溟月走动，鼠标滚轮拉近镜头，按 **E** 和身边的人或物互动。按 **空格** 切换自己逛与接手，**F** 回到溟月身边。想把海岸看得更远，按 **Tab** 收起手账，或按 **F11** 全屏。
+
+<img align="right" width="27%" src="images/151-mini.png" alt="F9 置顶小窗里的月牙海滩，正在体验鲸歌极夜">
+
+按 **F9**，把小镇缩成置顶小窗。再按一次恢复原来的位置。来回晃动窗口，镇上的人也会有反应。
+
+开启 **后台陪伴** 后最小化，溟月会在托盘里继续生活。Windows 通知使用 **Whale World** 作为应用名。露露来访时是挥手的溟月，遇见奇景会露出惊喜的表情。她需要帮助时会掉眼泪，得到街坊照顾后又会笑起来。
+
+通知只取本地生活事件，不展示私人对话或日记。可以在设置中单独静音。点击通知或托盘图标回到游戏，点窗口关闭按钮会退出。通知展示受系统设置影响，后台不会发起在线 AI 请求。
+
+<br clear="all">
+
+### 同一片海，九种天气
+
+<p align="center">
+ <img width="49%" src="images/151-night.png" alt="鲸歌极夜，溟月和汐站在灯塔前">
+ <img width="49%" src="images/151-storm.png" alt="黑潮风暴，月牙海滩上空掠过斜雨">
+</p>
+
+晴、薄雾、细雨、大风、雷雨和大雾之外，还有 **鲸歌极夜、黑潮风暴、赤雾蜃潮**。点时间打开天气手账，选一种天气体验十分钟，随时可以恢复自然天气。上图取自 Windows 版的天气体验。天气会影响避雨和出游，体验天气不会拨动小镇的钟。
+
+### 受伤时，听听她的呼救
+
+四套衣装各有八种新动作，地图小人和头像一起变化。重伤时交给自动控制，溟月会停下来求助，等待街坊或玩家包扎。她不会自行花钱治疗。两端也改进了打开面板时的天气流畅度，电脑端减少了切换界面时的闪白。
+
+[回看 1.5.0 的长期记忆、旅舍与换装更新](#v150)
+
 ## 第一天，沿海边走走
 
 | 想做什么 | 在哪里开始 |
 | --- | --- |
-| 看清溟月的表情 | 双指放大到 380%，拖动地图看远处，点「回到溟月」继续跟随。轻点她试试摸头，长按可以抱起再轻轻放下。 |
+| 看清溟月的表情 | 滚轮或双指放大到 380%，拖动地图看远处，点「回到溟月」继续跟随。轻点她试试摸头，长按可以抱起再轻轻放下。 |
 | 赶海、赶集 | 退潮时找珍珠、海玻璃和漂流瓶。到海风杂货铺看半小时一换的行情、限量商品和收购单。 |
 | 赚贝壳币 | 钓鱼、照料牧场、去茶屋帮工。把海莓和面粉做成蛋糕，或把珍珠串成项链。完成委托后别忘了领奖。 |
 | 认识街坊 | 点头像打开居民册。路过街谈时加入聊天，带点心去串门，或到「委托 → 一起听潮」跟着贝壳合奏。学会三首曲谱可以听联奏。 |
@@ -114,18 +152,18 @@
 不填密钥也能逛岛、聊天和写手账。需要在线回复时，点 **设置 → AI 服务**。
 
 1. 按服务商文档选协议。支持兼容 Chat Completions 的接口、新版输出参数、Responses、Claude Messages、Gemini generateContent 和 Ollama Chat。
-2. 填入 HTTPS 地址、模型 ID 和鉴权信息。特殊路径可选「原样使用完整地址」。核对预览，再测试并保存。需要非流式 JSON；不支持明文 HTTP、查询参数、仅流式输出或专用签名协议。
+2. 填入 HTTPS 地址、模型 ID 和鉴权信息。特殊路径可选「原样使用完整地址」。核对预览，再测试并保存。需要非流式 JSON。Android 仅支持 HTTPS，Windows 另允许本机回环地址使用 HTTP。不支持查询参数、仅流式输出或专用签名协议。
 3. 换服务后要重新开启在线接管。自动请求限前台，每天最多 60 次，间隔至少两分钟。自动规划、旅人在线互动和自动日记共用额度。手动聊天、写作和测试服务另计，可能收费。
 
 **你选择的服务会收到什么？** 根据功能，游戏会发送相关对话、记忆、经历和当前状态。切换服务后，相关旧记忆也可能发给新服务。只连接信任的地址，截图和反馈请遮住密钥与私人内容。存档没有云同步。
 
 ## 源码与许可
 
-从 **v1.5.0** 开始公开游戏源码。[构建、测试与目录说明](BUILD.md) · [Android 外壳](android/) · [小镇与角色逻辑](game/) · [测试](tests/)
+从 **v1.5.0** 开始公开游戏源码。[构建、测试与目录说明](BUILD.md) · [Windows 构建](pc/BUILD.md) · [Android 外壳](android/) · [小镇与角色逻辑](game/) · [测试](tests/)
 
 - 程序代码按 [GNU GPL 第 3 版](LICENSE)（GPL-3.0-only）发布。分发修改后的程序时请遵循同一许可，按许可要求提供对应源码。
 - 溟月的原始形象由 @上善无形 创作，游戏项目作者不主张角色权利。鲸鱼娘相关形象采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。角色形象、美术、游戏截图、宣传图和表情的来源及使用范围见 [素材与完整署名](ASSETS.md)。
-- [提交反馈](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/issues/new) 时，请说明版本、手机型号、复现步骤和预期结果。
+- [提交反馈](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/issues/new) 时，请说明版本、系统和设备型号、复现步骤和预期结果。
 
 <a id="archive"></a>
 
@@ -133,6 +171,7 @@
 
 | 版本 | 主题 | 安装包 |
 | :--- | :--- | ---: |
+| [v1.5.1](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.1) | 鲸湾，抵达桌面 | [Windows](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1-Windows.zip) · [Android](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.1/WhaleWorld-1.5.1.apk) |
 | [v1.5.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.0) | 潮声长记 | [APK · 65.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.0/WhaleWorld-1.5.0.apk) |
 | [v1.4.1](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.1) | 星灯安居 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.1/WhaleWorld-1.4.1.apk) |
 | [v1.4.0](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.4.0) | 鲸湾生活 | [APK · 52.3 MiB](https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.4.0/WhaleWorld-1.4.0.apk) |

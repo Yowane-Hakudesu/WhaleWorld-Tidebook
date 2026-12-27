@@ -22,3 +22,4 @@ signing.txt
 .vscode/
 Thumbs.db
 .DS_Store
+/pc/node_modules/

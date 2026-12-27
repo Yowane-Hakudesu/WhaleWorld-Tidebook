@@ -13,7 +13,7 @@ function chooseTempo(first=false){
  const h=daydream,t=clock(),wish=S.book?.plan;
  const rest=S.danger||S.energy<28||S.mood<32||pressure()>45||troubled();
  const due=S.mail||walkers.some(o=>S.quests?.[o.id]<=t&&!(S.cool?.[o.id]>t))||wish&&!wish.done&&wish.next<=t;
- const shelter=weather==='暴雨'||weather==='暴风雨';
+ const shelter=stormSky();
  const set=(mode,reason,low,high)=>{
   h.mode=mode;h.reason=reason;h.changeAt=now+span(low,high);
   if(h.home&&h.home.map!==map.id)setAnchor()
@@ -50,7 +50,7 @@ function surroundings(){
  for(const [dx,dy] of [[0,2],[0,-2],[2,0],[-2,0]])
   if(cell(town,Math.round(hero.x)+dx,Math.round(hero.y)+dy)?.kind==='sea')return 'shore';
  if(Math.hypot(hero.x-18,hero.y-20)<6)return 'square';
- return weather==='小雨'?'rain':'path'
+ return wetSky()?'rain':'path'
 }
 const littleTalk={
  home:['窗边的风好舒服。再陪我坐一会儿吧。','你听，窗外有海鸥。','本子摊开了，今天这页写什么好呢？'],
@@ -116,7 +116,7 @@ function companyTick(){
  if(outing?.ask){askDirections();return}
  if((now>=checkRoutineAt||S.energy<16&&now>=stopAt)&&planSleep())return;
  
- if(humming||dayAuto()||autoFurnish())return;
+ if(humming||listenToSky()||dayAuto()||autoFurnish())return;
  if(!meeting&&!thinking&&!waitingResult&&!outing&&!rushGoal&&now>=stopAt)chooseTempo();
  if(worldTick())return;
  const h=daydream;

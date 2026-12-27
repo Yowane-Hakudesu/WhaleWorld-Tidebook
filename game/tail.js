@@ -123,7 +123,7 @@ function wearScene(x,y,h,n=0,flip=false,style=''){
 function renderOutfit(f,x,y,surface=ctx){
  const ctx=surface;
  const idle=!walking&&!dash,breath=idle?Math.sin(now/570)*.015:0;
- const mood=f.mood||(f.style==='ouch'?'sad':tailMood()),pose=f.style?'':motion('me').poseNow;
+ const pose=f.style?'':motion('me').poseNow;
  const wake=morningFace&&now<morningFace.end&&idle;
  const blink=f.n===0&&blinkArt.naturalWidth&&f.style!=='portrait'&&
   (f.style==='sleep'||f.style==='soak'||now%3860<118||wake&&morningFace.end-now>2800);
@@ -144,21 +144,5 @@ function renderOutfit(f,x,y,surface=ctx){
  // Ground the feet while the torso, shoulders and hair rise together.
  const rise=breath*h;
  ctx.drawImage(body,0,-rise,w,h+rise);
- if(!blink&&(f.n===0||f.n===3)&&(mood==='scared'||mood==='sad')){
-  const cy=([152,143,147,147][dressIndex()]||148)-rise*.5;
-  for(const side of [-1,1]){
-   ctx.save();ctx.translate(w/2+side*26,cy);
-   ctx.beginPath();ctx.moveTo(side*13,-14);ctx.quadraticCurveTo(0,-20,-side*10,-21);
-   ctx.strokeStyle='#3d385f';ctx.lineWidth=3;ctx.lineCap='round';ctx.stroke();
-   ctx.fillStyle='#91dbf5';ctx.beginPath();ctx.ellipse(9*side,16+Math.sin(now/170)*2,4,6,0,0,Math.PI*2);ctx.fill();
-   ctx.restore()
-  }
-  ctx.save();ctx.translate(w/2,cy+17);
-  ctx.fillStyle='#ffdfd3';ctx.beginPath();ctx.ellipse(0,0,10,8,0,0,Math.PI*2);ctx.fill();
-  ctx.lineWidth=2;ctx.strokeStyle='#984c62';ctx.beginPath();
-  if(mood==='sad'){ctx.moveTo(-6,2);ctx.quadraticCurveTo(0,-4,6,2)}
-  else{ctx.ellipse(0,0,4,5,0,0,Math.PI*2);ctx.fillStyle='#a95564';ctx.fill()}
-  ctx.stroke();ctx.restore()
- }
  ctx.restore()
 }

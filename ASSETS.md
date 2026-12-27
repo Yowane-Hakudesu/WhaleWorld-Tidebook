@@ -1,6 +1,6 @@
 # 代码、角色与美术的使用范围
 
-**程序代码**采用 [GNU GPL 第 3 版](LICENSE)（GPL-3.0-only）。范围包括 Android 程序、游戏逻辑、界面实现、构建脚本和测试代码。
+**程序代码**采用 [GNU GPL 第 3 版](LICENSE)（GPL-3.0-only）。范围包括 Windows 和 Android 程序、游戏逻辑、界面实现、构建脚本和测试代码。
 
 ## 鲸鱼娘形象与署名
 
@@ -19,3 +19,5 @@
 ## 其他素材
 
 程序代码的 GPLv3 许可不涵盖角色形象、立绘、图标、游戏截图、宣传图、表情及品牌。上面的鲸鱼娘形象许可也不自动适用于其他素材。各素材的权利归相应权利人。
+
+Windows 通知图标取自本仓库 images/emotes 下的四个表情。Windows 压缩包内的 Electron 与 Chromium 等第三方组件各有许可，见包内 LICENSE 和 LICENSES.chromium.html。
