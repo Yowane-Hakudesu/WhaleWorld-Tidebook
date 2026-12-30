@@ -5,7 +5,7 @@
 <p align="center">
   <strong>和鲸鱼娘溟月一起，在跟着本地时间生活的海岛上住下来。</strong><br>
   <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.4/WhaleWorld-1.5.4-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.4/WhaleWorld-1.5.4.apk"><strong>Android APK</strong></a><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.4">v1.5.4</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">往期</a>　·　<a href="BUILD.md">构建</a>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.4">v1.5.4</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
 </p>
 
 <img align="right" width="32%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸和摆尾">
