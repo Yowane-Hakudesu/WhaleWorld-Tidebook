@@ -1,0 +1,6 @@
+#sheet[data-open="porch"] .postCard>small{display:block;padding:4px 0;color:#4a5056}
+#sheet[data-open="porch"] .postCard>button{width:100%}
+#phone #restBar:has([data-ui="porch/snooze"]){display:flex;max-width:98%;justify-content:center}
+#phone #restBar[hidden]{display:none!important}
+#phone #restBar:has([data-ui="porch/snooze"]) button{padding-inline:8px;margin:2px;min-height:40px}
+@media(max-width:360px){#phone #restBar:has([data-ui="porch/snooze"]) button{font-size:13px;padding-inline:6px}}

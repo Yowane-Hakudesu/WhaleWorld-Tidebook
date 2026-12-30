@@ -27,7 +27,7 @@ function wake(){
  if(d?.S){
   Object.assign(prefs,d.prefs);delete prefs.stroll;Object.assign(S,d.S);
   for(const v of S.isle?.locals||[])restoreGuestChats(v);
-  ({cash,cake,shells,gift,wind,wet,lit,logs,debug}=d);setAuto(!!d.auto);map=maps[d.map]||town;
+  ({cash,cake,shells,gift,wind,wet,lit,logs,debug}=d);setAuto(!!d.auto);pierMods.leases?.restore?.(d);map=maps[d.map]||town;
   if(map===town&&!d.S.swim)clearNewPlot(d);
   if((d.S.swim&&map===town&&swimmable(Math.round(d.x),Math.round(d.y)))||(d.S.echo&&cell(map,Math.round(d.x),Math.round(d.y)))||free(map,Math.round(d.x),Math.round(d.y))){hero.x=d.x;hero.y=d.y;hero.face=d.face}
   initDays();daily();if(S.swim){strokes=[];castRing=null;returning=false;surfAt=now-3000;walking=false;todo=[];path=[];waterClock()}initCare();
@@ -38,18 +38,18 @@ function wake(){
    show('离开期间 · '+note,6500);save()
   }
  }else{daily();initCare();initDays()}
- loadTravel();loadIsland();initLetters();initHomeLife();initOwnWish();initPhotoBook();syncCottages();migrateArchive();
+ loadTravel();loadIsland();initLetters();initHomeLife();initOwnWish();initPhotoBook();syncCottages();migrateArchive();pierInit();
  aiError=S.aiError||'';
  checkCare(false);
  if(condition)show(stateText[condition]+'，点上方状态栏查看。',5300);
  if(prefs.model==='hd')loadCast();if(auto)startCompany();follow();prefs.notify=!!(native&&native.notificationsOn());
  refreshHud();refreshLivingPanel();save()
 }
-function sleepGame(){if(!paused){cancelShutter();stopPersonal();if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
+function sleepGame(){if(!paused){pierMods.ripples?.interrupt?.();cancelShutter();stopPersonal();if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
 window.addEventListener('pagehide',sleepGame);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
-  stopPersonal();
+  pierMods.ripples?.interrupt?.();stopPersonal();
   if(window.whalePC&&prefs.notify){
    resetFingers();landTraveler();if(flight)land();abandonPlan();
    if(sheet.dataset.open==='concert')closePanel();
@@ -124,6 +124,8 @@ function emote(id,v){S.moods[id]=v;reactionUntil[id]=now+2600}
 function playPose(key,ms=1450){pose=key;poseEnd=now+ms}
 function poseName(){if(fear())return startled.freeze?'装死中':'吓得发抖';if(resting)return restName();const life=livingIndex[livingPose()];if(life)return life.label;return now<poseEnd?({water:'浇菜',brood:'想静一静',gather:'弯腰拾取',rest:'休息中',jump:'好开心',wave:'打招呼',work:'忙着呢',fish:'在钓鱼',seaView:'坐着看海',listen:'听喷泉的声音',write:'在写小本子',sit:'坐着听风',down:'晕乎乎的'})[pose]:''}
 function activity(id){
+ if(id==='plazastall')return pierMods.shops?.action?.('stall');
+ if(pierMods.leases?.activity?.(id))return;
  if(map.lantern&&id==='album'+map.lantern)return residenceSign(map.lantern);
  if(id.startsWith('deco'))return enjoyDecor(+id.slice(4));
  const propId=id;
@@ -186,7 +188,10 @@ function arrive(){
  if(maps[id]){transit(maps[id],6,12,'back');if(id==='shop'&&!auto&&!todo.length&&condition!=='ghost')fair()}
  else if(o.type==='exit'){const z=places[map.id];transit(town,z.gx,z.gy,'front')}
  else if(condition==='ghost'){ghostArrive(o);save();return}
+ else if(o.type==='shopVisit')return pierMods.shops?.arrive?.(o);
  else if(personalArrival(o)||receiveLetter(o))return;
+ else if(o.type==='circleStop')return pierMods.circle?.arrive?.(o);
+ else if(o.type==='pierStop'&&pierMods[o.page]?.arrive)return pierMods[o.page].arrive(o);
  else if(dayArrival(o))return;
  else if(o.type==='npc'&&S.danger&&auto){launchRescue(0,true);save();return}
  else if(o.type==='npc'&&solace?.id===id){confide(o);save();return}
@@ -269,7 +274,7 @@ function update(dt){
  if(paused)return;
  if(S.swim)waterClock();
  if(now>=nextCare||S.danger&&clock()>=S.danger.until)checkCare();
- carryTick(dt);tickResidents(dt);
+ carryTick(dt);pierTick(dt);tickResidents(dt);
  if(S.swim)waterUpdate(dt);
  else {
  callForAid();rescueTick();restTick();guestTick(dt);

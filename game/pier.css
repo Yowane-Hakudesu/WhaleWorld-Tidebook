@@ -1,0 +1,20 @@
+.pierIcon{display:inline-block;vertical-align:middle;width:40px;height:40px;flex:none;background:url(quaywork.png) 0 0/400% 400% no-repeat;}
+#sheet .pierRibbon,#sheet .pierPage{display:flex;align-items:center;gap:9px;text-align:left;min-width:0;padding:10px 12px;border:1px solid #c8a366;background:linear-gradient(160deg,#ffffee,#f8e1b8);border-radius:14px;color:#663c2b;box-shadow:0 2px 0 #b7824975,inset 0 2px 0 #fff9;}
+#sheet .pierRibbon{width:100%;margin:7px 0 12px;gap:12px;}
+#sheet .pierRibbon span:last-child{margin-left:auto;font-size:22px;color:#965936;}
+#sheet .pierRibbon b,#sheet .pierPage b{font-size:15px;line-height:1.4;min-width:0}
+#sheet .pierRibbon small,#sheet .pierPage small{color:#76523c;font-size:12px;font-weight:400;margin-top:3px;line-height:1.5}
+#sheet .pierBand{background:#194c65;color:#e9fff7;border-radius:15px 15px 5px 5px;padding:12px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px;margin:8px 0 12px}
+#sheet .pierBand b{color:#ffe2a4;font-size:16px}
+#sheet .pierBand span{font-size:13px}
+#sheet .pierPages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(43%,152px),1fr));gap:10px;margin:10px 0 16px}
+#sheet .pierPage{padding:12px 8px;gap:7px;min-height:76px}
+#sheet .pierPage:nth-child(4n+2),#sheet .pierPage:nth-child(4n+3){border-color:#88b6b9;background:linear-gradient(150deg,#fffcf3,#ceeee8);color:#14516b;box-shadow:0 2px 0 #54818157,inset 0 2px 0 #fff9;}
+#sheet .pierPage:nth-child(4n+2) small,#sheet .pierPage:nth-child(4n+3) small{color:#38636b}
+#sheet .pierPage:hover,#sheet .pierRibbon:hover{filter:brightness(1.04);border-color:#428a95}
+@media(max-width:380px){
+ #sheet .pierPage .pierIcon{width:32px;height:32px}
+ #sheet .pierPage{padding:10px 6px;gap:5px}
+ #sheet .pierPage b{font-size:14px}
+ #sheet .pierPage small{font-size:11px}
+}

@@ -17,14 +17,16 @@ let nextEveryday=0,sideTalk=null,nextIdle=14000,stillPose=null,offering=null,nex
 const residentKeys=Object.keys(neighborsBook);
 const localDate=t=>new Date(t).toLocaleDateString('sv-SE');
 const quarter=()=>Math.floor(clock()/900000);
-function neighborStatus(id,t=clock()){
+function neighborStatus(id,t=clock(),planned=false){
  const hour=new Date(t).getHours(),i=residentKeys.indexOf(id);
  if(hour<(6+i%3)||hour>=22+i%2)return '睡觉';
  if([7+i%2,12+i%2,18+i%2].includes(hour))return '吃饭';
+ if(!planned&&pierMods.circle?.sick?.(id,t))return '在家';
  if(hour<12||hour>=14&&hour<17)return '工作';
  return hour>=20?'在家':'散步'
 }
 function routineLabel(id){
+ const event=pierMods.circle?.label?.(id)||pierMods.shops?.label?.(id);if(event)return event;
  const s=neighborStatus(id),p=neighborsBook[id];
  return s==='工作'?p[2]:s==='在家'?p[3]:s==='吃饭'?'吃点东西':s==='睡觉'?'准备休息':'出门走走'
 }
@@ -205,7 +207,7 @@ function linkName(r){return r.value<0?'有些隔阂':r.value>=45?'挚友':r.valu
 function startStreetTalk(){
  nextPair=now+12000;if(stroll)return;
  if(!sheet.hidden||stunned()||meeting||helping||map!==town)return;
- const freeNow=o=>!o.walk&&!o.topple&&!voicesOnMap.has(o.id)&&!todo.includes(o)&&!(o.greetUntil>now)&&!(o.surprised>now)&&!S.travel.list.some(v=>v.talking===o.id&&v.wait>clock());
+ const freeNow=o=>!pierBusy(o.id)&&!o.walk&&!o.topple&&!voicesOnMap.has(o.id)&&!todo.includes(o)&&!(o.greetUntil>now)&&!(o.surprised>now)&&!S.travel.list.some(v=>v.talking===o.id&&v.wait>clock());
  const available=streetResidents().filter(freeNow);if(available.length<2)return;
  const b=S.book;
  const pairs=[];
@@ -267,6 +269,7 @@ function streetTalk(first,other,live){
   first.nextWalk=other.nextWalk=now+12500;first.greetUntil=other.greetUntil=now+5000;
   speak(a,hello,6600);speak(d,reply,8200,2600)
  }
+ if(live)pierMods.circle?.noteTalk?.(item);
  nextPair=now+100000;save()
 }
 function joinTalk(){

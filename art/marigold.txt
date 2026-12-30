@@ -1,0 +1,13 @@
+Whale World · marigold.png
+Built-in imagegen. Transparent PNG.
+Reference images from this project: harborwear.png
+
+Use case: stylized-concept
+One new transparent sprite atlas for our game's original traveler. Use the supplied character sheet as strict identity and artistic reference. ONLY the traveler in ROW TWO (orange beret and two long navy blue braids with light blue bands). Same little white ear fins, loop of hair, warm open blue eyes. Super-deformed two-head-tall chibi scale, original clean dark ink contour, tiny shoes, jewel blue eyes, soft gouache rendering.
+Change to a seaside festival costume, the SAME outfit throughout all 16 poses: saffron-gold summer festival yukata with orange blossoms, teal sash, preserve her braids with blue ribbons and the orange beret with shell pin. White socks and dark sandals.
+A SINGLE square game atlas of 16 distantly separated sprites. 4 equal columns, 4 equal rows. Even unobstructed transparent margins. Each cell contains ONE irresistibly expressive complete body including hair loop and shoes. Perfectly aligned grid, no lines. Draw ONLY the body, do not draw any tail, whales or fish; the game engine animates her whale tail behind each body separately. 
+Row 1: (1) standing straight facing camera smiling (2) strides in left-facing profile near arm back and foot forward (3) opposite stride left profile NEAR ARM extended to front pointing to the LEFT across body so the broad sleeve hides the sash, far arm behind back, near foot back and far foot forward (4) walking away showing back view of outfit with large obi bow.
+Row 2: (1) front surprised arms up as if being lifted by invisible hands with feet dangling (2) sitting on bottom after a stumble, legs in front, dazed (3) wipes tears with sleeve (4) relieved hands clasped at chest and joyful closed eyes.
+Row 3: (1) front stepping toward us with right foot forward (2) full LEFT profile feet together passing step (3) smiles and raises hand high waving with eyes closed (4) chatting smiling mouth open one hand gesturing.
+Row 4: (1) surprised arms out stumbling into a splash (2) swimming horizontally facing LEFT, one arm out, a few droplets, small body (3) kneeling one dripping sleeve on ground, tired after getting out of the water (4) actually sleeping curled flat on her side, lying horizontally head on pillow, eyes closed. 
+Keep modest fully clothed in all cells. Empty transparent negative space around each body. No person next to her, no shadows, words, backdrop or text, exactly 4 x 4 isolated poses.

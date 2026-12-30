@@ -34,7 +34,7 @@ function strollReason(a,d){
  if(r.strolledAt>clock()-180000)return '刚一起散过步，过几分钟再约吧。';
  for(const id of [a,d]){
   if(goingHome(places[id]))return boardName(id)+'现在'+neighborStatus(id)+'，等出门再约吧。';
-  if(strollBusy(places[id]))return boardName(id)+'这会儿走不开。'
+  if(pierBusy(id)||strollBusy(places[id]))return boardName(id)+'这会儿走不开。'
  }
 }
 function strollCard(a,d){
@@ -88,6 +88,7 @@ function strollPath(o,tx,ty,peer){
  }
 }
 function startStroll(a,d,manual){
+ if(pierBusy(a)||pierBusy(d))return false;
  const p=places[strollSpots[a][0]],A=places[a],D=places[d];
  for(const dy of [0,1,-1,2])for(const dx of [0,-1,1]){
   const left=p.gx+dx-1,y=p.gy+dy,right=left+2;

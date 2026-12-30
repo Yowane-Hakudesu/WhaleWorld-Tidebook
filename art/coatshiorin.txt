@@ -1,0 +1,12 @@
+Whale World · coatshiorin.png
+Built-in imagegen. Transparent PNG.
+Reference images from this project: shiorin.png
+
+Use case: stylized-concept, atlas of sprites for a cozy island simulation game. Repaint the attached character sheet in a different outfit. Keep the original two distinct characters' exact shapes, head scale, hair colors, eyes and cute faces. Short two-head-tall chibi figures with rich cel painted shading, small dark ink outlines. One 2:3 portrait transparent PNG. 4 COLUMNS BY 6 ROWS precisely. Fully clothed full bodies, matching scales and center spacing. Single character per cell. Keep margin around every sprite's hood and feet, no overlap. No text lines background scenery shadow or other objects.
+Top three rows: Shio with silver-blue hair and dark blue eyes, ocean indigo hooded raincoat, pearl trim and one gold shell pin. Hood is her ONLY head garment.
+Bottom three rows: Rin with ivory-pink hair, cranberry eyes and one single curved fluffy pink cat tail. She has a soft lilac-pink raincoat with two cat ear shapes on the hood, a burgundy bow and matching lilac wellies. Her tail must remain visible.
+They are out walking and playing in the rain with their hoods UP and completely covering their heads. Rounded hood frames cute faces, bangs peeking out in front. Matching glossy wellies. Keep sleeves long and arms relaxed naturally with empty hands near their sides. NO UMBRELLAS. No hand-held items. No rain or puddles. 
+Arrange the same exact twelve poses for each, grid lines invisible:
+Rows 1 and 4 from left: standing front with arms down, facing camera slowly walking right foot out, facing camera walking the other foot out, facing front eyes closed smiling and waving.
+Rows 2 and 5 from left: left profile taking a big stride near arm backward, left profile feet passing at center, left profile big stride near arm forward, left profile standing both feet together hands relaxed.
+Rows 3 and 6: fully BACK view standing, BACK view walking left foot raised, BACK view walking right foot raised, front looking up surprised little mouth one hand held open to catch raindrops. All 24 frames complete.

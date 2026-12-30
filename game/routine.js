@@ -121,6 +121,7 @@ function guestTick(dt){
   a.step=(a.step||0)+step*2;return
  }
  if(a.leaving){guest=null;return}
+ if(a.ripples)return pierMods.ripples?.visitSeat?.(a,dt);
  if(!a.sat){
   a.sat=now;a.face=hero.x<a.cx?'left':'right';
   speak(a.id,'不用勉强自己说话，我在这儿。',5300);
@@ -139,6 +140,7 @@ function sendHome(a){
  if(a.sat)speak(a.id,'下次再来找你。')
 }
 function drawGuest(a,x,y){
+ if(map.host===a.id&&townCostumes.actorIn(ctx,a.id,x,y,a.face,true))return;
  const seated=!!a.sat&&!a.leaving;
  const [key,n,h]=costumes[a.id],side=['left','right'].includes(a.face);
  const i=n+(side?4:a.face==='back'?8:0)+(seated?3:Math.floor(a.step||0)%4);

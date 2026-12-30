@@ -166,7 +166,7 @@ function log(s){recordDay(s);
   logs.unshift(s);logs.length=Math.min(logs.length,60);show(s);save()}
 function follow(){camera.offset=null;camera.pan=false;camera.x=hero.x;camera.y=hero.y;$('focusBtn').hidden=true}
 function setAuto(v){bedtime=null;checkRoutineAt=now+10000;outing=bird=null;abandonPlan();auto=v;if(v)startCompany();else daydream.home=null;$('auto').classList.toggle('on',auto);$('auto').lastElementChild.textContent=v?'接手':'自己逛'}
-function cancel(){stopPersonal();livingMoment=null;letterRoute=null;offering=stillPose=null;dayScene=dayRoute=null;huntTarget=null;solace=greeting=null;endRest();bedtime=null;dash=null;aiming=false;paintDash();setAuto(false);path=[];todo=[];walking=false;action='';stopAt=0;poseEnd=0}
+function cancel(){pierMods.ripples?.interrupt?.();stopPersonal();livingMoment=null;letterRoute=null;offering=stillPose=null;dayScene=dayRoute=null;huntTarget=null;solace=greeting=null;endRest();bedtime=null;dash=null;aiming=false;paintDash();setAuto(false);path=[];todo=[];walking=false;action='';stopAt=0;poseEnd=0}
 function closePanel(){
  silenceConcert();
  if(startled?.pending){
@@ -213,6 +213,7 @@ function route(x,y,label=''){
  if(label)show((auto?'溟月想':'')+(verb?'':auto?'去':'前往')+label,1900)
 }
 function transit(m,x,y,f){
+ pierMods.porch?.enter?.(m);
  map=m;hero.x=x;recordDay("到了"+map.name+"。","travel");hero.y=y;hero.face=f;follow();show('来到'+locationName());
  if(map!==town)welcomeNeighbor();
  if(map.host&&!isHost(map.host))show(people[map.host][0]+'出门了，屋里静悄悄的。');

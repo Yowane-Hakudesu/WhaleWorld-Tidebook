@@ -36,6 +36,7 @@ function actor(x,y,id,face){
   return
  }
  if(me&&paintLivingActor(x,y,face))return;
+ if(!me&&townCostumes.actorIn(ctx,id,x,y,face))return;
  if(prefs.model!=='hd'||!fullActor(x,y,id,face,m)){
  ctx.save();ctx.translate(x,y);
  if(m.fall){ctx.translate(-m.k.sign*16*m.fall,-9*m.fall);if(m.hurt)ctx.translate(Math.sin(now/23)*.7,Math.sin(now/19)*.5);ctx.rotate(m.k.sign*m.fall*1.52);face='front'}

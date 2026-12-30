@@ -1,0 +1,16 @@
+Whale World · togsrin.png
+Built-in imagegen. Transparent PNG.
+Reference images from this project: shiorin.png
+
+Use case: stylized-concept. Production 2D sprite sheet for our cozy life simulation game.
+Reference: draw only the LOWER character (the one in the lower three rows) of the supplied game sheet. Keep her unmistakable ivory pink short hair with rosy tips, one pair of fluffy cat ears and a SINGLE thick pink furry cat tail in every frame, ruby eyes and dark red bow on one side, matching original exact chibi proportions, complexion and eye shape, same hairstyles, accessories and expression design. One and the same islander throughout. Use the same rich original anime chibi cel-shading, dark ink contour, compact 2-head proportions. No other characters.
+Tall portrait canvas 2:3 ratio. Transparent background. EXACT 4 columns x 6 rows, an aligned atlas of 24 distinct whole body sprites, all facing camera unless specified, same character scale. CENTER within every equal square cell including entire shoes, generous transparent gaps on every side between cells, short silhouettes. Each character must fit its OWN cell. No borders, cast shadows, text or ground. 
+Rows 1 & 2 uniform: a blue post office delivery uniform with little leather letter satchel.
+Row 1 left to right: (1) neutral front facing viewer; (2) walks toward camera with one foot out and cheerful open mouth; (3) BACK view stands facing away; (4) BACK view walking away raising one foot.
+Row 2: (1) left profile long stride near arm forward; (2) left profile feet together passing step; (3) left profile long stride near arm back; (4) front happy eyes closed, raised hand waving hello.
+Rows 3 & 4 festival: a pale peach festival yukata with a teal sash and plum blossoms, wooden sandals. No props.
+Row 3: (1) neutral front; (2) walk toward viewer surprised smile; (3) BACK view stands; (4) BACK view walks away.
+Row 4: (1) left profile stride near arm forward; (2) left profile passing feet together; (3) left profile stride near arm back; (4) front laughing eyes closed waving hand.
+Row 5, in pale peach modest striped pajamas with slippers: (1) standing yawning; (2) facing left walking sleepily; (3) sitting hugging a fluffy pillow; (4) fast asleep lying curled on her side, eyes shut, head on pillow. 
+Row 6, bright yellow rain jacket and short boots, NO umbrella, NO pole (the game adds it), FOR EVERY pose one closed small fist reaching out in the air beyond the torso on the viewer's LEFT at chest height to hold something: (1) standing facing camera; (2) left profile long walking stride; (3) left profile passing step; (4) rear view walks away. 
+ONE pink fluffy cat tail and cat ears on every pose. No extra tail. Count and align carefully. 4 columns, 6 rows.

@@ -1,0 +1,32 @@
+#sheet .pressPaper {
+ --news:#18455a;
+ padding:9px 14px 16px;
+ border:1px solid #cfb889;border-radius:4px;
+ box-shadow:0 3px 0 #b9926145, inset 0 0 16px #ba92521e;
+ background:#fff9e8;color:var(--news);overflow-wrap:anywhere
+}
+.pressPaper header{text-align:center;padding:12px 0;border-block:3px double #265769;margin:7px 0}
+.pressPaper header .pierIcon{vertical-align:middle;width:48px;height:48px;margin-right:5px}
+.pressPaper header strong{font:900 clamp(28px,7vw,38px)/1.28 KaiTi,serif;letter-spacing:.1em;vertical-align:middle}
+.pressPaper header div{font-size:12px;margin-top:3px;letter-spacing:.28em}
+#sheet .pressPaper h3{font:800 18px/1.42 'Noto Serif SC','Songti SC',serif;margin:7px 0;color:#1f4353}
+#sheet .pressPaper p{font-size:14px;line-height:1.85;color:#29434e;margin:6px 0}
+#sheet .pressPaper small{display:block;color:#6c5338;margin-top:10px}
+.pressCut{padding:12px 0 10px;display:flow-root}
+.pressCut+.pressCut{border-top:1px dashed #b1a993}
+.pressCut>div,.pressCut footer,.pressDate{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:12px}
+.pressCut>div span{background:#d9eae2;padding:3px 8px;color:#235356;border-radius:2px}
+.pressCut.front>div span{background:#a04333;color:#fffbea}
+#sheet .pressCut.front h3{font-size:22px}
+.pressCut time,.pressCut footer{font-variant-numeric:tabular-nums;color:#6c5338}
+.pressCut footer{clear:both}
+.pressCut footer span{flex:1;min-width:0}
+#sheet .pressPaper .pressCut canvas{display:block;position:static;inset:auto;width:54px;height:54px;float:right;margin:6px 0 5px 7px;pointer-events:none;touch-action:pan-y;image-rendering:auto}
+#sheet .pressPaper .pressLink{flex:none;display:inline-block;min-height:34px;width:auto;border:0;border-radius:0;padding:4px 5px;background:transparent;box-shadow:none;color:#116473;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+#sheet .pressLink:active{background:#f6dec0}
+.pressDate{font-size:14px;font-variant-numeric:tabular-nums}
+.pressPicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sheet .pressPicker input{box-sizing:border-box;width:auto;color:#264e62;border:2px solid #9abfbe;background:#fffaf0;min-width:145px;flex:1;padding:9px;border-radius:12px}
+#sheet .pressPicker button{width:auto;flex:0 0 auto}
+@media(max-width:365px){#sheet .pressPaper{padding-inline:9px}.pressDate{font-size:13px}.pressPaper header .pierIcon{width:38px;height:38px}}
+@media(min-width:900px){#sheet .pressPaper{padding:14px 24px 20px}#sheet .pressPaper p{font-size:16px}#sheet .pressCut.front h3{font-size:26px}}

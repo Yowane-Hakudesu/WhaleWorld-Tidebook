@@ -66,7 +66,7 @@ function records(spec){
    return data
   }
   const rows=JSON.parse(localStorage.chronicle||'[]').reverse().filter(r=>
-   (!spec.timeline||(r.kind!=='travelerDiary'&&r.kind!=='postcard'))&&(!spec.kind||r.kind===spec.kind)&&(!spec.actor||r.actor===spec.actor)&&(!spec.star||r.star)&&
+   (!spec.uid||spec.uid===r.uid)&&(!spec.timeline||(r.kind!=='travelerDiary'&&r.kind!=='postcard'))&&(!spec.kind||r.kind===spec.kind)&&(!spec.actor||r.actor===spec.actor)&&(!spec.star||r.star)&&
    (!spec.active||!r.hidden)&&(!spec.query||r.body.toLowerCase().includes(spec.query.toLowerCase()))&&
    (!spec.since||r.stamp>=spec.since&&r.stamp<spec.until));
   if(spec.keys){

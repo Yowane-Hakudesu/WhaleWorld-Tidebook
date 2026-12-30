@@ -15,6 +15,7 @@ function foldCloset(){
  }
 }
 function guestLayer(look,pose){
+ if(look>=16)return look===16?'foamstep':'marigold';
  const g=look>>2;
  return pose<4?guestSets[g]:'tide'+g+guestBooks[pose>>2]
 }
@@ -89,9 +90,10 @@ function guestPose(c,look,pose,x,y,height,flip=false,id=0){
  if(!img?.naturalWidth){pose=0;key=guestLayer(look,0);img=guestAtlas(key)}
  if(!img?.naturalWidth){look=look%2;key=guestSets[0];img=guestAtlas(key)}
  if(!img?.naturalWidth)return false;
- const [a,b,w,h]=guestFrames[key][(look%4)*4+pose%4],ratio=height/h;
+ const slot=look>=16?pose:(look%4)*4+pose%4;
+ const [a,b,w,h]=guestFrames[key][slot],ratio=height/h;
  c.save();c.translate(x,y);c.scale(flip?-ratio:ratio,ratio);c.imageSmoothingEnabled=true;
- travelerFin(c,w,h,pose,id,finRoots[key][(look%4)*4+pose%4]);
+ travelerFin(c,w,h,pose,id,finRoots[key][slot]);
  c.drawImage(img,a,b,w,h,-w/2,-h,w,h);
  c.restore();return true
 }
@@ -101,6 +103,7 @@ function guestAction(v,s=dailyRoutes.get(v.id)){
  if(sea>=0)return 12+sea;
  if(reaction>=0)return 4+reaction;
  if(v.journey)return 10;
+ if(q?.kind==='lease'&&!stride&&q.progress)return pierMods.leases.pose(v);
  if(q?.kind==='journal'&&q.progress&&!stride)return 19;
  if(q?.kind==='bloom'&&q.progress)return now%2200<1500?2:3;
  if(q?.kind==='move'&&q.stage==='move')return 20;
@@ -109,10 +112,10 @@ function guestAction(v,s=dailyRoutes.get(v.id)){
  if(q?.kind==='aid'&&q.stage!=='fetch')return q.stage==='meet'?18:q.stage==='umbrella'?22:wetSky(seaWeather())?21:11;
  if(!q&&look<4&&s?.room==='town'&&wetSky(seaWeather()))return 21;
  if(stride){
-  if(s.face==='back')return 8;
-  if(s.face==='front')return 0;
-  const step=Math.floor(now/168)%4;
-  return step%2?9:step===2&&look<4?2:1
+  const step=Math.floor(now/168)%4,daily=look<4||look>=16;
+  if(s.face==='back')return daily?3:8;
+  if(s.face==='front')return daily&&step%2?8:0;
+  return step%2?9:step===2&&daily?2:1
  }
  if(v.greetingUntil>t)return 10;
  if(q?.kind==='return'&&q.progress)return 10;

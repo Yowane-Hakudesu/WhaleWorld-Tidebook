@@ -1,0 +1,48 @@
+/* A guest's own door key, order pad and handwritten receipts. */
+#sheet .leaseBody{display:grid;gap:10px;margin-top:12px;min-width:0;line-height:1.55}
+#sheet .leaseBody>*{min-width:0;margin:0}
+#sheet .leaseBody :is(b,p,small){overflow-wrap:anywhere}
+#sheet .leaseBody :is(p,small){margin:3px 0 0;line-height:1.6}
+#sheet .leaseBody p{font-size:14px;color:#594731}
+#sheet .leaseBody small{color:#456269;font-size:12px}
+#sheet .leaseBody .leaseCover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;padding:13px 12px;color:#fff3c3;background:radial-gradient(ellipse at right bottom,#417e85,transparent 75%),linear-gradient(135deg,#1c3552,#215775);border:2px solid #bc874a;border-radius:14px;box-shadow:inset 0 0 0 2px #fff4d425,0 3px #79482536}
+#sheet .leaseCover:before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(#ffedb76e 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,#000,transparent 40%,#000)}
+#sheet .leaseCover :is(canvas,.pierIcon){width:68px;height:68px;flex:none}
+#sheet .leaseCover b{display:block;font-size:20px;color:#ffe9a9;letter-spacing:1px;line-height:1.45}
+#sheet .leaseCover :is(p,small){color:#e3f7ef}
+#sheet .leaseList,#sheet .leaseHouses{display:grid;gap:9px}
+#phone #sheet .leaseResident{display:grid;align-items:center;grid-template-columns:60px minmax(0,1fr) auto;gap:7px;min-width:0;text-align:left;padding:8px;line-height:1.4;background:linear-gradient(125deg,#fffdf0,#f4e4bc);border-radius:11px;border:1px solid #b89768;box-shadow:inset 0 0 0 2px #fff4d4,0 2px #92603b45;color:#21465a}
+#sheet .leaseResident b{font-size:16px;color:#19455e}
+#sheet .leaseResident i{font:700 13px/1.2 "Microsoft YaHei",sans-serif;color:#fdf0bf;background:#296775;border-radius:10px;padding:6px}
+#sheet .leaseResident canvas{height:56px;width:56px}
+#sheet :is(.leaseActions,.leaseTabs,.leaseEntry){display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;margin:7px 0 0}
+#sheet .leaseEntry{margin:10px 0}
+#phone #sheet :is(.leaseTabs,.leaseActions,.leaseEntry) button{flex:1 1 84px;min-width:0;min-height:38px;text-align:center;line-height:1.4;margin:0;padding:8px 6px;white-space:normal;font-size:13px}
+#phone #sheet .leaseTabs button{flex:1 1 0;font-size:14px}
+#sheet .leaseBody .leaseHint{padding:9px 11px;background:#d9e8dd;border-left:4px solid #3f8883;color:#235059;border-radius:6px}
+#sheet .leaseCard,#sheet .leaseHouses article,#sheet .leaseTrade{padding:12px;border:1px solid #c9a36a;border-radius:12px;background:linear-gradient(120deg,#fffef3,#fff2d4);box-shadow:inset 0 0 0 2px #fff9e9,0 2px #906a4536}
+#sheet .leaseCard header{display:flex;align-items:center;gap:8px;color:#224866;font-size:16px}
+#sheet .leaseCard .pierIcon{flex:none;width:34px;height:34px}
+#sheet .leaseCard .leaseActions{margin-top:11px}
+#sheet .leaseHouses{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet .leaseHouses article{border-top:5px solid var(--roof);padding:10px;display:flex;flex-direction:column}
+#sheet .leaseHouses p{flex:1;font-size:13px}
+#sheet .leaseTrade{display:flex;gap:12px;align-items:center}
+#sheet .leaseTrade b{font-size:18px;color:#204e63}
+#sheet .leaseTrade canvas{position:static;inset:auto;display:block;pointer-events:none;touch-action:pan-y;flex:none;width:64px;height:56px;image-rendering:pixelated;filter:drop-shadow(0 2px #8c674850)}
+#sheet .leasePlan{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));max-width:460px;gap:3px;padding:6px;background:#9d7455;border:3px solid #684436;border-radius:9px}
+#phone #sheet .leasePlan :is(button,span){display:grid;place-items:center;min-width:0;min-height:0;padding:0;margin:0;aspect-ratio:1;border:0;border-radius:2px;font-size:11px;line-height:1;color:#fff5e2;box-shadow:none;background:#825848}
+#phone #sheet .leasePlan .leaseChosen{background:#215974;color:#f7deb0}
+#phone #sheet .leasePlan .leaseFixed{background:#518476}
+#phone #sheet .leasePlan button{background:#f9d499;box-shadow:inset 0 2px #fff1ce}
+#phone #sheet .leasePlan button:is(:focus-visible,:hover){background:#9eecd8}
+@media(max-width:355px){
+ #sheet .leaseHouses{grid-template-columns:1fr}
+ #sheet .leaseCover :is(canvas,.pierIcon){width:51px;height:51px}
+ #sheet .leaseBody .leaseCover{gap:7px;padding:11px 9px}
+ #sheet .leaseCover b{font-size:17px}
+}
+@media(min-width:960px){
+ #sheet .leaseHouses{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+ #sheet .leaseList{grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
+}

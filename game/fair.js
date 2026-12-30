@@ -64,7 +64,7 @@ function fair(tab='food',note=''){
  const rows=Object.keys(wares).filter(k=>bag||tab==='sell'?stock(k)>0:wares[k][4]===tab);
  let html='<section class="fair"><div class="fairInfo"><b>'+cash+' 枚贝壳币</b><span>'+(bag?'点物品右侧使用':'换市还剩 '+leftTime((d.slot+1)*1800000))+'</span></div>';
  if(!bag)html+='<div class="row">'+btn('isle/decor','家具铺')+btn('isle/cloth','衣装')+btn('isle/folk','新邻居')+'</div>';
- if(!bag)html+='<nav>'+Object.entries(tabs).map(([k,v])=>btn('fair/'+k,v,k===tab?'major':'option')).join('')+'</nav>';
+ if(!bag)html+=btn('shops/desk/shop','值班与生鲜柜台')+'<nav>'+Object.entries(tabs).map(([k,v])=>btn('fair/'+k,v,k===tab?'major':'option')).join('')+'</nav>';
  if(note)html+='<div class="saleNote">'+esc(note)+'</div>';
  if(tab==='order'){
   const k=d.order,[n,c]=bids[k];

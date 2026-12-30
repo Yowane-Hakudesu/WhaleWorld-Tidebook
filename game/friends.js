@@ -31,6 +31,7 @@ function comfortLine(id){
  return ({momo:'难过就慢慢说。我陪你等下一次退潮。',lulu:'把烦心事讲给喷泉听吧。我也在。',shio:'听，海风停了。你可以慢慢说。',rin:'说不出口也没关系，写封信给我吧。',yuki:'我给你留了颗海莓。要歇一会儿吗？',nana:'来，先捧着这杯热茶暖暖手。',bubble:'要不要和我数小鱼？数错了也没关系。',sora:'遇到逆风，停船休息一会儿也没关系。'})[id]
 }
 function friendPose(o,x,y){
+ if(greeting?.act==='rain')return false;
  if(!greeting||greeting.id!==o.id||greeting.until<now||walking||condition)return false;
  if(greeting.act==='five'){
   const t=now-greeting.at;

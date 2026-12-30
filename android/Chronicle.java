@@ -37,7 +37,7 @@ final class Chronicle extends SQLiteOpenHelper {
   JSONObject spec=new JSONObject(input);
   ArrayList<String> args=new ArrayList<>();
   StringBuilder sql=new StringBuilder("SELECT uid,actor,body,stamp,star,kind,hidden FROM log WHERE 1");
-  for(String key:new String[]{"kind","actor"}){
+  for(String key:new String[]{"kind","actor","uid"}){
    String s=spec.optString(key);
    if(!s.isEmpty()){sql.append(" AND ").append(key).append("=?");args.add(s);}
   }

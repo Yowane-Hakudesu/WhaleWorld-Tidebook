@@ -35,6 +35,7 @@ function initLetters(){
  }
  b.shopping??=null;
  if(incomplete&&record(S.ownWish))S.ownWish.enabled=false;
+ if(incomplete&&record(S.ripples))S.ripples.buy=false;
  b.free=!incomplete&&b.free===true;b.volunteer=b.volunteer===true;
  if(!record(b.job)||!index(b.job.i))b.job=null;
  b.posted=indices(b.posted);b.done=indices(b.done);

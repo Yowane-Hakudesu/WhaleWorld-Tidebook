@@ -6,8 +6,9 @@ function lifeCanMove(kind,automatic){
  if(document.hidden||window.pcBackground||!letterSafe()||condition||roadAir||fishing||humming||
   letterRoute||dayRoute||meeting||thinking||waitingResult||rushGoal||outing||visit||huntTarget||solace)return false;
  if(!automatic)return true;
+ if(kind==='pinshop')return false;
  if(!auto||S.appointment||camera.pan||troubled()||fullness()<28||S.energy<32||sleepDue(clock(),true))return false;
- return kind==='chore'||!wetSky()
+ return kind==='chore'||kind==='porch'||!wetSky()
 }
 function stopPersonal(){
  const t=personalTrip;if(!t)return;
@@ -23,18 +24,18 @@ function stopPersonal(){
  }
 }
 function startPersonal(kind,target,automatic=false,data={}){
- if(!(kind==='wish'?['store','table']:kind==='chore'?['bed','window']:kind==='shore'?['sea']:[]).includes(target))return false;
+ if(!(kind==='wish'?['store','table']:kind==='chore'?['bed','window']:kind==='porch'?['shelf','window']:kind==='pinshop'?['store','shelf']:kind==='shore'?['sea']:[]).includes(target))return false;
  if(personalTrip||!lifeCanMove(kind,automatic)||automatic&&(walking||!sheet.hidden||now<stopAt)){
   if(!automatic)show(personalTrip?'手里还有一件事，先做完或停下来吧。':'等手头的事忙完、身体舒服了再去吧。',3800);
   return false
  }
  if(!automatic)cancel();
- if(prefs.model==='hd')for(const k of target==='table'?['bagwalk','bagturn','purchases','keepsake','seagifts']:target==='store'?['purchases']:target==='sea'?['seagifts']:['sunroom'])livingImage(k);
+ if(prefs.model==='hd')for(const k of kind==='pinshop'?['starcase','purchases']:kind==='porch'?['porch','cabinsit','keepsake','sunroom']:target==='table'?['bagwalk','bagturn','purchases','keepsake','seagifts']:target==='store'?['purchases']:target==='sea'?['seagifts']:['sunroom'])livingImage(k);
  go(target,true);
  if(!walking||todo.at(-1)!==places[target])return false;
  livingMoment=stillPose=null;
  personalTrip={kind,target,automatic,data,goal:places[target],stage:'walk',progress:0,style:null};
- action=target==='store'?'去杂货铺挑心愿物':target==='table'?'回家摆心愿物':'去'+livingStops[target];
+ action=kind==='porch'||kind==='pinshop'?'去'+data.title:target==='store'?'去杂货铺挑心愿物':target==='table'?'回家摆心愿物':'去'+livingStops[target];
  show(action+'。',2300);save();return true
 }
 function personalHere(t){
@@ -48,9 +49,9 @@ function personalArrival(o){
  if(o!==t.goal||t.stage!=='walk'||!personalHere(t)||!lifeCanMove(t.kind,t.automatic)){
   stopPersonal();return true
  }
- const style=t.kind==='wish'?ownArrival(t):t.kind==='shore'?coastArrival(t):choreArrival(t);
+ const style=t.kind==='porch'||t.kind==='pinshop'?pierMods[t.kind].arrival(t):t.kind==='wish'?ownArrival(t):t.kind==='shore'?coastArrival(t):choreArrival(t);
  if(!style){stopPersonal();return true}
- t.style=style;t.stage='act';hero.face='front';action=livingStops[t.target];
+ t.style=style;t.stage='act';hero.face='front';action=t.kind==='porch'||t.kind==='pinshop'?t.data.title:livingStops[t.target];
  if(t.target==='store'&&prefs.model==='hd'){livingImage('bagwalk');livingImage('bagturn')}
  if(prefs.bubbles)speak('me',style.line,style.seconds*1000);
  else show(style.line,style.seconds*1000);
@@ -71,13 +72,13 @@ function personalTick(dt){
  t.progress+=clamp(dt,0,.15);
  if(t.progress<t.style.seconds)return true;
  personalTrip=null;action='';stopAt=0;
- if(t.kind==='wish')finishOwn(t);else if(t.kind==='shore')finishCoast(t);else finishChore(t);
+ if(t.kind==='porch'||t.kind==='pinshop')pierMods[t.kind].finish(t);else if(t.kind==='wish')finishOwn(t);else if(t.kind==='shore')finishCoast(t);else finishChore(t);
  if(!personalTrip)stopAt=Math.max(stopAt,now+3500);
  save();return true
 }
 function tryLiving(){
  if(now<stopAt||personalTrip||walking||!auto||!sheet.hidden||!S.letters||S.letters.job?.auto)return false;
- return homeLifeAuto()||ownWishAuto()
+ return pierMods.porch.freeTime()||homeLifeAuto()||ownWishAuto()||pierMods.ripples?.freeTime?.()
 }
 function mealPose(id){
  if(id==='berry')return 'berry';
@@ -94,14 +95,15 @@ function showLivingPose(name,ms=2100){
  return true
 }
 function livingPose(){
- if(!personalTrip&&!livingMoment)return '';
+ if(dayScene?.kind==='rain'&&now<dayScene.until&&!walking&&!dash&&!healthState()&&!S.danger&&!stunned()&&!fear()&&!lift&&!flight&&!S.swim)return 'palms';
+ if(!personalTrip&&!livingMoment&&!(walking&&pierMods.ripples?.carrying?.()))return '';
  if(healthState()||S.danger||stunned()||S.swim||resting||lift||flight||fear()||dash||rescue)return '';
  const t=personalTrip;
  if(t?.stage==='act'){
   const f=t.style.frames;
   return f?.length?f[Math.min(f.length-1,Math.floor(f.length*t.progress/t.style.seconds))]:t.style.pose
  }
- if(t?.target==='table'&&carryingWish()&&walking){
+ if(walking&&(t?.target==='table'&&carryingWish()||pierMods.ripples?.carrying?.())){
   const step=Math.floor(hero.step)%4;
   if(hero.face==='back')return step===1?'bagaway':step===3?'bagbehind':'bagrest';
   if(hero.face==='front')return step===1?'bagfront':step===3?'bagforward':'bagstill';
@@ -114,6 +116,9 @@ function livingPose(){
 // Explicit questions about local facts are answered without an online turn.
 // Receipts and the album itself never enter the model context.
 function livingAnswer(q){
+ const pin=pierMods.pinshop.answer(q);if(pin)return pin;
+ const house=pierMods.porch.answer(q);if(house)return house;
+ const longWish=pierMods.ripples?.answer?.(q);if(longWish)return longWish;
  if(!S.ownWish||!S.homeLife||/^我(?:喜欢|想|爱)|^(?:请)?记住/.test(q))return '';
  const ask=q.replace(/[？?吗呀啊呢嘛，。！!～\s]/g,'');
  const t=homeTaste(),w=S.ownWish;

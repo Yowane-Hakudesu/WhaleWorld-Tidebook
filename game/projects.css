@@ -1,0 +1,8 @@
+#sheet .buildCard{padding:12px 14px;border:1px solid #bc9d6b;border-radius:14px;background:linear-gradient(155deg,#fffcf2,#f9eacb);margin:9px 0 14px;color:#664328;box-shadow:0 2px 0 #a06d3630}
+#sheet .buildCard>b{display:flex;gap:13px;align-items:center;color:#734632;font-size:16px}
+#sheet .buildCard small{font-size:13px;line-height:1.75;margin:8px 0;color:#61533e}
+#sheet .buildCount{display:grid;grid-template-columns:52px 1fr 58px;align-items:center;gap:7px;font-size:14px}
+#sheet .buildCount meter{width:100%;height:23px}
+#sheet .buildCount b{text-align:end;font-weight:600}
+#sheet .buildMsg{padding:7px 12px;background:#e9f5ec;border-radius:8px;border-left:3px solid #308885;font-size:13px;color:#2b5259;margin:8px 0}
+#sheet .buildCard>.option{display:block;width:100%;margin-top:8px;text-align:center}

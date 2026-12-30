@@ -110,8 +110,8 @@ function chooseTrial(t){
  if(!sheet.hidden||!S.isle.autoTrial||now<nextApplication)return;
  nextApplication=now+35000;
  for(const v of S.isle.locals){
-  if(v.journey||v.outing||v.job>=0||v.trial||v.trialDay>=workDay(t)||!trialSafe(v))continue;
-  const best=favoriteJob(v),jobs=[best,...openings.map((_,i)=>(i+v.id)%openings.length).filter(i=>i!==best)];
+  if(pierMods.notices?.reserved?.(v)||v.journey||v.outing||v.job>=0||v.trial||v.trialDay>=workDay(t)||!trialSafe(v))continue;
+  const best=favoriteJob(v),jobs=pierMods.leases?.jobOrder?.(v)||[best,...openings.map((_,i)=>(i+v.id)%openings.length).filter(i=>i!==best)];
   const j=jobs.find(i=>!v.crafts?.[i]&&trialOpen(v,i,t));
   if(j!=null&&beginTrial(v,j,true))return
  }
@@ -133,7 +133,7 @@ function trialTick(dt){
   const s=dailyRoutes.get(v.id);
   if(!s||!trialSafe(v))continue;
   q.room=s.room;q.x=s.x;q.y=s.y;
-  if(!step||t<q.start||!trialAtStation(v,q,s))continue;
+  if(!step||t<q.start||!trialAtStation(v,q,s)||pierMods.notices?.holdTrial?.(v,q,s))continue;
   q.progress+=step;
   if(q.progress+1e-7<trialSeconds)continue;
   if(!trialVacant(v,q)){endTrial(v);continue}

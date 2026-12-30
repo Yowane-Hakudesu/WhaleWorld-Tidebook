@@ -109,7 +109,7 @@ function leaveHouse(o){
    seen.add(k);q.push([x,y]);
    if(reserved.has(k)||map===town&&(Math.hypot(hero.x-x,hero.y-y)<=1||path.some(([u,v])=>x===u&&y===v))||!talkTile(o,x,y))continue;
    // Keep at least one route out of the doorway, even for narrow alleys.
-   if(doorClear(door,x,y)){spot=[x,y];break}
+   if(doorClear(door,x,y)&&around(town,x,y).some(([a,b])=>!strollBlocked(o,a,b)&&talkTile(o,a,b))){spot=[x,y];break}
   }
  }
  if(!spot){o.nextWalk=now+900;return}

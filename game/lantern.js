@@ -13,6 +13,7 @@ function lanternState(v){
  if(v.journey)return '在'+passagePlaces[v.journey.place][0]+'旅行';
  if(!q)return '';
  if(!trialSafe(v))return '停下来歇一会儿';
+ if(q.kind==='lease')return pierMods.leases.label(v);
  if(q.kind==='thanks')return q.paid?'带着海莓蛋糕找溟月':'去烘焙坊挑蛋糕';
  if(q.kind==='shop')return q.stage==='bring'?'带着'+lanternLabel(q.item)+'回家':'去买'+lanternLabel(q.item);
  if(q.kind==='return')return '带着伴手礼找溟月';
@@ -26,6 +27,7 @@ function lanternState(v){
 function guestTarget(v){
  const q=v.outing;
  if(!q)return null;
+ if(q.kind==='lease')return pierMods.leases.target(v);
  if(q.kind==='journal')return journalSeat(v);
  if(q.kind==='bloom')return doorPlace('stall');
  if(q.kind==='sail')return doorPlace('dock');
@@ -133,6 +135,7 @@ function finishOuting(v,tip=''){
   const w=streetGuest(q.target);
   if(w){w.path=[];w.wait=clock()+3300}
  }
+ pierMods.leases?.finished?.(v,q);
  delete v.outing;resetVisit(v);v.idleAfter=clock()+26000;
  if(tip)show(tip,4600);
  save();refreshLantern(v)
@@ -284,6 +287,7 @@ function completeErrand(v,s,t,dt){
   if(!q.atGate){q.atGate=true;return changeOuting(v,'walk')}
   if(guestDistance(w,places.inn.gx,places.inn.gy)>.20)return
  }
+ if((q.kind==='lease'||q.rent)&&pierMods.leases?.advance?.(v,s,t,dt))return;
  q.progress+=dt;
  if(q.progress+1e-7<(q.kind==='journal'?writingSeconds:q.kind==='bloom'?bloomSeconds:q.kind==='move'?2.4:1.45))return;
  if(q.kind==='journal'){
@@ -315,7 +319,7 @@ function chooseGuestActivity(t){
  const h=new Date(t).getHours(),evening=h===20||h===21;
  if(!evening&&!a.allowHelp&&!a.allowGiving&&!a.allowShopping)return;
  const w=a.allowHelp&&welcomeRoad();
- const willing=a.locals.filter(v=>!todayWork(v)&&guestFree(v)&&!(v.idleAfter>t)&&!lifting(v)&&!(dailyRoutes.get(v.id)?.rest>now)).sort((a,b)=>(a.lastChoice||0)-(b.lastChoice||0));
+ const willing=a.locals.filter(v=>!pierMods.notices?.reserved?.(v)&&!todayWork(v)&&guestFree(v)&&!(v.idleAfter>t)&&!lifting(v)&&!(dailyRoutes.get(v.id)?.rest>now)).sort((a,b)=>(a.lastChoice||0)-(b.lastChoice||0));
  for(const v of willing){
   if(w&&beginOuting(v,{kind:'aid',target:w.id},true)){v.lastChoice=t;save();return}
   if(evening&&atHome(v)&&!dailyRoutes.get(v.id)?.steps.length&&beginOuting(v,{kind:'journal'},true))return;

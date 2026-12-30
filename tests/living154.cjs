@@ -42,7 +42,7 @@ if(out)fs.mkdirSync(out,{recursive:true});
    });
    if(w===320||w===390)await shot('living-'+w);
    await ev("hit('living/poses');readyLife()");
-   await ev("check(sheet.scrollWidth<=sheet.clientWidth+1,'gallery overflow');check(sheet.querySelectorAll('[data-living]').length===36,'pose count')");
+   await ev("check(sheet.scrollWidth<=sheet.clientWidth+1,'gallery overflow');check(sheet.querySelectorAll('[data-living]').length===48,'pose count')");
    if(w===360)await shot('book-360');
    await ev("closePanel();dispatch('people');hit('living');hit('living/walk');readyLife()");
    await ev("check(sheet.scrollWidth<=sheet.clientWidth+1,'walk overflow '+innerWidth);closePanel()");
@@ -77,9 +77,9 @@ if(out)fs.mkdirSync(out,{recursive:true});
     for(let d=0;d<4;d++){
      tails=0;frames=[];
      livingGallery(d);const cards=[...sheet.querySelectorAll('[data-living]')];
-     check(tails===36&&frames.length===36,'one whole tail per cell '+tails);
+     check(tails===48&&frames.length===48,'one whole tail per cell '+tails);
      cards.forEach((el,n)=>{bodyCounts.add(verify(el,d,n));cells++});
-     for(let n=0;n<36;n++){
+     for(let n=0;n<48;n++){
       tails=0;frames=[];studyLife(d,n,false);
       check(tails===1,'one tail');verify($('lifeStudy'),d,n);zooms++;
       tails=0;frames=[];hit('living/look/'+d+'-'+n+'-1');
@@ -90,13 +90,13 @@ if(out)fs.mkdirSync(out,{recursive:true});
     return {cells,zooms,flips,unique:bodyCounts.size}
    }finally{CanvasRenderingContext2D.prototype.drawImage=old}
   });
-  assert.deepEqual(metrics,{cells:144,zooms:144,flips:144,unique:144});
+  assert.deepEqual(metrics,{cells:192,zooms:192,flips:192,unique:192});
   console.log('PASS actual image layers',JSON.stringify(metrics));
   if(out){
    for(const d of [0,1,2,3]){
     const image=await page.evaluate(d=>{
      const c=document.createElement('canvas'),ctx=c.getContext('2d');
-     c.width=1080;c.height=1086;
+     c.width=1080;c.height=60+Math.ceil(livingScenes.length/6)*171;
      ctx.fillStyle='#f6f0dd';ctx.fillRect(0,0,c.width,c.height);
      ctx.fillStyle='#204961';ctx.font='bold 25px "Microsoft YaHei",sans-serif';
      ctx.fillText('溟月 · '+fabrics[d][1],18,36);
@@ -105,7 +105,7 @@ if(out)fs.mkdirSync(out,{recursive:true});
      ctx.textAlign='center';
      livingScenes.forEach(({name,label},i)=>{
       const x=(i%6)*180,y=Math.floor(i/6)*171+51;
-      ctx.fillStyle=['#e1f3ed','#f8e5c2','#f8e5c2','#dbe8f4','#dbe8f4','#e1f3ed'][Math.floor(i/6)];
+      ctx.fillStyle=['#e1f3ed','#f8e5c2','#f8e5c2','#dbe8f4','#dbe8f4','#e1f3ed'][Math.floor(i/6)%6];
       ctx.beginPath();ctx.roundRect(x+5,y,170,164,12);ctx.fill();
       livingSprite(ctx,name,d,x+80,y+132,125);
       ctx.fillStyle='#17445a';ctx.fillText(label,x+90,y+154);

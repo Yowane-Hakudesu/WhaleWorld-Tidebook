@@ -56,7 +56,7 @@ function roomAction(k,t){
 function guestRoom(id){
  const v=lodger(+id);
  if(!v)return housingAction('folk');
- openPanel(travelName(v.id)+'的房间',homeNav(v,'room')+'<section id="guestSuite" data-id="'+v.id+'" data-spot="0"></section>','guestRoom');
+ openPanel(travelName(v.id)+'的房间',homeNav(v,'room')+(pierMods.leases?.roomLink?.(v)||'')+'<section id="guestSuite" data-id="'+v.id+'" data-spot="0"></section>','guestRoom');
  refreshGuestRoom(true);
  if(!pilgrimArt.naturalWidth)pilgrimArt.addEventListener('load',()=>refreshGuestRoom(true),{once:true})
 }

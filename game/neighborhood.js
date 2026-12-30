@@ -26,7 +26,7 @@ function linksPage(k,t){
   }
  }
  const rows=pairs.map(({a,d,r},i)=>({a,d,r,i})).sort((x,y)=>Number(!!y.r.dispute)-Number(!!x.r.dispute)||(y.r.at||0)-(x.r.at||0)||x.r.value-y.r.value);
- openPanel('街坊往来','<small>居民会结识、互赠小礼物，也会闹别扭。可以帮忙捎话，或等她们自己说开。</small>'+rows.map(({a,d,r,i})=>
+ openPanel('街坊往来',btn('circle','街坊小聚')+'<small>居民会结识、互赠小礼物，也会闹别扭。可以帮忙捎话，或等她们自己说开。</small>'+rows.map(({a,d,r,i})=>
  '<div class="tideRow twins"><canvas data-actor="'+a+'"></canvas><canvas data-actor="'+d+'"></canvas><div><b>'+people[a][0]+' × '+people[d][0]+' · '+(r.dispute?'误会':linkName(r))+'</b><small>'+esc(r.news||'还没有新消息')+(r.gift?'　留念 · '+r.gift:'')+'</small>'+btn('letters/pair/'+a+'_'+d,'共同行迹 · '+r.count)+'</div>'+((r.dispute||r.value<0)&&!healthState()?btn('isle/heal/'+i,'捎话'):'')+'</div>').join('')+backIsle(),'links')
 }
 // Existing job numbers 0–5 are saved as-is. Three workstations per shift.
@@ -42,7 +42,7 @@ function inRoom(v){return !!v&&!v.journey&&tenantRoom(v)===map.id&&(map.id!=='in
 function tenantActor(v){
  const state=dailyRoutes.get(v.id);
  const [x,y]=state?[state.x,state.y]:todayWork(v)?[[3,7],[6,9],[9,7]][v.seat]:station(v,guestHome(v));
- const bed=v.home&&state?.room===guestHome(v)&&!roadUpset(v)&&neighborLife(v)==='熟睡'&&maps[state.room].things.find(o=>o.type==='bed');
+ const bed=(v.home||maps[state?.room]?.loft)&&state?.room===guestHome(v)&&!roadUpset(v)&&neighborLife(v)==='熟睡'&&maps[state.room].things.find(o=>o.type==='bed');
  return {v,id:visitorId(v),type:'lodger',cx:bed?bed.cx:x,fy:bed?bed.fy:y,gx:x,gy:y,w:1,label:travelName(v.id),sleeping:!!bed}
 }
 function welcomeNeighbor(){
@@ -76,6 +76,7 @@ function admit(v){
 function workDay(t){const d=new Date(t);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
 function payday(v,t){
  if(v.job<0)return;
+ pierMods.notices?.payGuard?.(v,t);
  const end=workDay(t)-(new Date(t).getHours()<14+6*v.shift?1:0);
  if(v.journey){const last=Math.min(t,v.journey.backAt);v.paidDay=Math.max(v.paidDay,workDay(last)-(new Date(last).getHours()<14+6*v.shift?1:0));return}
  if(end<=v.paidDay)return;

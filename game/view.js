@@ -19,6 +19,7 @@ function person(x,y,id,face='front'){
  for(let i of [-1,1]){
    if(!side||i==1){let a=side?-1:i*6-2;frame(a,-15,5,7,white,edge);p(a+1,-10,3,2,'#fbd1ad')}
  }
+ if(id!=='me')townCostumes.pixel(id,side,back);
  oval(0,-23,11,10,edge);oval(0,-23,10,9,hair);p(-7,-28,14,2,shine);p(-5,-29,8,1,shine);
  for(let i of [-1,1]){let xx=i==1?8:-13;p(xx,-23,6,3,shade);p(xx+i*2,-23,3,2,edge)}
  if(!back){
@@ -84,6 +85,7 @@ function draw(o){
  if(map===home){if(t==='table')paintOwnDisplay(o,x,y);if(t==='bed'||t==='window')paintHomeLife(o,x,y)}
  if(t==='bench'&&resting?.o===o)sitBench(x,y);
  if(map.lantern||maps[o.id]?.lantern)paintLanternHome(o,x,y);
+ for(const m of pierDetails)m.after(o,x,y);
  ctx.restore()
 }
 let hits=[],vw=0,vh=0,density=2;
@@ -148,6 +150,7 @@ function render(){
   let [a,b]=path[path.length-1];oval(a*T+9,b*V+7,5,3,cream);oval(a*T+9,b*V+7,3,2,'#f29b56')
  }
  if(out)drawTide(left,top,right,bottom);
+ for(const m of pierPainters){ctx.save();m.draw(ctx);ctx.restore()}
  const objects=map.things.filter(o=>actorPresent(o)&&o.cx>left-4&&o.cx<right+4&&o.fy>=top-2&&o.fy<bottom+7);
  if(out)visibleTravelers(objects,left,top,right,bottom);
  islandActors(objects);
@@ -155,7 +158,7 @@ function render(){
  objects.push({type:'hero',cx:hero.x,fy:hero.y});objects.sort((a,b)=>(stunned()||condition==='ghost')&&a.type==='hero'?1:(stunned()||condition==='ghost')&&b.type==='hero'?-1:(a.type==='farm'?-1:a.fy)-(b.type==='farm'?-1:b.fy));objects.forEach(draw);drawBird();drawPet();offerFX();airborne();showThought();
  if(out&&skyDark()){
    p(-ox/zoom,-oy/zoom,Math.ceil(w/zoom)+2,Math.ceil(h/zoom)+2,'#15204e50');
-   for(const o of objects.filter(o=>o.type==='lamp'||maps[o.id])){
+   for(const o of objects.filter(o=>o.type==='lamp'||maps[o.id]&&pierMods.shops?.lit?.(o.id)!==false)){
     let a=o.cx*T+9,b=(o.fy+.8)*V-20;oval(a,b,19,17,'#ffc64f27');oval(a,b,10,10,'#ffe58740');patch(a,b-3,light)
    }
  }
@@ -178,7 +181,7 @@ function render(){
  for(let o of objects){
    if(!o.label||resting?.o===o)continue;
    const x=Math.round(ox+(o.cx+.5)*T*zoom),b=Math.round(oy+(o.fy+.84)*V*zoom);
-   const dy=halls[o.id]?42:({lodger:o.height||39,wild:20,deco:23,host:43,traveler:o.height,npc:prefs.model==='hd'?51:44,home:39,shop:39,tower:72,fountain:47,farm:50,scope:38,bed:57,counter:38,shelf:53,table:map.lantern?60:map===home&&S.ownWish?.display?54:37,window:31,exit:1,bench:20,dockpost:20,shell:18})[o.type]||25;
+   const dy=halls[o.id]?42:({lodger:o.height||39,wild:20,deco:23,host:43,traveler:o.height,npc:prefs.model==='hd'?51:44,home:39,shop:39,tower:72,fountain:47,farm:50,scope:38,bed:57,counter:38,shelf:53,table:map.lantern||map.loft?60:map===home&&S.ownWish?.display?54:37,window:31,exit:1,bench:20,dockpost:20,shell:18})[o.type]||25;
    let y=Math.round(b-dy*zoom-5);
    if(o.v&&dy===rainClearance)y=Math.min(y,Math.floor(b-57*zoom-19/sy));
    hits.push({x,y:b-dy*zoom*.45,a:Math.max(11,o.w*T*.46*zoom),b:Math.max(11,dy*.48*zoom),o});

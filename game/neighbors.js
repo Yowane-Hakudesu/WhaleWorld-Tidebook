@@ -40,6 +40,9 @@ function tickResidents(dt){
   if(strollStep(o))continue;
   // Step out of the portrait directly behind/in front of us when at rest.
   if(map===town&&!walking&&!dash&&!lift&&!flight&&!rescue&&!stunned()&&!(o.greetUntil>now)&&Math.abs(hero.x-o.x)<.85&&Math.abs(hero.y-o.y)<2.6){
+   // A planned crossing can continue to the other side of the player.
+   // A blind sidestep here would put the walker back on the tile just left.
+   if(pierLegs.get(o)?.steps?.length&&pierResident(o)&&o.walk)continue;
    for(const dx of [1,-1]){
     const x=o.x+dx,y=o.y;
     if(!free(town,x,y)||Math.abs(x-hero.x)<.99||reserved.has(y*W+x)||walkers.some(q=>q!==o&&q.gx===x&&q.gy===y))continue;
@@ -48,6 +51,7 @@ function tickResidents(dt){
    }
    if(o.walk)continue
   }
+  if(pierResident(o))continue;
   if(S.travel?.list.some(v=>v.talking===o.id&&v.wait>clock()))continue;
   if(now<o.nextWalk||!sheet.hidden||todo.some(p=>p===o)||map===town&&Math.hypot(hero.x-o.x,hero.y-o.y)<2.6)continue;
   if(seekEaves(o))continue;

@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-1.5.4 正式版「她有自己的生活」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.5.4.1`，Android 版本码为 `10513`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.6.0 正式版「一座真正运转的小镇」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.6.0.1`，Android 版本码为 `10801`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## Windows x64
 
@@ -40,7 +40,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | `game/index.html`、`game/life.js`、`game/world.js` | 加载顺序、时钟、主循环、地图和陆地路径 |
 | `game/desktop.js`、`game/swim.js` | 键盘续步、N、H、P 键入口、游泳与水中朝向 |
 | `game/living.js`、`game/livingui.js`、`game/living.css` | 她的生活、前台行程、中断检查、本地问答、动作册 |
-| `game/livingframes.js`、`game/livingart.js` | 四套装扮、144 个动作组合、尾根坐标、小物和画签 |
+| `game/livingframes.js`、`game/livingart.js` | 四套装扮、192 个生活动作组合、尾根坐标、小物和画签 |
 | `game/homelife.js`、`game/ownwish.js`、`game/tidewalk.js` | 家务、口味、起床、零钱购物、画签、顺路拾贝 |
 | `game/photobook.js`、`game/photobook.css` | 从渲染中的游戏画布取景、预览与本机保存 |
 | `game/homebook.js`、`game/apprentice.js`、`game/guestroom.js` | 安家手账、工位预约、到岗试工和独立客房 |
@@ -54,13 +54,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | `game/archive.js`、`game/mind.js`、`game/everyday.js` | 档案、角色上下文、日记、心事 |
 | `game/baylife.js`、`game/harbor.js`、`game/swim.js` | 居民出入、赠礼、旅人作息、下水与返航 |
 | `android/Main.java`、`android/SeaAI.java`、`android/Chronicle.java` | WebView、在线模型适配、SQLite 档案 |
+| `game/pier.js`、`game/shifts.js`、`game/shops.js`、`game/projects.js` | 小镇手账、前台差事、柜台、摆摊及工程 |
+| `game/leases.js`、`game/circle.js`、`game/togs.js` | 安家、生计、居民关系、衣装和天候 |
+| `game/porch.js`、`game/ripples.js`、`game/pinshop.js` | 窗帘、雨衣、睡眠、长期心愿、送礼及发卡 |
+| `game/gazette.js`、`game/notices.js` | 日报和公共留言的发布与追溯 |
 | `tests/` | 浏览器回归测试、Android 侧测试探针 |
 
 ## 回归测试
 
 安卓回归先编译并运行 tests/AssetProbe.java，让与安装包相同的 Main.assetFile 检查每个本地资源名。衣橱测试会从 android/Main.java 提取相同的允许规则，模拟本地资源请求，并检验每次绘制的图集、裁框、朝向与重试。可把 WHALE_GAME_DIR 指向解出的 APK 的 assets 目录。静态截图输出目录可通过 WHALE_CLOSET_SHOTS 设定。
 
-使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖。源码包保留了 48 组浏览器用例和 5 个 Android 测试探针。下面列出 1.5.4 新增的 6 组用例、1.5.3 的 14 组用例和部分历史用例。
+使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖。目录内有 Android 探针和多组浏览器回归。下列早期用例沿用各自的基线。近期用例可按文件名末尾数字单独挑选，`baytest.cjs` 是共用夹具。
 
 - `upgrade153b` 需要第一测试版 10509。可从手头的 `WhaleWorld-1.5.3-test.apk` 提取 `assets/` 的内容，放到 `build/baseline-10509/`。也可以使用该版配套源码中的 `game/`。入口是 `build/baseline-10509/index.html`。
 - `upgrade153` 使用 1.5.2 APK 的 `assets/`，放到 `build/baseline-1.5.2/`。没有旧版时，可以先单独运行与这些基线无关的用例。
@@ -111,6 +115,7 @@ node tests/startup151.cjs
 
 ```powershell
 foreach ($test in Get-ChildItem tests -Filter *.cjs) {
+    if ($test.BaseName -in 'baytest','fixture') { continue }
     node $test.FullName
     if ($LASTEXITCODE) { throw $test.Name }
 }

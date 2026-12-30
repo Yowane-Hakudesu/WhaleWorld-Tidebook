@@ -133,9 +133,9 @@ const {chromium}=require('playwright-core'),path=require('node:path'),assert=req
     }
     cases.push({name,min:+min.toFixed(3),max:+max.toFixed(3),visible:+visible.toFixed(3)})
    };
-   for(let i=0;i<16;i++)for(let j=0;j<(i<4?24:16);j++){
+   for(let i=0;i<18;i++)for(let j=0;j<(i<4?24:16);j++){
     if(j===21)continue;const k=guestLayer(i,j);
-    add(i+'_'+j,guestAtlas(k),guestFrames[k][4*(i%4)+(j%4)],j,finRoots[k][4*(i%4)+(j%4)])
+    add(i+'_'+j,guestAtlas(k),guestFrames[k][i>=16?j:4*(i%4)+(j%4)],j,finRoots[k][i>=16?j:4*(i%4)+(j%4)])
    }
    for(let i=0;i<12;i++)add('orig'+i,pilgrimArt,pilgrimFrames[i],[0,1,8,10,5,15][i%6],finRoots.pilgrims[i]);
    for(let i=0;i<8;i++)add('moment'+i,momentSheet,momentBoxes[i],4+i%4,finRoots.moments[i]);
@@ -145,7 +145,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),assert=req
    window.finReport={sample:lobes.map(p=>p.length),lost,minsAtRain,minsAtAll};
    return cases
   })()`);
-  assert.equal(result.length,330);
+  assert.equal(result.length,362);
   const min=Math.min(...result.map(x=>x.min)),visible=Math.min(...result.map(x=>x.visible));
   for(const test of result){
    assert.ok(test.min>.1,'root disconnected in '+test.name);
@@ -173,7 +173,7 @@ const {chromium}=require('playwright-core'),path=require('node:path'),assert=req
      check(Math.abs((Math.min(...rim)+Math.max(...rim))/2-201)<16,'canopy off center');
      let gap=0;for(let y=128;y<160;y++)gap=line(y).length<12&&line(y).length>=4?gap+1:0;check(gap>=16,'only pole between hat and dome '+i+' gap='+gap);
     }
-    for(let i=0;i<16;i++)for(let j=0;j<(i<4?24:16);j++){
+    for(let i=0;i<18;i++)for(let j=0;j<(i<4?24:16);j++){
      fins=0;check(guestPose(c,i,j,201,401,239,flip,i)&&fins===1,'guest tail '+i+' '+j)
     }
     for(let i=0;i<16;i++){fins=0;streetSprite(c,i>>3,i%8,201,401,245,flip);check(fins===1,'street tail '+i)}

@@ -1,0 +1,10 @@
+Whale World · quaywork.png
+Built-in imagegen. Transparent PNG.
+
+Use case: stylized-concept
+One game asset. A square 4 by 4 atlas of SIXTEEN individual cozy hand-painted storybook item icons for a sea-town life simulator's paper notebook. Crisp dark warm blue outlines, rounded volumes, watercolor gouache cel shading, soft sunlit edge glints, warm ivory, coral and petrol teal with fresh aqua accents, readable at 44px. Transparent background. One complete isolated centered icon in EACH equal square, exact 4 columns x 4 rows, no grid lines, no text, no letters, no numbers, no borders or tiles, no cast shadows. Icons must all have clear transparent margins of at least 12% on every side of each cell, no touching neighbors. No people.
+Row 1 left to right: a mint ceramic teapot with a hand painted star, a red strawberry shortcake on a plate, a short red and white lighthouse with its golden beam, a little beach pail with litter tongs.
+Row 2 left to right: two cream letters with a wax seal and a feather, a chubby orange tropical fish with bubbles, a small wooden crate with bottle of milk and red berries, an antique brass reception bell with wooden base.
+Row 3 left to right: timber market stand with a striped awning, picnic basket of bread, tiny cottage with golden lit window and flowerpots, wooden hammer and two planks.
+Row 4 left to right: folded newspaper with an illustrated whale drawing and abstract lines, small wooden community notice board with pinned colored papers, sea-green diary with shell clasp, a folded island treasure map and compass.
+Idealized charming silhouettes, all equally detailed, clean isolated edges. Square canvas.

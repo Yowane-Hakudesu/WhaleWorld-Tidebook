@@ -145,7 +145,7 @@ function finishOwn(trip){
   g.paid=cost;g.bought=at;g.automatic=trip.automatic;
   if(b.lastDay<localDate(at))b.lastDay=localDate(at);
   pocketLine('给自己 · '+name,-cost);
-  S.thought='我用跑腿攒的 '+cost+' 枚零钱，在海风杂货铺买到了'+name+'。';
+  S.thought='我用自己攒的 '+cost+' 枚零钱，在海风杂货铺买到了'+name+'。';
   recordDay(S.thought,'goods');save();show(S.thought+' 回家啦！',4200);
   // The debit and paid parcel were saved together before requesting a new route.
   if(!startOwn(trip.automatic))show('买好了'+name+'，可以从小心愿继续带回家。',4200);
@@ -191,14 +191,14 @@ function ownCardPanel(id){
   '<p>'+esc(c.text)+'</p><div class="postCaption">'+accept+
   '<p class="postSign" style="margin:0">溟月　于鲸鱼小屋<small>'+dated(c.at)+'</small></p></div></article>';
  const source='<div class="goodsRow">'+treasureIcon(id)+'<div><b>画里的'+wares[id][0]+'</b><small>'+dated(r.bought)+
-  ' 在海风杂货铺买下，用了 '+r.paid+' 枚跑腿攒的零钱。</small></div></div>';
+  ' 在海风杂货铺买下，用了 '+r.paid+' 枚自己攒的零钱。</small></div></div>';
  openPanel('送给你的小画签',letter+source+ownCardStrip(id)+
   '<div class="row">'+btn('wishlife','回到小心愿')+btn('living','回到她的生活')+'</div>','owncard')
 }
 function ownWishPanel(note=''){
  const b=S.ownWish,g=b.goal,active=personalTrip?.kind==='wish',busy=!!personalTrip;
  const owned=ownIds.filter(k=>b.collection[k]).sort((a,c)=>b.collection[c].placed-b.collection[a].placed);
- let html='<div class="postWallet"><small>跑腿攒下的零钱</small><b>'+S.letters.pocket+' 枚</b><span>已带回小屋 '+owned.length+' / 4 件</span></div>';
+ let html='<div class="postWallet"><small>跑腿和当班攒下的零钱</small><b>'+S.letters.pocket+' 枚</b><span>已带回小屋 '+owned.length+' / 4 件</span></div>';
  if(note)html+='<p class="paper">'+esc(note)+'</p>';
  html+=ownCardStrip();
  if(active){
@@ -227,7 +227,7 @@ function ownWishPanel(note=''){
   }
   html+='</article>';
   html+='<div class="postCaption">自己逛时买给自己'+btn('wishlife/auto/'+(b.enabled?'off':'on'),b.enabled?'已开启':'已关闭',b.enabled?'major':'option')+'</div>'+
-   '<small>开启后每天最多主动买一件，贵过平常价就等等。只动用跑腿的零钱，给朋友的礼物优先。收齐四件就停。</small>';
+   '<small>开启后每天最多主动买一件，贵过平常价就等等。只花自己挣的零钱，给朋友的礼物优先。收齐四件就停。</small>';
   if(!g.paid&&!active){
    const others=ownIds.filter(k=>k!==id&&!b.collection[k]);
    if(others.length)html+='<div class="postCaption">也可以换个心愿'+(g.chosen?btn('wishlife/suggest','让溟月挑'):'')+'</div>'+

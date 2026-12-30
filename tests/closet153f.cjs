@@ -58,9 +58,9 @@ if(shots)fs.mkdirSync(shots,{recursive:true});
    // accept the same incorrect standing fallback in both places.
    window.inspectWardrobe=(el,look,n,right=false)=>{
     const group=Math.floor(look/4);
-    const key=n===21?'rainwalk':n<4?['harborwear','workshop','workbench','coastwork'][group]:
+    const key=look>=16?(look===16?'foamstep':'marigold'):n===21?'rainwalk':n<4?['harborwear','workshop','workbench','coastwork'][group]:
      'tide'+group+['','care','trail','sea','errands','house'][Math.floor(n/4)];
-    const i=n===21?look:4*(look%4)+(n%4),expected=guestFrames[key][i],file=key+'.png';
+    const i=look>=16?n:n===21?look:4*(look%4)+(n%4),expected=guestFrames[key][i],file=key+'.png';
     const framesNow=frames.get(el)||[],body=framesNow[0];
     const ok=body?.file===file&&body.right===right&&JSON.stringify(body.rect)===JSON.stringify(expected)
      &&framesNow.length===(n===21?2:1)&&(n!==21||framesNow[1].file==='raincanopy.png'&&framesNow[1].right===right);
@@ -91,10 +91,10 @@ if(shots)fs.mkdirSync(shots,{recursive:true});
   await tap('tasks');await tap('isle/folk');await tap('isle/tenant/'+id);await tap('lantern/closet/'+id);
   const mismatches=[];
   let thumbs=0,large=0;
-  for(const look of [1,0,13,4,8,2,3,5,6,7,9,10,11,12,14,15]){
+  for(const look of [1,0,13,4,8,2,3,5,6,7,9,10,11,12,14,15,16,17]){
    const count=look<4?24:16;
    if(look===8)fault=true;
-   if(look!==1)await choose(look);
+   await choose(look);
    if((look===4||look===8)&&allowed.test('tide0care.png')){
     // Keep one swimming sheet in flight. Separately fail a care sheet until a manual retry.
     const n=look===4?13:6,state=look===4?'pending':'error';
@@ -122,7 +122,7 @@ if(shots)fs.mkdirSync(shots,{recursive:true});
    },{look,count,legacy:!allowed.test('tide0care.png')});
    const grid=await page.evaluate(i=>readGrid(i),look);
    const bad=grid.filter(x=>!x.ok);
-   if([0,1,13].includes(look)){
+   if([0,1,13,16,17].includes(look)){
     await page.evaluate(()=>{
      const header=sheet.querySelector('.sheetHead'),grid=sheet.querySelector('.gestureGrid');
      sheet.scrollTop+=grid.getBoundingClientRect().top-header.getBoundingClientRect().bottom-8
@@ -140,7 +140,7 @@ if(shots)fs.mkdirSync(shots,{recursive:true});
     const el=$('gesturePreview');
     return el&&inspectWardrobe(el,look,n).ok
    },{look,n});
-   if([0,1,13].includes(look))await shot('zoom-'+look);
+   if([0,1,13,16,17].includes(look))await shot('zoom-'+look);
    await tap('lantern/turn/'+id);
    assert.equal(await page.evaluate(({look,n})=>inspectWardrobe($('gesturePreview'),look,n,true).ok,{look,n}),true,'turn '+look);
    await choose(look);
@@ -164,10 +164,10 @@ if(shots)fs.mkdirSync(shots,{recursive:true});
    console.log('Wrong per outfit',mismatches.map(m=>m.look+'='+m.wrong).join(', '),mismatches[0].first)
   }
   assert.equal(mismatches.reduce((a,m)=>a+m.wrong,0),0,'wrong wardrobe thumbnails');
-  assert.equal(thumbs,288);assert.equal(large,288);
+  assert.equal(thumbs,320);assert.equal(large,320);
   assert.equal(Array.from(seen).filter(k=>/^tide[0-3].*\.png$/.test(k)).length,14);
   assert.deepEqual(Array.from(denied),[]);assert.deepEqual(errors,[]);
-  console.log('PASS Android file gate and mobile wardrobe. 16 outfits, 288 thumbnails and 288 zoom crops, 16 turns, delayed load and retry.')
+  console.log('PASS Android file gate and mobile wardrobe. 18 outfits, 320 thumbnails and 320 zoom crops, 18 turns, delayed load and retry.')
  }finally{release();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
 

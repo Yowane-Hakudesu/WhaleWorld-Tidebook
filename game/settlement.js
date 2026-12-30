@@ -1,7 +1,7 @@
 // Bed numbers describe the inn. A home, an account and a diary belong to the person.
 const innGuests=()=>S.isle.locals.filter(v=>!v.home);
 const hasInnBed=()=>innGuests().length<beds;
-const guestHome=v=>v?.home?cottageKey(v.home):'inn';
+const guestHome=v=>v?.home?cottageKey(v.home):pierMods.leases?.address?.(v)||'inn';
 const homeTitle=v=>v?.home?maps[guestHome(v)].name:'星灯旅舍';
 const guestBedtime=()=>{const h=new Date(clock()).getHours();return h>=22||h<7};
 const guestAddress=v=>v.home?homeTitle(v):'星灯旅舍 '+(v.bed+1)+' 号房';
@@ -142,11 +142,13 @@ function residenceSign(n){
 function activeLook(v){
  if(v.journey||v.outing?.kind==='sail'||v.outing?.kind==='return')return 14;
  if(v.outing?.kind==='bloom')return 15;
- if(v.outing)return guestCoat(v);
+ if(v.outing)return pierMods.leases?.workLook?.(v)??guestCoat(v);
  if(v.trial&&trialPresent(v.trial,clock()))return v.trial.job+4;
+ if(pierMods.leases?.isFestive?.(v))return v.look===1?17:16;
  return todayWork(v)?v.job+4:guestCoat(v)
 }
 function lookTitle(i){
+ if(i===16||i===17)return i===16?'潮花浴衣':'橘花浴衣';
  return i<4?coatTitles[i]:i===14?'远行背包':i===15?'花摊围裙':maps[openings[i-4][0]].name+'制服'
 }
 function lanternFact(v,q){

@@ -110,7 +110,7 @@ function photoBounds(){
  const w=Math.min(vw,vh*4/3,scenic?Math.max(204*z,vh*.57):172*z),h=w*.75;
  if(!(w>0&&h>=64*z&&x>=29*z&&x+29*z<=vw&&y>=55*z&&y+5*z<=vh))return null;
  const top=clamp(y-h*(scenic?.90:.69),Math.max(0,y+5*z-h),Math.min(vh-h,y-55*z));
- return [clamp(x-w*.5,0,vw-w),top,w,h].map(n=>n*density)
+ return pierMods.ripples?.frame?.(x,y,z,w,h,top)||[clamp(x-w*.5,0,vw-w),top,w,h].map(n=>n*density)
 }
 function photoConcern(holding=false){
  if(paused||document.hidden||window.pcBackground||$('boarding'))return '等回到小镇再拍吧。';
@@ -176,7 +176,7 @@ function photoFrame(){
  }
  if(!albumPrefs?.enabled||now<albumDue)return;
  albumDue=now+3000;
- if(!sheet.hidden||map!==town||!albumRare.includes(weather)||albumPrefs.day>=localDate(clock())||
+ if(!sheet.hidden||map!==town||(!albumRare.includes(weather)&&!pierMods.ripples?.scenic?.())||albumPrefs.day>=localDate(clock())||
     albumRows?.length===albumLimit||photoConcern())return;
  try{
   const row=photoCapture(true);
@@ -215,7 +215,7 @@ function photoPage(body,message='',type='album'){
 }
 function photoPanel(message=''){
  albumFocus=null;albumPrefs=photoOptions();
- const back=btn('living','回到她的生活');
+ const back='<div class="pbRow">'+btn('ripples/photo','取景与风景随拍')+btn('living','回到她的生活')+'</div>';
  if(!photoLoad())return photoPage('<div class="pbRow">'+btn('photolife/list','再试一次','major')+back+'</div>','暂时读不到本机相册，请稍后再试。');
  const enabled=albumPrefs?.enabled,n=albumRows.length,stars=albumRows.filter(r=>r.card?.star).length;
  const rows=photoVisible(),snaps=rows.map(r=>{

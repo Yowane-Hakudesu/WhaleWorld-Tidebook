@@ -1,0 +1,9 @@
+Whale World · swatches.png
+Built-in imagegen. Transparent PNG.
+
+Use case: illustration-story.
+One square transparent inventory atlas, luxury hand-painted watercolor sticker quality gouache, for our cozy ocean island game. EXACT 3 rows by 3 columns of 9 separate small icons. Each object is isolated and centered at the exact center of its own equal square cell. Sizing: 70 percent of a cell. At least 15 percent negative transparent margin inside every cell on all sides. Dark warm crisp ink contours, matte paper texture, soft colored highlights, adorable simplified detail and clear silhouettes at 42 pixels. No thick sticker edge. No humans, text, labels, drop shadows, borders, ground, grid lines, or background.
+Top row: (1) fan-shaped coral red scallop shell (2) glossy purple cowrie shell with a spotted curved lip (3) ornate golden-yellow trumpet conch.
+Middle row: (4) sky-blue turban seashell marked with a few cream stars (5) rainbow abalone shell nacre inside (6) slender tall twisted celadon auger shell.
+Bottom row: (7) open matching clam shells with a lustrous pink pearl between them (8) little round sea berry pastry in pale baking paper with a scarlet gift ribbon (9) small teal envelope sealed in gold wax with a wheat stalk tied to it. 
+Be precise about the order, all nine must fit without cropping.

@@ -5,6 +5,7 @@ const furnishings=[
 const fabrics=[['mini','蓝白女仆装'],['raincoat','柠檬雨衣'],['nightcap','星星睡衣'],['yukata','海风浴衣']];
 function dressIndex(){
  const a=S.isle;if(!a)return 0;
+ if(personalTrip?.kind==='porch'&&personalTrip.data.task==='hang'&&personalTrip.stage==='act'&&personalTrip.progress>=1&&+a.closet===1)return 0;
  if(a.closet!=='auto')return +a.closet;
  if(map===home&&(night||resting?.o.id==='bed'||bedtime))return 2;
  if(map===town&&wetSky())return 1;
@@ -24,7 +25,7 @@ function wearFrame(face,m,dir,right){
 }
 function wardrobe(){
  const k=S.isle.closet;
- openPanel('溟月的衣柜','<div class="row">'+btn('isle/wear/auto',k==='auto'?'✓ 自动换装':'自动换装',k==='auto'?'major':'option')+btn('settings','模型设置')+'</div><p class="paper">户外下雨穿雨衣，小屋夜里换睡衣，海风节穿浴衣。精绘与像素模式均可换装，特殊动作沿用专用帧。</p><div class="whaleTiles">'+fabrics.map(([,name],i)=>btn('isle/wear/'+i,stampArt(-i-1)+'<b>'+name+'</b><small>'+(dressIndex()===i?'✓ 正在穿':'换上这套')+'</small>','islet dressTile')).join('')+'</div>'+backIsle(),'cloth');paintStamps()
+ openPanel('溟月的衣柜','<div class="row">'+btn('isle/wear/auto',k==='auto'?'✓ 自动换装':'自动换装',k==='auto'?'major':'option')+btn('settings','模型设置')+(S.starcase?.bought?btn('pinshop','海星发卡'):'')+'</div><p class="paper">户外下雨穿雨衣，小屋夜里换睡衣，海风节穿浴衣。精绘与像素模式均可换装，特殊动作沿用专用帧。</p><div class="whaleTiles">'+fabrics.map(([,name],i)=>btn('isle/wear/'+i,stampArt(-i-1)+'<b>'+name+'</b><small>'+(dressIndex()===i?'✓ 正在穿':'换上这套')+'</small>','islet dressTile')).join('')+'</div>'+backIsle(),'cloth');paintStamps()
 }
 function resetFurniture(){
  for(const o of home.things.filter(o=>o.type==='deco')){

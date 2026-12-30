@@ -1,0 +1,60 @@
+#phone #sheet .noticeBook{color:#19465b;font-size:14px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+#phone #sheet .noticeBook small{display:block;margin:2px 0 0;color:#47656a;font-size:12px;line-height:1.48;font-weight:500}
+#phone #sheet .noticeBook p{margin:10px 0;font-size:14px;line-height:1.7}
+#phone #sheet .noticeBook h3{margin:14px 0 7px;font-size:15px;line-height:1.5;color:#19465b}
+#phone #sheet .noticeBook button{min-width:0;font:inherit;line-height:1.45;font-weight:700;touch-action:manipulation}
+#phone #sheet .noticeBook :is(.major,.option){display:inline-flex;align-items:center;justify-content:center;font-size:13px;text-align:center;min-height:40px;padding:8px 11px;margin:0}
+#phone #sheet .noticeBook nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0 14px}
+#phone #sheet .noticeBook nav button{padding:6px 3px}
+#phone #sheet .nbActions{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:11px 0 14px}
+#phone #sheet .nbActions button{flex:1 1 auto}
+#phone #sheet .nbBand{background:linear-gradient(115deg,#174663,#1b6c75);box-shadow:0 2px #12384c,inset 0 0 0 2px #a6ffff17;color:#ffdfa1;border-radius:13px;padding:12px;display:flex;align-items:center;gap:10px;margin:10px 0 13px}
+#phone #sheet .nbBand b{display:block;font-size:16px;line-height:1.45}
+#phone #sheet .nbBand small{color:#e3fffa;margin-top:3px;font-size:13px}
+#phone #sheet .nbBand .pierIcon{height:43px;width:43px}
+#phone #sheet .nbPins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px;margin:13px 0}
+#phone #sheet .nbPin{position:relative;display:flex;flex-direction:column;text-align:left;align-items:stretch;padding:11px 10px;min-height:123px;width:100%;gap:6px;border:1px solid #ceaa73;border-radius:9px 9px 14px 9px;color:#67402f;background:linear-gradient(150deg,#fffdf0,#fceac8);box-shadow:0 3px #ac703440,inset 0 2px #ffffffac}
+#phone #sheet .nbPin:before{content:'';position:absolute;top:-4px;left:calc(50% - 5px);width:9px;height:9px;background:radial-gradient(circle at 32% 27%,#fff6cb 4%,#ffba7d 15%,#d6744b 65%);border:1px solid #a25630;box-shadow:0 2px 1px #47301440;border-radius:100%}
+#phone #sheet .nbPin b{font-size:15px;line-height:1.45}
+#phone #sheet .nbPin small{margin-top:auto;color:#80573c}
+#phone #sheet .nbHead{display:flex;align-items:center;gap:5px}
+#phone #sheet .nbHead .pierIcon{width:32px;height:32px}
+#phone #sheet :is(.nbHead,.nbChoice) i{margin-left:auto;font-style:normal;color:#834930;font-size:12px;font-weight:600;white-space:normal}
+#phone #sheet .nbPins .nbPin:is(.nbhire,.nbproject,.nbinvite){background:linear-gradient(135deg,#fbfff9,#cbeae7);border-color:#79afb3;box-shadow:0 3px #54818140,inset 0 2px #ffffffac;color:#165069}
+#phone #sheet .nbPins .nbPin:is(.nbhire,.nbproject,.nbinvite) :is(small,i){color:#36666d}
+#phone #sheet .nbPins .nbPin:is(.nbhire,.nbproject,.nbinvite):before{background:radial-gradient(circle at 32% 27%,#f2ffea 4%,#6bd4c3 18%,#28808c 70%);border-color:#296c6f}
+#phone #sheet .nbNow .nbPin{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-items:center;border-color:#c17c35}
+#phone #sheet .nbNow .nbHead{grid-column:1/-1}
+#phone #sheet .nbNow .nbPin small{margin:0}
+#phone #sheet .nbPin:hover,#phone #sheet .nbChoice:hover{filter:brightness(1.03);border-color:#438293}
+#phone #sheet .nbChoice,#phone #sheet .nbJob{display:flex;text-align:left;width:100%;align-items:center;gap:10px;padding:10px;margin:9px 0;background:linear-gradient(155deg,#fffff7,#fff0d4);border:1px solid #d8ba88;box-shadow:0 2px #ac703431;border-radius:11px;color:#614331}
+#phone #sheet .nbJob>div,#phone #sheet .nbChoice>span:not(.pierIcon){flex:1;min-width:0}
+#phone #sheet .nbJob button{flex:none}
+#phone #sheet .nbJob small,#phone #sheet .nbChoice small{color:#765339}
+#phone #sheet .nbJob:has(.major){background:linear-gradient(120deg,#fffefa,#d7eeeb);color:#21586a;border-color:#8fb8b1}
+#phone #sheet .nbPath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:12px 0 10px}
+#phone #sheet .nbPath span{background:#eee7d8;color:#726652;text-align:center;font-size:12px;padding:7px 2px;font-weight:700;border-radius:6px}
+#phone #sheet .nbPath .nbDone{color:#176362;background:#cbeae2}
+#phone #sheet .nbPath .nbHere{color:#fcffff;background:#22647a;box-shadow:0 2px #123545}
+#phone #sheet .noticeBook progress{display:block;width:100%;height:16px;accent-color:#218684}
+#phone #sheet .noticeBook p.nbMsg,#phone #sheet .nbReply,#phone #sheet .nbEvidence{padding:9px 12px;border-radius:6px 10px 10px 6px;background:#e3f3ec;border-left:3px solid #38908a;color:#255c62;font-size:13px;line-height:1.55;margin:10px 0}
+#phone #sheet .noticeBook .nbReply,#phone #sheet .noticeBook .nbEvidence{background:#fcf0d4;color:#704633;border-color:#daa559}
+#phone #sheet .nbEvidence p{font-size:13px;margin:5px 0 0}
+#phone #sheet .nbEvidence small{color:#7a543e}
+#phone #sheet .nbBake{margin:12px 0;padding:10px;border:1px dashed #bd8a4f;border-radius:11px;background:#fff5dc}
+#phone #sheet .nbBake summary{color:#83532d;font-size:14px;font-weight:700;cursor:pointer}
+#phone #sheet .nbBake p{font-size:13px}
+@media(max-width:355px){
+ #phone #sheet .noticeBook .pierPage b{font-size:13px}
+ #phone #sheet .nbPin{padding:10px 7px;gap:4px;min-height:112px}
+ #phone #sheet .nbHead{gap:3px}
+ #phone #sheet .nbHead i,#phone #sheet .nbPin small,#phone #sheet .nbPath span{font-size:11px}
+ #phone #sheet .nbPin b{font-size:14px}
+ #phone #sheet .nbHead .pierIcon{width:27px;height:27px}
+ #phone #sheet .nbBand{padding:10px;gap:8px}
+ #phone #sheet .nbActions button{font-size:12px;padding:8px}
+}
+#phone #sheet .nbTrail{margin:9px 0;background:#f7f5dd;border:1px solid #dcc998;border-radius:11px;padding:2px 12px;color:#5b4131}
+#phone #sheet .nbTrail div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;font-size:13px}
+#phone #sheet .nbTrail div+div{border-top:1px dashed #cebc8e}
+#phone #sheet .nbTrail span{font-variant-numeric:tabular-nums;color:#785236}

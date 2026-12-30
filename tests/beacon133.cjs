@@ -32,7 +32,8 @@ const assert=require('node:assert/strict'),path=require('node:path');
  await test("S.hp===32&&!condition&&!S.danger&&voicesOnMap.get('lulu')?.text.includes('冲刺')");await snap('help');
  await ev("place(town,18,23);S.hp=5;setAuto(true);sprint(18,16,true);step(100)");
  await test("S.hp===32&&auto&&voicesOnMap.get('lulu')?.text.includes('不用那么急')");
- await ev("place(town,23,61);S.hp=0;injured('throw');checkCare();step(50)");
+ // The farm now has a duty roster. Aim for Yuki's current approach square.
+ await ev("place(town,places.yuki.gx,places.yuki.gy);S.hp=0;injured('throw');checkCare();step(50)");
  await test("S.danger?.asked.yuki==='call'&&condition==='hurt'&&!rescue");
  await ev("Math.random=()=>.01;step(140)");await test("condition==='hurt'&&!rescue");
  await ev("S.bond.yuki=2;step(100)");await test("S.hp===32&&!condition&&voicesOnMap.get('yuki')?.text.includes('轻轻放下')");

@@ -13,6 +13,7 @@ const dailyRoutes=new Map();
 let lastHousingTick=0,nextChat=0,neighborRequest=null;
 const outings=['fountain','berry','sea','pier','feed','picnic','spot','orchard'];
 function dayGoal(v,t){
+ const interview=pierMods.notices?.destination?.(v,t);if(interview)return interview;
  const d=new Date(t),h=d.getHours(),minute=h*60+d.getMinutes();
  if(trialPresent(v.trial,t))return trialRoom(v.trial);
  if(todayWork(v))return openings[v.job][0];
@@ -23,6 +24,7 @@ function dayGoal(v,t){
  return outings[(v.story+slot+v.id)%outings.length]
 }
 function station(v,goal){
+ if(maps[goal]?.loft)return pierMods.leases.station(v,goal);
  if(maps[goal]?.lantern)return guestBedtime()?[maps[goal].lantern%2?4:8,5]:[6,8];
  if(goal==='inn')return v.bed<0?[6,10]:[[2,7],[4,8],[6,7],[8,8],[10,7],[10,11]][v.bed%6];
  if(maps[goal])return trialSpot(v.trial&&trialRoom(v.trial)===goal?v.trial:v);
@@ -98,7 +100,7 @@ function planNeighbors(){
   delete v.drop;
   if(v.outing){planOuting(v,s,t);continue}
   const goal=dayGoal(v,t);
-  const bedside=maps[goal]?.lantern&&s.room===goal&&!s.steps.length&&guestDistance(s,...station(v,goal))>.06;
+  const bedside=(maps[goal]?.lantern||maps[goal]?.loft)&&s.room===goal&&!s.steps.length&&guestDistance(s,...station(v,goal))>.06;
   if(goal!==s.goal||bedside||s.retry&&s.retry<=t){s.retry=0;destination(v,s,goal)}
   if(s.steps.length||s.rest>now)continue;
   if(s.nextRoom){
@@ -169,6 +171,7 @@ function finishNeighborTalk(n,text,tokens){
  save()
 }
 function visitNeighbor(v){
+ if(pierMods.leases?.visitStall?.(v))return;
  if(v.journey)return voyagePage(v);
  if(v.bed>=0)S.isle.wing=Math.floor(v.bed/6);save();
  const room=tenantRoom(v);

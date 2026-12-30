@@ -118,7 +118,7 @@ function homeLifePanel(){
    '<div><small>'+state+'</small><b>'+labels[id]+'</b></div></header><p>'+choreNote(id,complete)+'</p>'+control+'</article>'
  }).join('');
  openPanel('小屋和口味','<div class="postCaption">鲸鱼小屋 · '+homeChoreTime()+' · '+seaWeather()+btn('living','回到她的生活')+'</div>'+
-  (hungry?food:'')+cards+'<small>'+(all?'明天再慢慢收拾吧。':'每天第一件家务让心情增加 3 点。')+
+  (hungry?food:'')+cards+btn('porch','窗边与衣架 · '+pierMods.porch.brief(),'major')+'<small>'+(all?'明天再慢慢收拾吧。':'每天第一件家务让心情增加 3 点。')+
   '自己逛时，早上 7 到 11 点在家闲下来，她会挑一件做。</small>'+(hungry?'':food),'houselife')
 }
 function homeLifeAction(k,t){
@@ -139,7 +139,8 @@ function livingWake(cause){
     poseEnd>now||stillPose?.end>now||livingMoment?.until>now||greeting?.until>now||offering)return false;
  const sky=seaWeather(),time=homeChoreTime(),grumpy=morningFace?.grumpy&&now<morningFace.end;
  let name='rub';
- if(cause==='called'&&stormSky(sky))name='startle';
+ if(cause==='late')name='alarm';
+ else if(cause==='called'&&stormSky(sky))name='startle';
  else if(cause==='morning')name='bedhair';
  else if(cause==='nap')name='pillow';
  else if(cause==='rest'||cause==='rise'){

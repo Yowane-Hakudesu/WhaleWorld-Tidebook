@@ -1,0 +1,70 @@
+/* Enamel counter signs, cloth awnings and stamped till receipts. */
+#phone #sheet .shopClock{--deep:#194c64;--lagoon:#12756f;--walnut:#704329;--edge:#c9985a;color:var(--deep);font-size:14px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+#phone #sheet .shopClock small{display:block;margin:2px 0 0;color:#4c6a6b;font-size:12px;line-height:1.5;font-weight:500}
+#phone #sheet .shopClock h3{margin:15px 0 8px;font-size:15px;line-height:1.45;color:var(--deep)}
+#phone #sheet .shopClock button{min-width:0;font:inherit;font-weight:700;line-height:1.4;touch-action:manipulation}
+#phone #sheet .shopClock :is(.major,.option){display:inline-flex;justify-content:center;align-items:center;min-height:39px;padding:8px 10px;text-align:center;font-size:13px}
+#phone #sheet .shopClock nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0 13px}
+#phone #sheet .shopClock nav button{padding:7px 3px}
+#phone #sheet .scBand{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:13px;background:linear-gradient(115deg,#174867,#216e78);color:#fff0ba;box-shadow:inset 0 0 0 2px #85ded430,0 2px #123b4c;margin:10px 0 13px}
+#phone #sheet .scBand b{line-height:1.4;font-size:16px}
+#phone #sheet .scBand small{color:#e1fff6}
+#phone #sheet .scBand .pierIcon{width:48px;height:48px}
+#phone #sheet .scToast{font-size:13px;font-weight:600;line-height:1.6;padding:8px 12px;background:#e3f5da;color:#266345;border:1px solid #90b991;border-radius:10px;margin:10px 0}
+#phone #sheet .scDoors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 11px;margin:13px 0}
+#phone #sheet button.scDoor{display:flex;flex-direction:column;text-align:left;width:100%;gap:3px;position:relative;overflow:hidden;padding:12px 11px 11px;border:1px solid #c69560;background:linear-gradient(#fff8df,#ffe7bb);border-radius:11px;box-shadow:inset 0 0 0 3px #fff7e7ad,0 3px #b0805475;color:var(--walnut)}
+#phone #sheet button.scDoor:before{content:'';position:absolute;top:0;left:0;right:0;height:8px;border-bottom:1px solid #91552b35;background:repeating-linear-gradient(90deg,#de8459 0 13px,#fff7dc 13px 25px)}
+#phone #sheet .scDoor>span:first-child{display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%;min-height:39px}
+#phone #sheet .scDoor span{font-size:13px}
+#phone #sheet .scDoor b{font-size:15px}
+#phone #sheet .scDoor i{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:15px;font-style:normal;font-size:11px;color:#ffebd0;background:#895535}
+#phone #sheet .scDoor i:before{content:'';display:block;width:6px;height:6px;background:#dab098;border-radius:50%}
+#phone #sheet .scDoor small{margin:2px 0 0;color:var(--walnut)}
+#phone #sheet button.scDoor.scOpen{border-color:#69a99d;background:linear-gradient(#f8fff1,#cdeedd);box-shadow:inset 0 0 0 3px #fffff79e,0 3px #47917f65;color:#195750}
+#phone #sheet button.scDoor.scOpen:before{background:repeating-linear-gradient(90deg,#289b8b 0 13px,#fff7dc 13px 25px)}
+#phone #sheet .scOpen i{color:#fff5c8;background:#17766c}
+#phone #sheet .scOpen i:before{background:#ffd261;box-shadow:0 0 4px #fff5b7}
+#phone #sheet .scOpen small{color:#22625f}
+#phone #sheet .scActions{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;padding:0;margin:11px 0 14px}
+#phone #sheet .scActions>button{flex:1 1 auto;margin:0}
+#phone #sheet .scPaper{margin:11px 1px;color:#4b5d55;font-size:13px;line-height:1.7}
+#phone #sheet .scGood{display:flex;align-items:center;gap:8px;padding:10px 0;margin:4px 0;border-bottom:1px dashed #a9906177;min-width:0}
+#phone #sheet .scGood>div:first-of-type{flex:1;min-width:0}
+#phone #sheet .scGood>:is(.major,.option){flex-shrink:0}
+#phone #sheet .scGood .scPut{display:flex;gap:6px;flex-wrap:wrap}
+#phone #sheet .scGood .scPut button{padding-inline:8px}
+#phone #sheet .scGood .scPut:empty{display:none}
+#phone #sheet .shopClock canvas.goodsPic{display:block;flex:none;width:40px;height:40px;margin:0;padding:0;background:none;position:static;inset:auto;image-rendering:auto;pointer-events:none;box-shadow:none;border:none}
+#phone #sheet .scBins,#phone #sheet .scPicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(29%,100px),1fr));gap:8px;margin:11px 0}
+#phone #sheet .scTile,#phone #sheet button.scPerson{min-width:0;display:flex;flex-direction:column;align-items:center;padding:9px 4px;text-align:center;line-height:1.45;background:linear-gradient(#fffdf0,#f6e5c1);border:1px solid #ccae79;color:var(--walnut);border-radius:9px;box-shadow:0 2px #ba85522e}
+#phone #sheet .scTile b{font-size:13px;margin-top:4px}
+#phone #sheet .scTile small{font-size:11px}
+#phone #sheet button.scPerson{background:linear-gradient(#f6fff9,#d4f0ed);border-color:#9bbdb9;color:#1d5861;box-shadow:0 2px #87a09a71}
+#phone #sheet .scQueue{display:flex;align-items:center;gap:7px;border-bottom:1px dashed #a9906177;padding:6px 0;min-height:38px}
+#phone #sheet .scQueue>span{flex:1;font-size:12px;color:#445d60}
+#phone #sheet .scCounter,#phone #sheet .scPanel{margin:11px 0;padding:11px;background:#fff6de;border:1px solid #cfa462;border-radius:11px;box-shadow:0 2px #ab744944}
+#phone #sheet .scCounter{background:#d7f0e8;border-color:#7cafa9}
+#phone #sheet .scCounter .scActions,#phone #sheet .scPanel .scActions{margin-bottom:2px}
+#phone #sheet .scLedger button{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;text-align:left;padding:10px 6px;color:#174861;border-bottom:1px dashed #b7a57c}
+#phone #sheet .scLedger strong{flex-shrink:0;color:#17665c}
+#phone #sheet .scSlip{margin:12px 3%;background:#fffcf1;color:var(--walnut);padding:19px 15px;border-block:2px dashed #c19569;text-align:center;box-shadow:0 3px 10px #744c2620}
+#phone #sheet .scSlip strong{display:block;margin:12px 0;padding:12px 0;border-block:1px dashed #bf9969;text-align:center;font-size:16px}
+#phone #sheet .scSlip p{margin:14px 0;font-size:13px;line-height:1.7}
+.pc #phone #sheet .shopClock :is(.scBand,.scDoor,.scPanel,.scCounter,.scTile,.scPerson,.scToast){border-radius:4px}
+.pc #phone #sheet .scDoors{grid-template-columns:repeat(auto-fit,minmax(min(44%,172px),1fr))}
+.pc #phone #sheet .scBand{background:#1d4268;border:1px solid #113255}
+@media(max-width:360px){
+ #phone #sheet .shopClock nav{gap:5px}
+ #phone #sheet .scBand{padding:10px;gap:8px}
+ #phone #sheet .scBand .pierIcon{width:39px;height:39px}
+ #phone #sheet .scBand b{font-size:14px}
+ #phone #sheet button.scDoor{padding-inline:8px}
+ #phone #sheet .scDoor .pierIcon{width:32px;height:32px}
+ #phone #sheet .scDoor i{font-size:10px;padding-inline:5px}
+ #phone #sheet .scDoor b{font-size:14px}
+ #phone #sheet .scDoor small{font-size:11px}
+ #phone #sheet .scDoor span{font-size:12px}
+ #phone #sheet .scGood{gap:6px}
+ #phone #sheet .scGood .scPut button{font-size:12px;padding-inline:6px}
+ #phone #sheet .shopClock .scGood canvas.goodsPic{width:32px;height:32px}
+}

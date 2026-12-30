@@ -37,6 +37,7 @@ function homeContext(v){
   住所:v.settled?guestAddress(v):undefined,近事:v.settled?lanternState(v)||undefined:undefined,试工:v.trial?trialLabel(v):undefined,作品:craftList(v).map(j=>craftNames[j]),近况:v.landmarks?.slice(0,2).map(row=>row.line)}
 }
 function homeReply(v,q){
+ const extra=pierMods.leases?.reply?.(v,q);if(extra)return extra;
  const [place,work,skill,wish]=oldTrades[v.story],job=openings[favoriteJob(v)],pieces=craftList(v);
  if(v.settled&&/日记/.test(q))return rememberPage(v,q);
  if(/鲸尾|鱼尾|尾巴/.test(q))return v.water?'尾巴正在帮我划水。':'我也有一条蓝鲸尾呀。心里一高兴，它就先摇起来了。';

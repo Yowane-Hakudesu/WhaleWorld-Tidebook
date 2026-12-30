@@ -1,0 +1,35 @@
+/* Tea-stained paper, porthole portraits, one thumb-friendly action per row. */
+#sheet .circlePage{--circle-ink:#194c65;--circle-gold:#c39a5b;--circle-hide:#526a6a;color:var(--circle-ink);margin:8px 0 4px;font-size:14px;line-height:1.62;overflow-wrap:anywhere}
+#sheet .circlePage nav,#sheet .circlePage footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 13px}
+#sheet .circlePage footer{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 9px}
+#phone #sheet .circlePage nav button{min-width:0;min-height:39px;font-size:14px;line-height:1.45;padding:6px 0;text-align:center}
+#sheet .circleCard,#sheet .circleBand{margin:11px 0;padding:12px 14px;border:1px solid #e0bf81;border-radius:13px;background:linear-gradient(155deg,#fffef2,#ffefd1);box-shadow:inset 0 1px #fff,0 2px #b18f5052}
+#sheet .circleBand{background:linear-gradient(125deg,#143e5b,#236277);color:#f4fbf0;border-color:#1d465d;box-shadow:inset 0 0 0 2px #ffffff18,0 3px #a98a54}
+#sheet .circleBand b{color:#ffdf9b;font-size:16px}
+#sheet .circleBand p,#sheet .circleCard p{font-size:14px;color:inherit;margin:4px 0 0}
+#sheet .circleRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0 1px}
+#sheet .circleRow:empty{display:none}
+#phone #sheet .circleRow button,#phone #sheet .circlePage footer button{font-size:14px;flex:1 1 auto;text-align:center;line-height:1.45;min-width:0;max-width:100%;min-height:39px;padding:8px 10px;white-space:normal}
+#sheet .circleFace,#sheet .circleTitle,#sheet .circleGroup{display:flex;gap:12px;align-items:center;margin-bottom:5px;font-size:16px;line-height:1.4}
+#sheet .circleTitle .pierIcon{width:34px;height:34px}
+#sheet .circleFace canvas,#sheet .circleGroup canvas,#sheet .circlePerson canvas{background:radial-gradient(ellipse at center bottom,#8ed6d7,#2a6b87);border:2px solid #f9e097;outline:1px solid #845438;box-shadow:0 2px #ad8955;border-radius:50%;flex:none;width:52px;height:52px;display:block}
+#sheet .circleGroup{gap:8px;margin-bottom:10px}
+#sheet .circleGroup canvas{width:46px;height:46px}
+#sheet .circlePage small{color:var(--circle-hide);margin:3px 0 0;font-size:13px;font-weight:400;line-height:1.5}
+#sheet .circlePage h3{margin:15px 0 7px}
+#sheet .circlePage blockquote{margin:13px 0;padding:9px 13px;background:#fffbed;border-left:3px solid #d18952;color:#674129;border-radius:3px 9px 9px 3px}
+#sheet .circleGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(42%,147px),1fr));gap:10px}
+#phone #sheet .circlePerson{display:flex;flex-flow:column;align-items:center;justify-content:start;gap:4px;min-width:0;line-height:1.45;font-size:14px;color:var(--circle-ink);background:linear-gradient(145deg,#fffdf3,#f8eacb);border:1px solid #d0aa74;border-radius:12px;box-shadow:0 2px #b39257;padding:12px 5px 9px}
+#phone #sheet .circlePerson:nth-child(4n+2),#phone #sheet .circlePerson:nth-child(4n+3){background:linear-gradient(145deg,#fbfffa,#daefea);border-color:#87b9bb;box-shadow:0 2px #6c9c9f}
+#sheet .circlePerson canvas{margin-bottom:5px}
+#sheet .circlePerson small{margin:0}
+#sheet .circleLog{font-size:14px;padding:8px 0;border-bottom:1px dashed #beaa80;color:#31565a}
+#sheet .circleLog time{display:inline-block;font-size:12px;color:#795232;margin-right:9px;border-radius:8px;padding:2px 6px;background:#f9dfb5;vertical-align:middle;font-variant-numeric:tabular-nums}
+@media(max-width:360px){
+ #sheet .circleCard,#sheet .circleBand{padding:10px}
+ #sheet .circleFace canvas,#sheet .circlePerson canvas{width:45px;height:45px}
+ #sheet .circleGrid{gap:8px}
+ #phone #sheet .circleRow button{padding:8px}
+}
+#sheet .circlePage canvas{position:static;inset:auto;pointer-events:none;touch-action:pan-y;image-rendering:auto}
+#phone #sheet .circlePage nav button{border-radius:10px}

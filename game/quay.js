@@ -82,7 +82,7 @@ function pursePanel(){
  (ready?btn('letters/gift',g.paid?'亲手送去':'去杂货铺','major'):btn('letters','接点小事','major'))+(!g.paid?btn('letters/reset','换个目标'):'')+'</div>':
  '<b>下份礼物想送给谁？</b><p>我想给'+boardName(suggestion.who)+'挑一件'+wares[suggestion.item][0]+'。也听听你的主意。</p>'+
  '<div class="giftGrid">'+residentKeys.map(id=>btn('letters/pick/'+id,'<canvas data-actor="'+id+'"></canvas>'+boardName(id),'giftPick')).join('')+'</div>';
- openPanel('溟月的零钱包',mailNav('purse')+btn('wishlife','给自己的小心愿')+'<div class="postWallet"><small>跑腿攒下的贝壳币</small><b>'+b.pocket+' 枚</b><span>帮忙 '+(b.finished||0)+' 次　送礼 '+b.gifts+' 次</span></div>'+
+ openPanel('溟月的零钱包',mailNav('purse')+btn('wishlife','给自己的小心愿')+btn('pinshop','海星发卡')+'<div class="postWallet"><small>跑腿和当班攒下的贝壳币</small><b>'+b.pocket+' 枚</b><span>帮忙 '+(b.finished||0)+' 次　送礼 '+b.gifts+' 次</span></div>'+
  (b.unmatchedGift?'<p class="paper">有一份旧礼物的记录不完整，已另外保留。'+(Number.isSafeInteger(b.unmatchedGift.paid)&&b.unmatchedGift.paid>0?'原单已付 '+b.unmatchedGift.paid+' 枚，不会再次扣款。':'这份旧计划不会再扣款。')+'</p>':'')+
  '<article class="postCard">'+pick+'</article><div class="postCaption"><b>自己逛时挑礼物</b>'+btn('letters/free',b.free?'已开启':'已关闭',b.free?'major':'option')+'</div>'+
  '<small>开启后，溟月每天最多主动送一份。她只花自己的零钱，购买时占用商店库存。已选的目标优先。</small><h3>我的收支</h3>'+
@@ -121,6 +121,10 @@ function dayTimeline(value=''){
  const list=records({timeline:true,since:+a,until:shift(1),offset:page*12,limit:13,active:true});
  const rows=list.slice(0,12).map(r=>{
   let line=esc(r.body);
+  if(r.kind==='bay'){
+   const e=bayDecode(r);
+   line=e?'<details><summary>'+esc(e.title)+'</summary><p>'+esc(e.body)+'</p><small>'+(e.scope==='public'?'公开见闻':'私人记事')+'</small></details>':'这条见闻暂时读不到。'
+  }
   if(r.kind==='memory'&&r.body.startsWith('你说过「')){
    line='<details><summary>你让她记住的话</summary><p>'+line+'</p></details>'
   }

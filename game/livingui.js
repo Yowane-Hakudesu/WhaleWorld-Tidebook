@@ -7,8 +7,8 @@ function treasureIcon(id){
  return lifeTreasures.includes(id)?'<canvas class="lifeGood" width="152" height="152" data-lifegood="'+id+'" aria-label="'+wares[id][0]+'"></canvas>':''
 }
 function livingLink(){
- const t=personalTrip,pack=carryingWish(),caption=t?livingStops[t.target]:pack?'接着带回小屋':'家务 · 心愿物 · 海岛相册';
- return btn('living',livingFigure(pack?'carry':'wave')+'<span><b>她的生活</b><small>'+caption+'</small></span><i>›</i>','lifeLink')
+ const t=personalTrip,pack=carryingWish(),caption=t?(t.data.title||livingStops[t.target]):pack?'接着带回小屋':'家务 · 心愿物 · 海岛相册';
+ return btn('living',livingFigure(pack?'carry':'wave')+'<span><b>她的生活</b><small>'+esc(caption)+'</small></span><i>›</i>','lifeLink')
 }
 // Never leave a Continue / Cancel button tied to a trip that was abandoned
 // while a sheet stayed open. Preserve the player's place in a long sheet.
@@ -24,7 +24,7 @@ function livingPanel(){
  const address=map===home?'小屋里':locationName();
  const card=(ui,name,title,caption,cl)=>btn(ui,livingFigure(name)+'<span><b>'+title+'</b><small>'+esc(caption)+'</small></span><i>›</i>','lifeTile '+cl);
  const shelf=lifeTreasures.map(id=>'<span class="'+(S.ownWish.collection[id]?'placed':g?.item===id?'planned':'')+'">'+treasureIcon(id)+'</span>').join('');
- const active=t?'<div class="lifePause"><span><b>'+livingStops[t.target]+'</b> · '+(t.stage==='act'?'进度 '+Math.floor(100*t.progress/t.style.seconds)+'%':'在路上')+'</span>'+btn('close','继续','major')+btn('living/stop','先停下')+'</div>':'';
+ const active=t?'<div class="lifePause"><span><b>'+esc(t.data.title||livingStops[t.target])+'</b> · '+(t.stage==='act'?'进度 '+Math.floor(100*t.progress/t.style.seconds)+'%':'在路上')+'</span>'+btn('close','继续','major')+btn('living/stop','先停下')+'</div>':'';
  openPanel('她的生活',active+
   '<section class="livingTop"><span><small>'+esc(address)+' · '+esc(seaWeather())+'</small><b>'+(!g?'四份心愿，一张小桌':g.paid?'买好啦，带回家吧':'想攒钱买'+wares[g.item][0])+'</b></span><span class="lifeTrinkets">'+shelf+'</span></section>'+
   '<div class="lifeTiles">'+
@@ -32,7 +32,7 @@ function livingPanel(){
   card('wishlife',carryingWish()?'carry':ownCardsWaiting()?'offer':count===4?'arrange':'wish','给自己的小心愿',ownCardsWaiting()?'有 '+ownCardsWaiting()+' 张画签等你收下。'+ownWishSummary():ownWishSummary(),'lifeGoal')+
   card('photolife','camera','海岛相册',photoSummary(),'lifePhoto')+
   card('living/poses','relax','动作与表情',fabrics.length+' 套衣服 · 每套 '+livingScenes.length+' 个日常姿态','lifeLooks')+'</div>'+
-  '<div class="lifeFoot">'+btn('living/walk','沿途拾贝','major')+btn('letters','去跑腿')+btn('letters/purse','零钱包')+btn('book/pages','翻日记')+btn('isle/cloth','换衣服')+btn('chat/me','聊聊天')+'</div>'+
+  '<div class="lifeFoot">'+btn('porch','窗边与衣架')+btn('pinshop','海星发卡')+btn('ripples','潮汐心愿')+btn('living/walk','沿途拾贝','major')+btn('letters','去跑腿')+btn('letters/purse','零钱包')+btn('book/pages','翻日记')+btn('isle/cloth','换衣服')+btn('chat/me','聊聊天')+'</div>'+
   '<small>点地面就能接手。买好的东西会留在小心愿里，等你继续带回家。</small>','living')
 }
 let lifeBackScroll=0;

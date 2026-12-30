@@ -39,7 +39,7 @@ module.exports=file=>{
   mark:(id,star,hidden)=>!!mark.run(star,+!!hidden,id).changes,
   list(s){
    const q=JSON.parse(s),where=[],args=[];
-   for(const k of ['actor','kind'])if(q[k]){where.push(k+'=?');args.push(q[k])}
+   for(const k of ['actor','kind','uid'])if(q[k]){where.push(k+'=?');args.push(q[k])}
    if(q.active)where.push('hidden=0');
    if(q.timeline)where.push("kind NOT IN ('travelerDiary','postcard')");
    if(q.star)where.push('star>0');

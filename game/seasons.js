@@ -23,6 +23,7 @@ function islandEdition(){
 function reportIsland(kind,text){
  const items=islandEdition().items;
  if(!columns[kind]||items[0]?.text===text)return;
+ if(['song','music','wild','movein','date'].includes(kind))bayEvent({kind,place:map.id,title:columns[kind],body:short(text,100),scope:'public'});
  items.unshift({kind,text:short(text,100),at:clock()});items.length=Math.min(items.length,12)
 }
 function observeDay(kind,note){
@@ -60,7 +61,7 @@ function paintStamps(){
 }
 function islandPanelHome(){
  openPanel('鲸湾生活','<div class="dayIntro"><b>'+localDate(clock()).slice(5).replace('-',' 月 ')+' 日　'+weather+'</b><span>'+esc(dressName())+' · '+temperament()+'</span></div>'+ 
- boardLink()+'<div class="whaleTiles">'+islandMenu.map(([k,title,sub,art])=>btn('isle/'+k,stampArt(k==='cloth'?-dressIndex()-1:art)+'<b>'+title+'</b><small>'+sub+'</small>','islet')).join('')+'</div><div class="row">'+btn('song','一起听潮')+btn('trust','小约定')+btn('tasks','委托')+'</div>','island');paintStamps()
+ pierLink()+boardLink()+'<div class="whaleTiles">'+islandMenu.map(([k,title,sub,art])=>btn('isle/'+k,stampArt(k==='cloth'?-dressIndex()-1:art)+'<b>'+title+'</b><small>'+sub+'</small>','islet')).join('')+'</div><div class="row">'+btn('song','一起听潮')+btn('trust','小约定')+btn('tasks','委托')+'</div>','island');paintStamps()
 }
 function showGrowth(){
  const a=S.isle;
@@ -71,7 +72,7 @@ function showGrowth(){
 function readPress(page=0){
  islandEdition();const list=S.isle.papers,p=list[page]||list[0];
  const items=p.items;
- openPanel('鲸湾小报','<section class="news"><div>潮 汐 手 账　 /　'+p.date+'</div><h2>鲸 湾 小 报</h2><div>开刊天气 · '+p.weather+'　｜　'+p.event.split(' · ')[0]+'</div>'+
+ openPanel('鲸湾小报',btn('gazette','看鲸湾日报和原始记录','major')+'<section class="news"><div>潮 汐 手 账　 /　'+p.date+'</div><h2>鲸 湾 小 报</h2><div>开刊天气 · '+p.weather+'　｜　'+p.event.split(' · ')[0]+'</div>'+
  pressExtra(p)+(items.length?items.map(e=>'<article><b>'+columns[e.kind]+'　'+when(e.at)+'</b><p>'+esc(e.text)+'</p></article>').join(''):'<p>今日还没有来稿。去探访新邻居、观察动物或与街坊合奏，回来就能看到动态。</p>')+
  '</section>'+btn('letters/day/'+p.date,'在我的时光轴回看这一天')+'<div class="row">'+list.map((s,i)=>btn('isle/press/'+i,i?s.date.slice(5):'今天',s===p?'major':'option')).join('')+'</div><small>保留最近七个有记录的日子。私人对话和梦境不会刊登。</small>'+backIsle(),'press')
 }

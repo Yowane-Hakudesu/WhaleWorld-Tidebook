@@ -8,6 +8,7 @@ function bedPose(r=resting){
  if(r?.o.id!=='bed')return '';
  const t=now-r.at,left=r.duration-t;
  if(t<420||left<300)return '';
+ const waking=pierMods.porch.stir(r);if(waking)return waking;
  if(t<1100||left<790)return 'sit';
  if(left<1260||t<1940)return 'awake';
  if(t<2500||now-(r.turned??-5000)<135)return 'back';
@@ -23,6 +24,7 @@ function bedFrame(pose){
 }
 function paintBedPose(c,pose,x,y,h,portrait=false){
  if(!pose||prefs.model!=='hd')return false;
+ if(pose==='startle'||pose==='drink')return livingSprite(c,pose,dressIndex(),x,y,h,hero.face==='right');
  const [img,sx,sy,size]=bedFrame(pose);
  if(!img.naturalWidth)return false;
  const side=pose==='left'||pose==='right';
@@ -43,13 +45,17 @@ function beginRest(id){
  if(bed&&auto&&bedtime)startSleep(bedtime);
  if(bed&&auto&&S.slumber){resting.duration=S.slumber.until-clock()+1200;resting.scheduled=true}
  poseEnd=0;action='';petEffect=null;hero.face='front';$('hint').hidden=true;
+ if(!bed&&!bath&&prefs.model==='hd')livingLoad('kickleft');
  if(bed||bath){
-  $('restBar').innerHTML=(bed?btn('turn','翻身')+btn('isle/dream','入梦'):'')+btn('rise',bed?(resting.scheduled?'叫醒她':'起床'):'出浴');
+  const more=resting.scheduled&&S.slumber?.kind==='夜眠'&&!S.slumber.extra?btn('porch/snooze','再睡五分'):'';
+  $('restBar').innerHTML=(bed?btn('turn','翻身')+btn('isle/dream','入梦')+more:'')+btn('rise',bed?(resting.scheduled?'叫醒她':'起床'):'出浴');
   $('restBar').hidden=false
  }
 }
 function restName(){
  const r=resting,t=now-r.at;
+ const stir=pierMods.porch.stir(r);
+ if(stir)return stir==='drink'?'夜里喝水':'雷声惊醒';
  if(r.o.id==='bed')return t<1400?'爬上小床':t<2900?'拉好被子':t>r.duration-1200?'揉揉眼睛':r.scheduled&&S.slumber?S.slumber.kind+' '+timeLabel(S.slumber.until)+'起':sleeps[r.side];
  if(r.o.id==='bath')return t<1500?'慢慢入水':t>r.duration-1500?'出浴':'泡温泉';
  return '坐着歇脚'
@@ -71,7 +77,8 @@ function restTick(){
    if(S.book.date===localDate(clock()))curateDiary()
   }
   r.duration=t+Math.max(0,S.slumber.until-clock())+1200;
-  if(clock()>=S.slumber.until){r.wakeCause=S.slumber.kind==='夜眠'?'morning':'nap';finishSleep(true);r.scheduled=false;save()}
+  pierMods.porch.bedside(r);
+  if(clock()>=S.slumber.until){r.wakeCause=pierMods.porch.sleptIn()?'late':S.slumber.kind==='夜眠'?'morning':'nap';finishSleep(true);r.scheduled=false;save()}
  }
  if(bed&&!r.scheduled&&sheet.dataset.open==='dream')r.duration=Math.max(r.duration,t+3100);
  if(t>=r.duration){endRest();if(bed)livingWake(r.wakeCause||'rest');return}
@@ -131,13 +138,16 @@ function drawCot(o,x,y){
   const u=ease((t-1270)/1510)*ease((leave-480)/660);
   // Let the folded hands and chin clear the hem even at peak inhalation.
   top=y-10-Math.round((hd?16:13)*u+(phase>3100?Math.sin(now/620):0));
+  const stirring=pose==='startle'||pose==='drink';
+  if(stirring)top=y-14;
   if(hd ? pose&&pose!=='sit' : phase>=1100){
    const roll=clamp((now-(r.turned??-5000))/480,0,1);
    const side=hd ? (pose==='left'?1:pose==='right'?2:0) : (t<2500||roll<.28?0:r.side);
    const offset=side===1?-2:side===2?2:0;
    const bottom=y-(hd?6:4)+Math.round(5*(1-ease(((hd?t:phase)-1100)/320))-Math.sin(Math.PI*roll)*2);
-   if(!paintBedPose(ctx,pose,x+offset,bottom,51))restSprite(side?2:1,x+offset,bottom,51,side===2);
-   if(t>3250&&leave>1260){
+   if(stirring&&!hd)pixelLiving(x,bottom,'front',pose);
+   else if(!paintBedPose(ctx,pose,x+offset,bottom,51))restSprite(side?2:1,x+offset,bottom,51,side===2);
+   if(!stirring&&t>3250&&leave>1260){
     for(let j=0;j<2;j++){
      const a=(t/2300+j*.5)%1,xx=x+16+Math.round(6*a),yy=y-50-Math.round(13*a);
      ctx.save();ctx.globalAlpha=1-a;for(let i=0;i<2;i++){p(xx,yy+i*4,5,1,navy);p(xx+1,yy+i*4-1,4,1,white)}
@@ -201,6 +211,8 @@ function drawOnsen(o,x,y){
 function sitBench(x,y){
  const r=resting,a=ease(Math.min(now-r.at,r.duration-(now-r.at))/520);
  if(a<1){actor(x,y+15-a*13-Math.sin(Math.PI*a)*4,'me','front');return}
- if(prefs.model==='hd')drawFrame(ctx,{key:'mingyue',n:15,h:37,lift:0},x,y+3);
- else restSprite(0,x,y+2,34)
+ const name=Math.floor((now-r.at)/425)%2?'kickleft':'kickright';
+ if(prefs.model==='hd'&&livingSprite(ctx,name,dressIndex(),x,y+3,34))return;
+ if(prefs.model==='hd')restSprite(0,x,y+2,34);
+ else pixelLiving(x,y+1,'front',name)
 }

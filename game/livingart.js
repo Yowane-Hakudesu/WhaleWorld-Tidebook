@@ -9,7 +9,10 @@ const livingBooks=[
  ['bagwalk','bagstep bagfront bagaway bagrest','收步 迎面走 向远处走 背影'],
  ['bagturn','bagstill bagother bagforward bagbehind','提袋站立 侧面换步 迎面换步 背面换步'],
  ['moonrise','pillow bedhair drink startle','抱枕头 睡乱了 喝水 捂耳朵'],
- ['seagifts','offer blush inspect seashell','送画签 害羞 凑近看 拾贝壳']
+ ['seagifts','offer blush inspect seashell','送画签 害羞 凑近看 拾贝壳'],
+ ['cabinsit','kickleft kickright tilt shake','晃左脚 晃右脚 歪头 甩雨水'],
+ ['porch','curtain hanger palms alarm','拉窗帘 整理雨衣 接雨滴 睡过头'],
+ ['starcase','unpin mirror pinfit pinshy','打开星盒 照镜子 试戴发卡 抿嘴笑']
 ];
 const livingScenes=livingBooks.flatMap(([key,names,labels])=>names.split(' ').map((name,i)=>({name,i,key,label:labels.split(' ')[i]})));
 const livingIndex=Object.fromEntries(livingScenes.map(row=>[row.name,row]));
@@ -117,7 +120,8 @@ function paintLivingActor(x,y,face){
  if(livingLoad(name)!=='ready'){pixelLiving(x,y,face,name);return true}
  const bounce=walking?Math.sin(hero.step*Math.PI)*.55:Math.sin(now/465)*.32;
  oval(x,y,10,2,'#17345240');
- return livingSprite(ctx,name,dressIndex(),x,y+.4-bounce,40,name==='wipe'||walking&&face==='right')
+ const turn=name==='palms'?face==='left':name==='wipe'||walking&&face==='right';
+ return livingSprite(ctx,name,dressIndex(),x,y+.4-bounce,40,turn)
 }
 // Small pixel props stay below the eyes. Carry poses follow the existing
 // four-direction stride, including its diagonal heading cache.
@@ -130,6 +134,32 @@ function pixelLiving(x,y,face,name){
   if(face==='right')ctx.scale(-1,1);
   ctx.translate(-10,-12+Math.sin(hero.step*Math.PI)*1.2);
   frame(-3,-2,6,6,cream,brown);frame(-5,1,10,9,'#e7b273',brown);patch(0,5,'#3288ad')
+ }else if(['unpin','mirror','pinfit','pinshy'].includes(name)){
+  if(name==='unpin'){
+   frame(-8,-20,16,7,'#a84e50',brown);frame(-9,-13,18,8,'#e98576',brown);p(-6,-12,12,4,cream)
+  }else if(name==='mirror'){
+   p(-13,-21,3,12,brown);oval(-12,-22+beat,6,7,ochre);oval(-12,-22+beat,5,6,'#9fdef1');patch(-14,-24+beat,white)
+  }else if(name==='pinfit')frame(8,-29+beat,4,12,'#ffddc1',brown);
+  else{p(-7,-18,5,5,'#ffe3c9');p(2,-18,5,5,'#ffe3c9')}
+  const a=name==='unpin'?0:8,b=name==='unpin'?-11:-32;
+  p(a-3,b-1,7,2,ochre);p(a-1,b-3,3,5,'#ffd555');p(a-2,b+1,2,2,ochre);p(a+1,b+1,2,2,ochre);p(a-1,b-1,2,2,cream)
+ }else if(name==='palms'){
+  p(6,-18,8,4,'#ffe2c4');p(12,-20,3,3,'#ffe2c4');
+  for(const d of [0,1]){const y=Math.round(-28+(now/70+d*5)%10);p(10+d*3,y,2,2,blue);patch(10+d*3,y-1,white)}
+ }else if(name==='alarm'){
+  oval(6,-12,7,7,'#bd3d36');oval(6,-12,5,5,cream);
+  p(6,-16,1,5,navy);p(4,-12,3,1,navy);oval(1,-18,3,2,ochre);oval(11,-18,3,2,ochre)
+ }else if(name==='curtain'){
+  p(11,-40,1,27,cream);oval(11,-14,2,3,'#3baca8');p(7,-21+beat,6,4,'#ffd0b6')
+ }else if(name==='hanger'){
+  if(dressIndex()===1){p(-10,-29,4,4,'#ffd0b6');p(6,-29,4,4,'#ffd0b6')}
+  else{p(11,-22,1,5,brown);p(9,-22,3,1,brown);frame(5,-17,13,4,ochre,brown);frame(7,-14,9,8,'#ffcc4b',brown);patch(10,-12,'#35788d')}
+ }else if(name==='kickleft'||name==='kickright'){
+  const left=name==='kickleft';frame(-6,left?-6:-4,5,4,navy,brown);frame(1,left?-4:-6,5,4,navy,brown)
+ }else if(name==='shake'){
+  for(let k=-1;k<=1;k+=2)for(const d of [0,1,2])patch((15+2*d+beat)*k,-15-7*d+beat*2,'#94e8fc')
+ }else if(name==='tilt'){
+  p(4,-19,3,5,'#ffdfb9');patch(15,-35+beat,ochre)
  }else if(name==='fold'){
   frame(-9,-14,18,9,white,navy);p(-7,-11,14,2,'#5fbdcb');patch(4,-9,ochre)
  }else if(name==='wipe'){

@@ -95,6 +95,7 @@ function startTrip(id,rush=false){
  if(!auto||healthState()||!places[id]||id==='bed'&&S.wakeGrace>clock())return;
  previous=id;
  if(!rush&&prefs.shellWalk&&coastalWalk(id,true))return;
+ if(!rush&&pierMods.ripples?.detour?.(id))return;
  const o=places[id],dx=o.gx-hero.x,dy=o.gy-hero.y;
  if(rush&&map.id===o.map&&Math.hypot(dx,dy)>2.5&&S.hp>20){
   rushGoal=id;sprint(o.gx,o.gy,true);return

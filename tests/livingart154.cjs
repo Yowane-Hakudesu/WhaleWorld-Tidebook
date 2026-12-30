@@ -117,13 +117,13 @@ if(out)fs.mkdirSync(out,{recursive:true});
    now=time;
    return all
   });
-  assert.equal(stats.length,144);
+  assert.equal(stats.length,192);
   for(const x of stats){
    assert(x.low>=.14&&x.high<.49,'bad root '+x.name);
    assert(Math.min(...x.mins)>.98,'covered tip '+x.name);
    assert(x.left<.61&&x.right<.78&&x.bottom<.03,'out of bounds '+x.name)
   }
-  console.log('PASS 144 full fins, 9 angles, 5 attachment checks. Minimum lobe visibility',Math.min(...stats.flatMap(x=>x.mins)));
+  console.log('PASS 192 full fins, 9 angles, 5 attachment checks. Minimum lobe visibility',Math.min(...stats.flatMap(x=>x.mins)));
   await page.evaluate(async()=>{
    let imageCalls=[],tails=0;const original=CanvasRenderingContext2D.prototype.drawImage;
    const base=document.createElement('canvas'),c=base.getContext('2d');base.width=400;base.height=300;

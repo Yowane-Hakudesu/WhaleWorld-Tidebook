@@ -1,0 +1,50 @@
+#sheet .ripple{--rr-ink:#204c65;--rr-warm:#755337;--rr-edge:#e3bd82;color:var(--rr-ink);line-height:1.56;font-size:14px;margin:9px 0 4px;overflow-wrap:anywhere}
+#sheet .ripple :where(nav,footer,.rippleRow,.rippleModes,.rippleSpots,.rippleFoods,.rippleSamples){display:grid;gap:8px;margin:10px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet .ripple nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 13px}
+#sheet .ripple footer{margin:17px 0 8px}
+#sheet .ripple .rippleModes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sheet .ripple .rippleRow{display:flex;align-items:stretch;flex-wrap:wrap}
+#sheet .ripple .rippleRow button{flex:1 1 auto}
+#sheet .ripple button{text-align:center;font-size:14px;line-height:1.4;padding:9px 10px;min-width:0;min-height:42px;margin:0;white-space:normal}
+#sheet .ripple :is(nav,.rippleModes) button{padding:7px 2px}
+#sheet .ripple b{display:block;font-size:15px;line-height:1.5}
+#sheet .ripple small,#sheet .ripple time{display:block;font-size:13px;line-height:1.55;margin:2px 0 0;color:#4b6869;font-weight:400}
+#sheet .ripple time{font-size:12px;color:var(--rr-warm);font-variant-numeric:tabular-nums}
+#sheet .ripple canvas{touch-action:pan-y;inset:auto;position:static;display:block;pointer-events:none;image-rendering:auto}
+#sheet .rippleCard,#sheet .rippleSamples article,#sheet .ripple .rippleFood{padding:11px 12px;margin:11px 0;border:1px solid var(--rr-edge);border-radius:15px;background:linear-gradient(154deg,#fffef4 20%,#f9e6c4);box-shadow:inset 0 1px 0 #fff,0 2px 0 #c7944b57;color:var(--rr-warm)}
+#sheet .rippleCard .rippleRow{margin:10px 0 0}
+#sheet .ripple .rippleDeep{border-color:#1b5068;background:linear-gradient(150deg,#183e5d,#206b78);box-shadow:inset 0 1px #98b6b5,0 3px #cc995b;color:#ffe2a4}
+#sheet .rippleDeep .rippleArt{background-color:#fff3d2;box-shadow:0 0 0 1px #fef4d3}
+#sheet .ripple .rippleDeep small{color:#e3f6ee}
+#sheet .ripple :is(.rippleLead,.rippleGoal,.rippleFood){display:flex;align-items:center;gap:10px;min-width:0}
+#sheet .rippleGoal{justify-content:space-between}
+#sheet .rippleGoal button{flex:none}
+#sheet .ripple :is(.rippleArt,.goodsPic,canvas[data-actor]){width:60px;height:60px;flex:none}
+#sheet .ripple canvas[data-actor]{border-radius:50%;background:#7bc4c8;border:2px solid #f1cc83;outline:1px solid #795949}
+#sheet .ripple .livingFigure{width:78px;height:auto;aspect-ratio:240/182;flex:none}
+#sheet .rippleArt{border-radius:18%;display:inline-block;background:url(swatches.png) 0 0/300% 300% no-repeat}
+#sheet .ripple .rippleSamples,#sheet .ripple .rippleFoods{grid-template-columns:repeat(auto-fit,minmax(min(43%,145px),1fr));gap:10px}
+#sheet .rippleSamples article{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;padding:10px 6px}
+#sheet .rippleSamples .rippleArt{width:84px;height:84px;display:block;margin:0 auto}
+#sheet .rippleSamples article:not(.rippleMissing){background:linear-gradient(155deg,#fffdeb,#ffe4b5)}
+#sheet .rippleSamples .rippleMissing{border:1px dashed #6eacb3;color:#23536b;background:linear-gradient(155deg,#f5fffa,#d5eae8);box-shadow:0 2px #94b8b955}
+#sheet .rippleMissing .rippleArt{filter:grayscale(.95) opacity(.63)}
+#sheet .ripple .rippleMissing button{padding:7px 15px;margin-top:8px}
+#sheet .ripple .rippleFood{gap:7px;padding:10px 8px;margin:0;text-align:left}
+#sheet .ripple .rippleFood .goodsPic{width:40px;height:40px}
+#sheet .ripple .rippleAlert,#sheet .ripple .rippleNote{margin:11px 0;font-size:14px;line-height:1.6;padding:7px 10px;color:var(--rr-ink);border-left:3px solid #5aabb2;background:#e4f4ed;border-radius:2px 9px 9px 2px}
+#sheet .ripple .rippleAlert{background:#ffedce;color:#734329;border-color:#dc8749}
+#sheet .rippleProof{margin:0 auto 12px;max-width:332px;box-shadow:0 3px 6px #5436214d;padding:6px;background:#fff;border:1px solid #d1b981;border-radius:5px}
+#sheet #rippleLens{width:100%;height:auto;aspect-ratio:4/3;border-radius:3px}
+#sheet .ripple h3{font-size:16px;margin:13px 0 0}
+@media(max-width:374px){
+ #sheet .ripple button{font-size:13px;padding:9px 7px}
+ #sheet .ripple :is(.rippleLead,.rippleGoal,.rippleFood){gap:6px}
+ #sheet .rippleCard{padding:10px}
+ #sheet .rippleGoal .rippleArt{width:44px;height:44px}
+ #sheet .ripple .livingFigure{width:66px}
+ #sheet .ripple .rippleFood .goodsPic{width:34px;height:34px}
+ #sheet .ripple .rippleFood{gap:5px;padding:10px 5px}
+ #sheet .ripple b{font-size:14px}
+ #sheet .ripple small{font-size:12px}
+}

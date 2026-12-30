@@ -14,7 +14,7 @@ function lanternRules(page){
  const a=S.isle;
  openPanel('旅人心愿','<article class="nightSky"><small>星灯旅舍　·　生活约定</small><b>让她们自己做些决定</b><p>花费从各自的积蓄扣除。送礼和购物合计每天最多自己发起一次，优先送礼。关闭后，已出发的旅人会办完这趟事。</p></article>'+
  Object.entries(choiceFlags).map(([k,[title,note]])=>'<div class="innSetting"><div><b>'+title+'</b><small>'+note+'</small></div>'+btn('lantern/toggle/'+page+'-'+k,a[k]?'已开启':'已关闭',a[k]?'major':'option')+'</div>').join('')+
- '<p class="paper">自动消费安排在 7 至 22 点，优先照顾工作和试工。随时可以在她的「生活」里单独安排。搬家和远行由你决定。</p>'+btn('isle/folk/'+page,'回旅舍名册'),'lanternRules')
+ '<p class="paper">自动消费安排在 7 至 22 点，优先照顾工作和试工。随时可以在她的「生活」里单独安排。自选远行和短租可到「旅居手册」单独安排。</p>'+btn('isle/folk/'+page,'回旅舍名册'),'lanternRules')
 }
 function lanternStrip(v){
  return '<nav class="lanternStrip">'+lanternModes.map(([cmd,title])=>btn('lantern/'+cmd+'/'+v.id,title,cmd==='life'?'major':'option')).join('')+'</nav>'
@@ -36,7 +36,7 @@ function jobMessage(v){
  const q=v.outing;
  if(!q)return '';
  const cancelable=!q.paid&&q.kind!=='return';
- const detail=q.kind==='journal'?'回到住处，安静写 '+writingSeconds+' 秒，今天的这一页就会留在日记里。':
+ const detail=q.kind==='lease'||q.rent?pierMods.leases.detail(v):q.kind==='journal'?'回到住处，安静写 '+writingSeconds+' 秒，今天的这一页就会留在日记里。':
  q.kind==='bloom'?'走到潮汐集市，包花满 '+bloomSeconds+' 秒可挣 '+bloomReward+' 枚。':
  q.kind==='thanks'?q.paid?'海莓蛋糕已经买好，正由她亲手送到溟月身边。':'到海盐烘焙坊后，最多花自己的 '+q.quote+' 枚。':
  q.kind==='shop'?q.paid?'已经花了 '+q.paid+' 枚，带回去就能在房间里看到。':'到杂货铺后再确认价格和余量。':
@@ -57,7 +57,7 @@ function lanternPage(v){
  const help=lanternRow('沿路照应',w?w.umbrella?'有空房了，去接'+travelName(w.id)+'到旅舍安顿。':w.aidFrom?'去给'+travelName(w.id)+'送伞，有空房就陪她回来。':'给'+travelName(w.id)+'送面包和伞，有空房就带她回来。':canMeet?'给旧码头捎个口信，请一位旅人来镇上歇脚。每天一次。':'街上暂时没有需要带路的旅人。',w?btn('lantern/aid/'+id+'-'+w.id,'去帮忙'):canMeet?btn('lantern/call/'+id,'邀来镇上'):btn('travel','看名册'));
  const earn=lanternRow('花摊帮工','集市全天接单 · 每单 '+bloomSeconds+' 秒，挣 '+bloomReward+' 枚。今天做了 '+b+' / 2 单。',b>=2?'<small>明天再来</small>':activeBloom()?'<small>有人帮忙</small>':btn('lantern/bloom/'+id,'去包花','major'));
  const links='<div class="lanternLinks">'+btn('lantern/market/'+id,'<b>逛杂货铺</b><small>新衣与小物</small>')+btn('lantern/move/'+id,'<b>去看房</b><small>'+homeFee+' 枚安家费</small>')+'</div>';
- pocketOpen(v,'旅人的生活',lanternHead(v)+jobMessage(v)+(!busy?earn+gift+help:'')+links+
+ pocketOpen(v,'旅人的生活',lanternHead(v)+jobMessage(v)+(!busy?earn+gift+help:'')+links+(pierMods.leases?.link?.(v)||'')+
  '<p class="pocketFine">工资和帮工收入都存进她自己的口袋。'+(busy?'这一趟结束后，就能安排别的事。':'到场才能完成，离开游戏时会替她记住走到哪儿了。')+'</p>'+
  '<div class="innActions">'+btn('homebook/view/'+id,'安家手账')+btn('lantern/rules/'+Math.max(0,Math.floor(v.bed/6)),'旅人心愿')+'</div>')
 }
@@ -87,6 +87,7 @@ function lookCanvas(look,pose){
  return '<canvas data-look="'+look+'" data-gesture="'+pose+'" width="192" height="152" aria-label="'+lookTitle(look)+' · '+gestureName(look,pose)+'"></canvas>'
 }
 function gestureName(look,n){
+ if(look>=16)return guestPoses[n];
  const job=look===14?'看船票':look===15?'包花束':openings[look-4]?.[1],done=look===14?'提行李':look===15?'送花':craftNames[look-4];
  return look>=4&&n===2?job:look>=4&&n===3?done:guestPoses[n]
 }
@@ -133,12 +134,12 @@ function paintCloset(){
  for(const el of sheet.querySelectorAll('[data-treasure]'))shelfMini(el.getContext('2d'),16,25,+el.dataset.treasure)
 }
 function guestCloset(v,chosen=activeLook(v)){
- const id=v.id,look=Number.isInteger(chosen)&&chosen>=0&&chosen<16?chosen:activeLook(v),own=ownedCoat(v,look),daily=guestCoat(v);
- const actions=look>3?(look===14?'远行时':look===15?'花摊帮工时':maps[openings[look-4][0]].name+'上工时')+'会自动换上。':own?(daily===look?'正在使用的日常衣服':btn('lantern/wear/'+id+'-'+look,'换上这件','major')):look===1||look===0?'这是另一位旅人来时带的衣服。':btn('lantern/market/'+id,'去杂货铺看看');
- const chip=n=>btn('lantern/closet/'+id+'-'+n,n===14?'远行':n===15?'花摊':n>=4?['烘焙','邮局','茶屋','渔场','工坊','杂货','磨坊','牧场','展馆','温泉'][n-4]:['水手','橘贝','麦田','山茶'][n],look===n?'picked':'option');
+ const id=v.id,look=Number.isInteger(chosen)&&chosen>=0&&chosen<18?chosen:activeLook(v),own=ownedCoat(v,look),daily=guestCoat(v);
+ const actions=look>=16?(look===(v.look===1?17:16)?'海风节时穿，也可以到安家手账改为闲时穿。':'另一位旅人的海风节衣装。'):look>3?(look===14?'远行时':look===15?'花摊帮工时':maps[openings[look-4][0]].name+'上工时')+'会自动换上。':own?(daily===look?'正在使用的日常衣服':btn('lantern/wear/'+id+'-'+look,'换上这件','major')):look===1||look===0?'这是另一位旅人来时带的衣服。':btn('lantern/market/'+id,'去杂货铺看看');
+ const chip=n=>btn('lantern/closet/'+id+'-'+n,n===16?'潮花':n===17?'橘花':n===14?'远行':n===15?'花摊':n>=4?['烘焙','邮局','茶屋','渔场','工坊','杂货','磨坊','牧场','展馆','温泉'][n-4]:['水手','橘贝','麦田','山茶'][n],look===n?'picked':'option');
  const poses=Array.from({length:look<4?24:16},(_,n)=>'<figure>'+lookCanvas(look,n)+'<figcaption>'+gestureName(look,n)+'</figcaption><button type="button" class="expandGesture" aria-label="放大查看'+gestureName(look,n)+'" data-ui="lantern/pose/'+id+'-'+look+'-'+n+'"></button></figure>').join('');
- pocketOpen(v,'衣橱和动作册','<div class="closetTabs">'+Array.from({length:16},(_,n)=>chip(n)).join('')+'</div><div class="closetChoice"><b>'+lookTitle(look)+'</b><span>'+actions+'</span></div>'+
- '<div class="gestureGrid">'+poses+'</div><p class="pocketFine">她的日常装扮是'+lookTitle(daily)+'。制服和旅行装会随行程更换，忙完就换回日常装。</p>','closet',look)
+ pocketOpen(v,'衣橱和动作册','<div class="closetTabs">'+Array.from({length:18},(_,n)=>chip(n)).join('')+'</div><div class="closetChoice"><b>'+lookTitle(look)+'</b><span>'+actions+'</span></div>'+
+ '<div class="gestureGrid">'+poses+'</div><p class="pocketFine">她的日常装扮是'+lookTitle(daily)+'。制服、浴衣和旅行装会随行程更换，忙完就换回日常装。</p>','closet',look)
 }
 function guestDiary(v,page=0,star=0){
  const n=Math.max(0,Math.trunc(page)||0),spec={kind:'travelerDiary',actor:visitorId(v),limit:7,offset:n*6,star:!!star};
@@ -265,7 +266,7 @@ function lanternAction(k,t=''){
 let closetPreviewAt=0;
 function previewGesture(v,look,pose){
  const count=look<4?24:16;
- if(!Number.isInteger(look)||look<0||look>15||!Number.isInteger(pose)||pose<0||pose>=count)return guestCloset(v);
+ if(!Number.isInteger(look)||look<0||look>17||!Number.isInteger(pose)||pose<0||pose>=count)return guestCloset(v);
  retryPose(look,pose);
  const action='lantern/pose/'+v.id+'-'+look+'-';
  const pager=btn(action+(pose+count-1)%count,'‹ 上一张')+btn('lantern/turn/'+v.id,'转个身')+btn(action+(pose+1)%count,'下一张 ›');
@@ -278,7 +279,7 @@ function paintPreview(force=false){
  const el=$('gesturePreview');if(!el)return;
  closetPreviewAt=now+40;
  const pose=+el.dataset.slot,look=+el.dataset.design;
- const walking=[1,8,9,17,21].includes(pose)||pose===2&&look<4;
+ const walking=[1,8,9,17,21].includes(pose)||pose===2&&(look<4||look>=16);
  const breath=walking?Math.abs(Math.sin(now/152))*9:pose===13?Math.sin(now/390)*4:pose===4?Math.sin(now/250)*6:0;
  paintGesture(el,look,pose,el.dataset.flip?239:201,(pose===15?289:328)-breath,pose===15?190:pose===13?228:300,!!el.dataset.flip)
 }

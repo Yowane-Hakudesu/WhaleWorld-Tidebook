@@ -21,7 +21,7 @@ function settings(){
  groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify',window.whalePC?'后台陪伴 · 最小化到托盘':'通知栏陪伴')+(window.whalePC?toggle('pcQuiet','接收桌面通知',!prefs.pcQuiet)+'<small>开启后台陪伴后，最小化仍会过日子。来访、奇景、心事和求助可在 Windows 提醒。后台不发起 AI 请求，点 × 退出。</small>':''))+
  groupBox('画面与声音',group('zoom',[[1,'标准'],[1.35,'近看'],[.76,'远眺']])+toggle('bubbles','对话气泡')+toggle('marks','地图名称')+toggle('night','跟随昼夜')+toggle('sound','互动音效'))+
  groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion',window.whalePC?'大幅摇动窗口':'摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
- '<small class="edition">Whale World　1.5.4 正式版 · 10513<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
+ '<small class="edition">Whale World　1.6.0 正式版 · 10801<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
  for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent)
 }
 function help(){
@@ -30,7 +30,8 @@ function help(){
  ['🫧 和她相处','轻点溟月摸摸头，长按抱起。点居民聊天，点「往期聊天」找原话。'],
  ['🐚 自己逛','交给溟月决定。她睡着时可以继续睡，点地面接手。'],
  ['🧺 随身物品','点贝壳币打开背包。选物品就能拿在手上或使用。'],
- ['📷 她的生活','点头像或「委托」，进入「她的生活」。在小屋收拾、用跑腿零钱挑心愿物，或给溟月拍一张海岛相片。'],
+ ['📷 她的生活','点头像或「委托」，进入「她的生活」。在小屋收拾、用自己的零钱挑心愿物，或给溟月拍一张海岛相片。'],
+ ['📰 小镇手账','点「委托」进入「小镇手账」。先看鲸湾日报，去商街打工、摆摊或与街坊一起建设。溟月每班能给自己留 3 枚零钱。'],
  ['⛵ 小镇生活','在「委托」里收容旅人、布置小屋、看日记。茶屋和牧舍能赚贝壳币。'],
  ['🛟 照顾她','深水和重伤离线也计时。长按捞上岸，点状态栏喂食或包扎。生命 ≤10 时请在 5 分钟内救治。']
  ];
@@ -42,14 +43,14 @@ function journal(){
  notes.map(e=>'<article class="dayCard"><small>'+travelTime(e.stamp)+'</small>'+esc(e.body)+'</article>').join('')+'<small>手动写心事和日记会将当天部分经历和重点对话发给已配置的服务，按手动请求计费。</small>','notes')
 }
 function market(){
- openPanel('潮汐集市 · '+cash+' 枚',goBtn('shop','前往海风杂货铺')+'<p class="paper">小镇随时收货。横跨栈桥去星屿鱼市，能卖出更好的价钱。</p><div class="row">'+btn('trade','卖全部鱼和珍珠 ＋'+(S.fish*22+S.pearl*31))+btn('berries','出售海莓 ＋'+S.berry*8)+'</div><h3>永久工具</h3><div class="row">'+[['rod','钓竿 · 轻松收线',85],['basket','果篮 · 双倍海莓',115],['pass','海鸥站不限次',160]].map(([id,n,c])=>btn('buy/'+id+'/'+c,itemImage(id)+n+(S.tools[id]?'　✓':'　'+c+' 枚'))).join('')+'</div><small id="tradeInfo">点击工具直接购买</small>','market')
+ openPanel('潮汐集市 · '+cash+' 枚',btn('shops/stall','广场摆摊')+goBtn('shop','前往海风杂货铺')+'<p class="paper">小镇随时收货。横跨栈桥去星屿鱼市，能卖出更好的价钱。</p><div class="row">'+btn('trade','卖全部鱼和珍珠 ＋'+(S.fish*22+S.pearl*31))+btn('berries','出售海莓 ＋'+S.berry*8)+'</div><h3>永久工具</h3><div class="row">'+[['rod','钓竿 · 轻松收线',85],['basket','果篮 · 双倍海莓',115],['pass','海鸥站不限次',160]].map(([id,n,c])=>btn('buy/'+id+'/'+c,itemImage(id)+n+(S.tools[id]?'　✓':'　'+c+' 枚'))).join('')+'</div><small id="tradeInfo">点击工具直接购买</small>','market')
 }
 function tasks(){
  daily();const offers=missions.map((q,i)=>{
   const done=paid(q),p=progress(q),ready=p===q[2],to=nextTask(q[1]);
   return '<div class="quest"><div><b>'+q[0]+'　'+p+'/'+q[2]+'</b><small>'+q[3]+' 枚 · '+q[5]+'</small></div>'+(done?'已领取':ready?btn('claim/'+i,'领奖','major'):goBtn(to,'去'+places[to].label))+'</div>'
  });
- openPanel('委托与活动',livingLink()+isleBanner()+innLink()+boardLink()+'<div class="row">'+btn('song','一起听潮','major')+btn('trust','信任与约定')+btn('bag',cash+' 枚 · 背包')+btn('notes','账本')+btn('days','小镇日历')+btn('book/wish','潮汐手账')+btn('travel','海岸旅人')+'</div><strong class="gold">'+events[eventNow()]+'</strong><small>每半小时轮换，各区海鸥站可直达。'+(S.mail?'包裹要交给'+people[S.mail][0]:'')+'</small>'+(S.mail?goBtn(S.mail,'去送件'):'')+'<h3>今日委托</h3>'+offers.slice(7).join('')+'<h3>小镇心愿</h3>'+offers.slice(0,7).join('')+'<h3>常去的地方</h3><div class="row">'+['serve','feed','spot','sell','millwork','bake','craft','mail','stew','dig','stall'].map(k=>goBtn(k)).join('')+'</div>','tasks')
+ openPanel('委托与活动',pierLink()+livingLink()+isleBanner()+innLink()+boardLink()+'<div class="row">'+btn('song','一起听潮','major')+btn('trust','信任与约定')+btn('bag',cash+' 枚 · 背包')+btn('notes','账本')+btn('days','小镇日历')+btn('book/wish','潮汐手账')+btn('travel','海岸旅人')+'</div><strong class="gold">'+events[eventNow()]+'</strong><small>每半小时轮换，各区海鸥站可直达。'+(S.mail?'包裹要交给'+people[S.mail][0]:'')+'</small>'+(S.mail?goBtn(S.mail,'去送件'):'')+'<h3>今日委托</h3>'+offers.slice(7).join('')+'<h3>小镇心愿</h3>'+offers.slice(0,7).join('')+'<h3>常去的地方</h3><div class="row">'+['serve','feed','spot','sell','millwork','bake','craft','mail','stew','dig','stall'].map(k=>goBtn(k)).join('')+'</div>','tasks')
 }
 function atlas(){
  openPanel('海岛地图','<canvas id="chart" width="750" height="425"></canvas><small>白点是溟月。点地区前往，点海面游泳。深水会消耗体力。</small><div class="row">'+btn('people','居民册')+btn('tasks','委托')+btn('station','最近的海鸥站')+btn('atlasSea','潮汐图鉴')+'</div><div class="row">'+goBtn('bed','回家睡觉')+goBtn('bath','去泡温泉')+btn('swimming','去游泳','major')+'</div>'+
@@ -72,7 +73,7 @@ function stations(id){
  openPanel('海鸥站 · '+cash+' 枚','<p class="paper">'+(S.tools.pass?'出示通行证可免费乘车。':'单程 3 枚，潮汐集市出售永久通行证。')+'</p><div class="spots">'+atlasGroups.map(([name],i)=>{const k='jetty'+(i?i-1:5);return k===id?'':btn('ride/'+k,name)}).join('')+'</div><small id="fare"></small>','station')
 }
 function roster(){
- openPanel('小镇居民',stat()+livingLink()+'<div class="row">'+btn('book/wish','潮汐手账','major')+btn('book/town','街坊近况')+btn('travel','海岸旅人')+btn('care','照顾溟月')+btn('mind','AI 接管与记忆')+'</div>'+allPeople.map(id=>'<div class="person"><canvas data-actor="'+id+'"></canvas><b>'+people[id][0]+' <span class="bond">♥ '+(S.bond[id]||0)+'</span>'+'<small>'+(id==='me'?locationName()+' · '+(action||poseName()||'歇一会'):ties(id)+' · '+people[id][1])+'</small></b>'+btn('chat/'+id,'聊天','major')+(id==='me'?'':goBtn(id,'去找'))+'</div>').join('')+btn('notes','小本子'))
+ openPanel('小镇居民',stat()+pierLink()+btn('togs','街坊的衣帽间')+livingLink()+'<div class="row">'+btn('circle','街坊小聚')+btn('book/wish','潮汐手账','major')+btn('book/town','街坊近况')+btn('travel','海岸旅人')+btn('care','照顾溟月')+btn('mind','AI 接管与记忆')+'</div>'+allPeople.map(id=>'<div class="person"><canvas data-actor="'+id+'"></canvas><b>'+people[id][0]+' <span class="bond">♥ '+(S.bond[id]||0)+'</span>'+'<small>'+(id==='me'?locationName()+' · '+(action||poseName()||'歇一会'):ties(id)+' · '+people[id][1])+'</small></b>'+btn('chat/'+id,'聊天','major')+(id==='me'?'':goBtn(id,'去找'))+'</div>').join('')+btn('notes','小本子'))
 }
 function minigame(id){
  const song=id==='music';
@@ -94,6 +95,7 @@ function remember(id,q,r,e){
 }
 function chat(id='me'){
  if(condition==='ghost')return ghostChat(id);
+ if(id!=='me'&&pierMods.circle?.resumeStory?.(id))return;
  talkId=id;
  const f=S.moods[id]||0,book=historyOf(id).filter(([q,r],i,a)=>q||!i||a[i-1][0]||a[i-1][1]!==r),message=book[book.length-1]?.[1]||({
  me:wind?'风吹过的时候，窗边会叮一下。':shells?'这枚有缺口的贝壳，挂在窗边会响吗？':'主人，陪我去海边捡贝壳好不好？',
@@ -128,6 +130,8 @@ function say(id,q){
   if(S.mood&&native?.hasAI())return playerRequest(id,q);
   return settle(id,q,S.mood?'这句话让我有点难过……':'……',3)
  }
+ const heard=id!=='me'&&tone>=0&&pierMods.circle?.chatFact?.(id,q);
+ if(heard){replyInfo[id]={source:'街坊见闻',line:'她亲身经历或听到的事 · 本机回答'};return settle(id,q,heard,0)}
  const fact=profileFact(id,q);
  if(fact){replyInfo[id]={source:'角色资料',line:'根据角色资料回答 · 未调用在线服务'};return settle(id,q,fact,0)}
  if(id!=='me'&&keepingDistance&&S.cool[id]>clock())return settle(id,q,residentReply(id,q,3),3);
@@ -135,7 +139,7 @@ function say(id,q){
   const answer=livingAnswer(q);
   if(answer){
    replyInfo.me={source:'她的生活',line:'按小屋和手账的真实记录回答 · 未调用在线服务'};
-   if(!livingPose())showLivingPose('think',2700);
+   if(!livingPose())showLivingPose(/雨衣|窗帘|睡过头|晾干/.test(q)?'tilt':'think',2700);
    return settle(id,q,answer,1)
   }
  }
@@ -195,6 +199,7 @@ function dispatch(v){
  }
  if(a==='hand')return handOver(k,t);
  if(a==='talkHand')return k.startsWith('wander')?roadChat(+k.slice(6)):chat(k);
+ if(pierMods[a]?.action)return pierMods[a].action(k,t,v.split('/')[3]);
  if(a==='living')return livingAction(k,t);
  if(a==='houselife')return k?homeLifeAction(k,t):homeLifePanel();
  if(a==='wishlife')return k?ownWishAction(k,t):ownWishPanel();

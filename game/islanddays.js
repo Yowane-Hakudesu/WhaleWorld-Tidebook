@@ -57,7 +57,7 @@ function closeInvite(reason){
 }
 function skyJob(){
  const k=skyNow();
- if(wetSky(k))return {name:'伞下的两个人',line:'去找一位身边的居民共伞，陪她等一阵雨。',kind:'rain'};
+ if(wetSky(k))return {name:'雨点落在脚边',line:'和一位街坊停下来，看看谁先接到雨滴。',kind:'rain'};
  if(mistSky(k))return {name:'雾里的灯塔',line:'先去鲸鱼广场认路，再沿灯光找到灯塔旁的汐。',kind:'fog'};
  if(k==='大风')return {name:'暴雨前的旧码头',line:'去旧码头收好缆绳和木箱，领取 35 枚贝壳币。',kind:'storm'};
  return null
@@ -68,7 +68,7 @@ function islandPanel(){
  if(a)rows+='<article class="dayCard"><div class="dayFrom"><canvas data-actor="'+a.id+'"></canvas><div><b>'+people[a.id][0]+'约你'+(a.tide?'看潮':'吃点心')+'</b><small>'+(a.move?'已改期 · ':'')+when(a.due)+' 见面'+(late?' · 正在等你':'')+'</small></div></div><p>'+inviteWords(a)+'</p><div class="row">'+btn('days/invite','现在赴约','major')+(a.move?'':btn('days/later','改期'))+btn('days/skip','这次不去')+'</div></article>';
  else rows+='<p class="paper">'+esc(S.lastOuting||'今天还没收到邀约。居民会主动捎来口信。')+'</p>';
  if(job)rows+='<article class="dayCard"><b>'+job.name+'</b><p>'+job.line+'</p>'+(done?'这次已经完成':btn('days/weather',job.kind==='fog'&&S.fogAt===islandSlot()?'继续找汐':'出发','major'))+'</article>';
- else rows+='<p class="paper">细雨时能共伞，雾里可以找路，大风时记得去码头帮忙。</p>';
+ else rows+='<p class="paper">细雨时能一起听雨，雾里可以找路，大风时记得去码头帮忙。</p>';
  rows+='<small>每 10 分钟天气变化。赴约可以晚到 2 分钟。开启「自己逛」时溟月会考虑自己的状态。</small>';
  openPanel('小镇日历',rows,'days')
 }
@@ -84,8 +84,9 @@ function startDay(kind,automatic=false){
   kind=job.kind;
   if(kind==='rain'){
    const p=map===town?hero:places[map.id];
-   id=walkers.filter(o=>!(S.cool[o.id]>clock())).sort((a,b)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(p.x-b.x,p.y-b.y))[0]?.id;
-   if(!id)return show('大家都想独处，等一会儿吧。')
+   id=walkers.filter(o=>!o.indoors&&!o.topple&&!pierBusy(o.id)&&!(S.cool[o.id]>clock())).sort((a,b)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(p.x-b.x,p.y-b.y))[0]?.id;
+   if(!id)return show('附近的街坊都在忙，等一会儿吧。');
+   if(prefs.model==='hd')livingLoad('palms')
   }else id=kind==='storm'?'dock':S.fogAt===slot?'shio':'fountain'
  }
  if(!automatic)cancel();
@@ -121,11 +122,11 @@ function dayArrival(o){
   note='赶在暴雨前收好旧码头的缆绳和木箱，挣了 35 枚贝壳币。';speak('me','最后一箱也收好啦！')
  }else{
   const tide=kind==='invite'&&a.tide;
-  note=kind==='rain'?'和'+name+'撑着同一把伞听雨。':kind==='fog'?'沿着喷泉和钟声，在雾里找到了汐。':(late?'我来晚了一点，':'')+'和'+name+(tide?'一起看潮水拍上岸。':'分了一份点心。');
+  note=kind==='rain'?'和'+name+'伸手接雨，数着脚边一圈圈的水纹。':kind==='fog'?'沿着喷泉和钟声，在雾里找到了汐。':(late?'我来晚了一点，':'')+'和'+name+(tide?'一起看潮水拍上岸。':'分了一份点心。');
   if(kind==='invite'&&!tide)nourish(12,'snack');
-  conversation(id,late?'抱歉，我来晚了。':kind==='rain'?'一起撑伞吧！':kind==='fog'?'汐，我循着钟声找到你啦。':tide?'今天的浪花好高呀！':'给我留一小口就好。',late?'刚好，还赶得上。':kind==='rain'?'伞往你那边偏一点吧。':kind==='fog'?'这里就是灯塔，平安到了。':tide?'听，下一道浪来了。':'一人一半，刚刚好。');
+  conversation(id,late?'抱歉，我来晚了。':kind==='rain'?'伸出手，看看谁先接到雨滴！':kind==='fog'?'汐，我循着钟声找到你啦。':tide?'今天的浪花好高呀！':'给我留一小口就好。',late?'刚好，还赶得上。':kind==='rain'?'第一滴落在你手里啦。':kind==='fog'?'这里就是灯塔，平安到了。':tide?'听，下一道浪来了。':'一人一半，刚刚好。');
   hero.face=o.cx<hero.x?'left':'right';o.nextWalk=now+14500;
-  greeting={id,act:'sit',at:now,until:now+12500};playPose('sit',12500);bond(id,late?1:3);mood(5)
+  greeting={id,act:kind==='rain'?'rain':'sit',at:now,until:now+12500};playPose(kind==='rain'?'wave':'sit',12500);bond(id,late?1:3);mood(5)
  }
  dayScene={kind,id,tide:kind==='invite'&&a.tide,at:now,until:now+(kind==='storm'?4000:12500)};
  stopAt=dayScene.until;daydream.nextLine=now+22000;
@@ -136,7 +137,7 @@ function islandTick(){
  const box=$('echoNote');
  if(!box.hidden&&(!S.echo||!sheet.hidden||now>=+box.dataset.end))box.hidden=true;
  if(dayScene&&(walking||dash||condition||now>=dayScene.until))dayScene=null;
- if(dayScene?.kind==='rain'&&S.weatherDone!==islandSlot())dayScene=null;
+ if(dayScene?.kind==='rain'&&(S.weatherDone!==islandSlot()||!wetSky()||places[dayScene.id].indoors||map!==town))dayScene=null;
  if(now<nextIsland)return;
  nextIsland=now+300;
  const t=clock(),a=S.appointment;
@@ -160,16 +161,20 @@ function drawDay(w,h,z){
    frame(u,v,13,11,'#ce894d',brown);p(u+5,v,2,11,cream);p(u,v+4,13,2,cream)
   }
  }else if(kind==='rain'){
-  ctx.save();ctx.translate(x,Math.min(cy,(o.fy+.84)*V)-54+Math.sin(now/440));
-  p(-1,-21,2,60,brown);p(-4,38,4,2,brown);
-  const spread=Math.max(36,Math.ceil(Math.abs(cx-x))+23);
-  for(let k=0;k<16;k++){
-   const a=Math.round(spread*Math.sqrt(1-((k-16)/16.5)**2));
-   p(-a,k-16,2*a,1,'#305770');p(-a+2,k-16,2*a-4,1,k<9?'#51b3c7':'#398da8');
-   p(-Math.round(a*.44),k-16,Math.round(a*.88),1,k<9?'#ffe298':'#ffc669')
+  // Watch drops land between the two pairs of boots. Each ripple starts
+  // at its own contact point, not at either character's head.
+  const ground=(cy+(o.fy+.84)*V)/2+3;
+  ctx.save();ctx.translate(x,ground);
+  for(let i=0;i<3;i++){
+   const t=(dt+i*493)%1520/1520;
+   const px=[-12,10,0][i],py=[3,0,7][i];
+   if(t<.24){p(px,py-26+Math.round(t*109),1,4,'#e9ffff');continue}
+   const a=(t-.24)/.76;
+   ctx.globalAlpha=(1-a)*.94;ctx.strokeStyle='#cffbff';ctx.lineWidth=.9;
+   ctx.beginPath();ctx.ellipse(px,py,1+8*a,.8+3.1*a,0,0,Math.PI*2);ctx.stroke();
+   ctx.globalAlpha=1
   }
-  for(let j=-3;j<=3;j++)oval(j*spread/3.5,0,Math.ceil(spread/7),2,Math.abs(j)>1?'#2f758d':'#efad51');
-  oval(0,-18,2,2,light);ctx.restore()
+  ctx.restore()
  }else if(kind==='invite'&&!dayScene.tide){
   oval(x,cy,7,2,cream);frame(x-4,cy-5,8,5,'#fccf7e',brown);p(x-3,cy-4,6,2,white);oval(x,cy-6,2,2,'#d64c50')
  }
