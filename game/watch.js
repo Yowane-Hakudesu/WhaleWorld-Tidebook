@@ -14,9 +14,10 @@ if(window.whalePC)(()=>{
  }
  function background(hidden){
   if(window.pcBackground===hidden)return;
-  window.pcBackground=hidden;reset();
+  window.pcBackground=hidden;reset();if(hidden)pierMods.capsule?.cover?.();
   if(hidden)pierMods.skies?.suspend?.();
   if(hidden){
+   pierMods.starlit?.hide?.();
    pierMods.dive?.interrupt?.();
    pierMods.projects?.interrupt?.();
    pierMods.agenda?.suspend?.();

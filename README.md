@@ -4,8 +4,8 @@
 
 <p align="center">
   <strong>和鲸鱼娘溟月一起，在跟着本地时间生活的海岛上住下来。</strong><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.7.0/WhaleWorld-1.7.0-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.7.0/WhaleWorld-1.7.0.apk"><strong>Android APK</strong></a><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.7.0">v1.7.0</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.8.0/WhaleWorld-1.8.0-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.8.0/WhaleWorld-1.8.0.apk"><strong>Android APK</strong></a><br>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.8.0">v1.8.0</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
 </p>
 
 <img align="right" width="32%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸和摆尾">
@@ -18,7 +18,7 @@
 
 <br clear="all">
 
-[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [潜水与四季](#dive) · [记忆与约定](#memory) · [照护](#care) · [桌宠](#buddy) · [双端操作](#play) · [AI 与存档](#local)
+[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [潜水与四季](#dive) · [记忆与约定](#memory) · [梦境与岁月](#letters) · [照护](#care) · [桌宠](#buddy) · [双端操作](#play) · [AI 与存档](#local)
 
 <a id="start"></a>
 ## 第一天，从广场出发
@@ -97,7 +97,7 @@
 
 点头像打开 **她的生活**。在小屋布置家具，换上蓝白女仆装、柠檬雨衣、星星睡衣或海风浴衣。每套都有 52 个生活姿势，试试坐在长椅晃脚、凑近看东西、甩掉雨水。
 
-**清晨**　她可能抱着枕头赖五分钟床，也可能被雷声惊醒。起床后叠被、擦窗、拉窗帘。穿连帽雨衣时双手空着，遇见街坊能一起伸手接雨滴。回家把湿雨衣挂好。
+**清晨**　她可能抱着枕头赖五分钟床，也可能被雷声惊醒。起床后叠被、擦窗、拉窗帘。穿连帽雨衣时双手空着，遇见街坊能一起伸手接雨滴。回家把湿雨衣挂好。常穿的那件一直免费。再攒 18 枚个人零钱，可以到杂货铺买一件替换的。两件分开晾，各用三分钟。
 
 **白天**　看她最近七天的口味，挑一样还没吃腻的点心。攒钱给朋友买礼物，也能给自己挑邮票、海图、发带和果酱。核价付款后，她会提着纸袋回家，把小物摆到桌上，再画一张画签送给你。
 
@@ -107,7 +107,7 @@
 
 <p align="center">
  <img width="31%" src="images/catchrain.png" alt="伸手接雨的溟月和露露">
- <img width="31%" src="images/hanger.png" alt="回家挂好湿雨衣">
+ <img width="31%" src="images/raincoat-hooks.png" alt="回家挂好湿雨衣">
  <img width="31%" src="images/v154-photo-detail.png" alt="相册里的鲸歌极夜">
 </p>
 
@@ -172,6 +172,27 @@
  <img width="31%" src="images/objects320.png" alt="纪念匣里不同编号的物品">
 </p>
 
+<a id="letters"></a>
+## 睡着以后，白天遇见的鲸会游到哪里？
+
+**梦中群岛**　回小屋在床上入睡，点 **入梦**。白天的见闻会影响最先抵达的场景。在浮空小屋、水下街道和巨鲸星河各找三处发光的细节，选择故事的走向。醒来后问她「昨晚梦见什么了？」枕边画页留着最近七晚。也能走星贝小径，每天领一次珍珠。
+
+<p align="center">
+ <img width="31%" src="images/night-cabin.png" alt="浮空小屋">
+ <img width="31%" src="images/night-street.png" alt="水下街道">
+ <img width="31%" src="images/night-whale.png" alt="巨鲸星河">
+</p>
+
+**时间胶囊**　从纪念匣挑一件东西，选一张相册照片，写下最多 80 字的留言。瓶架有 12 个位置。最早从明天当地零点开始，亲手打开瓶塞，拿回原来那一件。整理相册不会抹掉瓶内的照片副本。
+
+**鲸湾编年史**　按年、月和日期翻看。第一位安家旅人、第一次自然极夜、合奏、搬家、公共工程、观星、拓印、季节活动和风暴修缮，都能从里程碑追到原始记录。
+
+<p align="center">
+ <img width="31%" src="images/btLetter390.png" alt="给未来的留言">
+ <img width="31%" src="images/btOpen390.png" alt="当初封存的照片和物件">
+ <img width="31%" src="images/annual-firsts.png" alt="那些值得留住的第一次">
+</p>
+
 <a id="care"></a>
 ## 照顾好她，给她一点时间
 
@@ -215,7 +236,7 @@
 
 开启 **后台陪伴** 后最小化，托盘里会继续过日子。点通知或托盘图标回到小镇。到访、奇景、心事和求助有不同的通知表情，可以单独静音。点窗口关闭按钮退出。
 
-**Android 10 及以上**　安装 APK（构建 10804）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
+**Android 10 及以上**　安装 APK（构建 10805）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
 
 **升级前先备份。** 请按游戏版本从低到高安装，避免用旧版写回高版本存档。已经体验较新版本的玩家请直接选同版或更新的正式包。
 
@@ -228,7 +249,7 @@
 2. 填入 HTTPS 地址、模型 ID 和鉴权信息。特殊路径可选「原样使用完整地址」。核对预览，再测试并保存。需要非流式 JSON。Android 仅支持 HTTPS，Windows 另允许本机回环地址使用 HTTP。不支持查询参数、仅流式输出或专用签名协议。
 3. 换服务后要重新开启在线接管。自动请求限前台，每天最多 60 次，间隔至少两分钟。自动规划、旅人在线互动和自动日记共用额度。手动聊天、写作和测试服务另计，可能收费。
 
-**你选择的服务会收到什么？** 根据功能，游戏会发送相关对话、记忆、经历和当前状态。和溟月在线聊天时，这些信息可能包括零花钱余额、近期收支和手头的留言。和街坊在线聊天时，可能包括对方参与的近期往来。切换服务后，相关旧记忆也可能发给新服务。只连接信任的地址，截图和反馈请遮住密钥与私人内容。存档没有云同步。
+**你选择的服务会收到什么？** 根据功能，游戏会发送相关对话、记忆、经历和当前状态。和溟月在线聊天时，这些信息可能包括零花钱余额、近期收支和手头的留言。和街坊在线聊天时，可能包括对方参与的近期往来。切换服务后，相关旧记忆也可能发给新服务。只连接信任的地址，截图和反馈请遮住密钥与私人内容。存档没有云同步。时间胶囊的留言和照片副本只在本机保存，不会发给在线模型。胶囊按本机日期开启，文件没有额外加密。
 
 ## 源码与许可
 

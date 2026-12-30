@@ -1,0 +1,69 @@
+#phone #sheet .btPage{min-width:0;font-size:14px;line-height:1.6;color:#23485c;overflow-wrap:anywhere}
+#phone #sheet .btPage small{display:block;margin:3px 0 0;font-size:12px;line-height:1.6;font-weight:500;color:#486468}
+#phone #sheet .btPage p{margin:8px 0;font-size:14px;line-height:1.72}
+#phone #sheet .btPage b{display:block;line-height:1.55}
+#phone #sheet .btPage :is(button,input){min-width:0;line-height:1.45;touch-action:manipulation}
+#phone #sheet .btPage button:disabled{opacity:.6;cursor:wait}
+#phone #sheet .btRow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:12px 0 14px}
+#phone #sheet .btRow button{display:flex;align-items:center;justify-content:center;min-width:0;flex:1 1 auto;padding:9px 11px;margin:0;text-align:center;font-size:13px;font-weight:700;white-space:normal;min-height:42px}
+#phone #sheet .btRow button.btDanger{background:#fff1e5;color:#993a28;border-color:#c77b54;box-shadow:0 2px #b06543}
+#phone #sheet .btIcon{display:block;position:relative;overflow:hidden;flex:none;width:62px;height:62px;pointer-events:none}
+#phone #sheet .btIcon img{display:block;position:absolute;left:0;top:0;max-width:none;width:200%;height:200%;image-rendering:auto}
+#phone #sheet .btI1 img,#phone #sheet .btI3 img{left:-100%}
+#phone #sheet .btI2 img,#phone #sheet .btI3 img{top:-100%}
+#phone #sheet .btBand,#phone #sheet .btIntro,#phone #sheet .btItemLine,#phone #sheet .btDate{display:flex;align-items:center;min-width:0;gap:8px;border-radius:14px}
+#phone #sheet .btBand{padding:12px;margin:10px 0 14px;color:#ffe3a9;background:radial-gradient(circle at 12% 20%,#288d94,#1e5d76 47%,#184666);box-shadow:0 2px #12394f,inset 0 0 0 2px #f2fffc26}
+#phone #sheet .btBand b{font-size:17px;line-height:1.45}
+#phone #sheet .btBand small{color:#e4fff9;font-size:13px}
+#phone #sheet .btIntro{padding:12px;margin:12px 0;background:#ffefca;border-radius:8px 15px 12px 8px;border:1px solid #d9b479;box-shadow:0 2px #e1c095;color:#67452d}
+#phone #sheet .btIntro .btIcon{width:80px;height:80px}
+#phone #sheet .btIntro p{font-size:13px;margin:2px 0}
+#phone #sheet .btShelf,#phone #sheet .btGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 15px}
+#phone #sheet .btShelf .btBottle,#phone #sheet .btGrid .btPrint{display:flex;align-items:center;flex-direction:column;justify-content:flex-start;border:1px solid #b29062;padding:10px 7px 9px;border-radius:11px;background:linear-gradient(#fffdf4,#ffebbf);box-shadow:0 3px #97653f70;color:#67442c;font-size:14px;text-align:center}
+#phone #sheet .btShelf .btBottle{background:linear-gradient(#f3fff9 0,#d1f0ed 72%,#cae4d4);border-color:#7aa8a4;box-shadow:0 3px #a87849,0 5px #916f4924;color:#195464}
+#phone #sheet .btShelf .btBottle:only-child{grid-column:1/-1;flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:13px 18px}
+#phone #sheet .btGrid .btPrint:only-child{grid-column:1/-1}
+#phone #sheet .btGrid .btPrint:only-child .btPicture{max-width:248px}
+#phone #sheet .btBottle em{display:block;font-size:12px;font-weight:500;font-style:normal;color:#536358}
+#phone #sheet .btShelf .btNow{background:linear-gradient(#fff8e6,#f9d58c);border-color:#c68b48;color:#633d2a}
+#phone #sheet .btShelf span,#phone #sheet .btGrid :is(b,small){max-width:100%}
+#phone #sheet .btItemLine{padding:6px 12px;margin:10px 0;background:#ddf1e8;border:1px solid #94bfb3}
+#phone #sheet .btItem{position:relative;display:block;flex:none;width:52px;height:52px}
+#phone #sheet .btItem canvas.goodsPic,#phone #sheet .btPicture canvas{position:static;display:block;width:100%;height:100%;margin:0;padding:0;background:transparent;box-shadow:none;border:0;border-radius:0;image-rendering:auto;pointer-events:none}
+#phone #sheet .btSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 14px;gap:6px;font-size:13px;font-weight:700;text-align:center}
+#phone #sheet .btSteps span{padding:7px 0;border-radius:3px 12px 12px 3px;background:#dfeee9;color:#51646a}
+#phone #sheet .btSteps .btAt{background:#1e6775;color:#fff9de}
+#phone #sheet .btSteps .btPassed{background:#c7e8d9;color:#25584f}
+#phone #sheet .btPhoto{display:block;padding:8px;margin:12px auto;max-width:338px;background:#fffdf5;color:#684426;border:1px solid #d2b077;border-radius:6px;box-shadow:0 3px 0 #67433025}
+#phone #sheet .btPhoto figcaption{margin:7px 0 0;text-align:center;font-size:14px;font-weight:700}
+#phone #sheet .btPhoto.btMini{display:flex;margin:10px auto;align-items:center;gap:8px;max-width:none}
+#phone #sheet .btMini figcaption{margin:0;text-align:left}
+#phone #sheet .btPicture{display:block;width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;background:#c7ded5;border-radius:3px;pointer-events:none}
+#phone #sheet .btPicture>span{position:absolute;inset:0;display:grid;place-items:center;color:#17465a;font-size:12px}
+#phone #sheet .btMini .btPicture{flex:none;width:32%;max-width:128px}
+#phone #sheet .btPrint .btPicture{margin-bottom:6px}
+#phone #sheet .btPage label{font-size:14px;font-weight:700;line-height:1.55}
+#phone #sheet .btPage .btLetter{display:block;margin:11px 0 12px}
+#phone #sheet .btPage .btDate{padding:8px 10px;gap:9px;border:1px solid #d4b17f;background:#fff0d2;color:#673f29}
+#phone #sheet .btDate .btIcon{width:54px;height:54px}
+#phone #sheet .btDate span{flex:1;min-width:0}
+#phone #sheet .btPage input{display:block;width:100%;max-width:100%;min-height:43px;color:#233f55;font-size:16px;padding:8px 10px;margin:4px 0 0;font-family:inherit;background:#fffefa;border:1px solid #85a7aa;border-radius:9px;user-select:text;-webkit-user-select:text}
+#phone #sheet .btPage input:focus{outline:2px solid #168688;outline-offset:2px}
+#phone #sheet .btPage blockquote{margin:13px 1px 14px;padding:12px 16px 16px;line-height:28px;font-size:16px;color:#623f24;white-space:pre-wrap;border-radius:4px 10px 14px 4px;border-left:4px solid #e29163;box-shadow:0 2px #d5bd95;background:repeating-linear-gradient(transparent 0 27px,#b7a2744a 27px 28px) 0 10px / 100% 28px,#fff5da}
+#phone #sheet .btNote{margin:8px 0 10px;color:#5f3a24;border:1px solid #d8ad64;border-radius:10px;background:#ffecbf;padding:9px 11px;font-size:13px;line-height:1.6}
+@media(max-width:355px){
+ #phone #sheet .btBand .btIcon{width:52px;height:52px}
+ #phone #sheet .btBand b{font-size:15px}
+ #phone #sheet .btBand small{font-size:12px}
+ #phone #sheet .btRow{gap:6px}
+ #phone #sheet .btRow button{padding-inline:7px}
+ #phone #sheet .btIntro .btIcon{width:56px;height:56px}
+ #phone #sheet .btPage .btDate{padding:6px;gap:6px}
+ #phone #sheet .btDate .btIcon{width:38px;height:38px}
+ #phone #sheet .btSteps{font-size:12px}
+}
+@media(min-width:960px){
+ .pc #phone #sheet .btShelf,.pc #phone #sheet .btGrid{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+ .pc #phone #sheet .btPage{max-width:704px;margin:auto}
+ .pc #phone #sheet .btPrint .btPicture{max-width:280px}
+}

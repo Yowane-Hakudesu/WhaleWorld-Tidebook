@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-1.7.0 正式版「四季与潮汐」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.7.0.2`，Android 版本码为 `10804`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.8.0 正式版「鲸湾往事」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.8.0.1`，Android 版本码为 `10805`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## Windows x64
 
@@ -66,9 +66,16 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | `game/shelves.js`、`game/shelves.css` | 隐藏地点、寻路、天候入口和解谜 |
 | `game/shoals.js`、`game/shoals.css` | 海洋生灵、海岸观察、风暴修复 |
 | `game/dive.js`、`game/diveart.js`、`game/dive.css` | 旧码头登船、换气、海底观察与拍照 |
+| `game/starlit.js`、`game/dream.js` | 三处梦境、七晚画页与星贝小径 |
+| `game/coatbox.js`、`game/porch.js` | 雨衣心愿、柜台付款、挂钩和轮换 |
+| `game/capsule.js`、`game/souvenirs.js` | 时间胶囊、照片副本、纪念物封条与原件归还 |
+| `game/years.js` | 按年和月阅读鲸湾往事、里程碑及原档 |
+| `android/Chronicle.java`、`pc/store.cjs` | 本机档案、相册和时间胶囊的 SQLite 存取与事务 |
 | `tests/` | 浏览器回归测试、Android 侧测试探针 |
 
 ## 回归测试
+
+可在根目录用 Node.js 24 执行 `node tests/capsuleStore180.cjs`，使用一次性数据核对 SQLite 中的时间胶囊。Android 的 CapsuleProbe.java 为宿主调用探针，需配合测试用 Context 与本地数据库单独运行。
 
 安卓回归先编译并运行 tests/AssetProbe.java，让与安装包相同的 Main.assetFile 检查每个本地资源名。衣橱测试会从 android/Main.java 提取相同的允许规则，模拟本地资源请求，并检验每次绘制的图集、裁框、朝向与重试。可把 WHALE_GAME_DIR 指向解出的 APK 的 assets 目录。静态截图输出目录可通过 WHALE_CLOSET_SHOTS 设定。
 
@@ -123,7 +130,7 @@ node tests/startup151.cjs
 
 ```powershell
 foreach ($test in Get-ChildItem tests -Filter *.cjs) {
-    if ($test.BaseName -in 'baytest','fixture','buddy161') { continue }
+    if ($test.BaseName -in 'baytest','fixture','buddy161','capsuleStore180') { continue }
     node $test.FullName
     if ($LASTEXITCODE) { throw $test.Name }
 }

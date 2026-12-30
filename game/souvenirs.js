@@ -454,6 +454,7 @@ function collection(msg=''){
   '<div class="svEmpty">'+image('shell')+'<div><b>想留住哪一枚？</b>'+small('去月牙海滩亲手挑一枚，或给背包里的一件物品系上纪念绳。')+'</div></div>';
  panel('box','纪念匣',band(14,'海边的收藏 · '+d.box.length+' / '+limit,'每一枚独立存放。普通买卖、送礼和做饭都不会动用匣中物。')+
   intro+row(button('seek','去海边挑一枚',true),button('pack','从背包留一件'))+
+  (pierMods.capsule?row(btn('capsule','时间胶囊')):'')+
   '<h3>下一份礼物</h3>'+
   text(d.autoGift?'收到下一份旅人赠礼或心愿回礼时，单独收好这一件，随后恢复放进背包。':'旅人赠礼和心愿回礼照常放进背包。你也可以提前留一个位置。')+
   row(button(d.autoGift?'autooff':'autoon',d.autoGift?'取消单独收存':'只把下一份收进纪念匣'))+
@@ -477,7 +478,7 @@ function inspect(id,msg=''){
  const body='<div class="svFeature">'+(v.lock?pierIcon(14):image(v.item))+'<div><b>'+esc(title)+'</b>'+
   small(v.lock?locked:ordinary)+'</div></div>'+
   (v.lock?'':receipt(r,f)+(f&&r?row(button('go/'+v.uid,'回到留念的地方',true),button('read/'+v.uid,'看看故地册')):'')+
-  row(button('offer/'+v.id,'当面送给朋友'),button('unpin/'+v.id,'放回普通背包')))+row(button('box','回到匣中'));
+  row(button('offer/'+v.id,'当面送给朋友'),button('unpin/'+v.id,'放回普通背包')))+(pierMods.capsule?.fromItem?.(v)||'')+row(button('box','回到匣中'));
  panel('box',title,body,msg)
 }
 function removal(v,id=''){

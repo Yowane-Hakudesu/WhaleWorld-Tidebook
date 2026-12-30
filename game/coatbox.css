@@ -1,0 +1,12 @@
+#phone #sheet .coatStory{max-width:620px;margin:12px auto;color:#184363;font-size:16px;text-align:left}
+#phone #sheet .coatStory p{font-size:inherit;color:inherit;margin:12px 2px;line-height:1.65}
+#phone #sheet .coatStory .coatCover{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#164464,#216574);border-radius:18px;padding:12px;color:#fff8e1;box-shadow:0 4px #103b55}
+#phone #sheet .coatCover b{font-size:18px;line-height:1.5;color:#ffe4a3}
+#phone #sheet .coatStory small{display:block;font-size:14px;line-height:1.58;color:#415d65;margin:10px 2px}
+#phone #sheet .coatCover small{color:#e4fff6;margin:4px 0}
+#phone #sheet .coatCover>div{min-width:0;flex:1}
+#phone #sheet .coatCover progress{height:14px;width:100%;accent-color:#ffd475;display:block}
+#phone #sheet .coatStory .coatNote{padding:8px 11px;background:#ffedca;border:1px solid #dba967;border-radius:13px;color:#71431f}
+#phone #sheet .slickerArt{position:relative;aspect-ratio:1;width:32%;max-width:142px;flex:none;overflow:hidden;display:block}
+#phone #sheet .slickerArt img{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill;image-rendering:auto}
+@media(max-width:365px){#phone #sheet .coatStory{font-size:15px}#phone #sheet .coatCover b{font-size:16px}#phone #sheet .coatStory .row button{font-size:14px}}

@@ -4,7 +4,7 @@ function call(op,...args){
  if(!r||r.error)throw Error('本机读写失败');return r.value
 }
 const harbor={};
-for(const k of ['save','load','chronicleAdd','chronicleRead','chronicleMark','shoreRead','shoreWrite','photoRead','photoWrite','hasAI','notificationsOn','notifications','motion'])harbor[k]=(...a)=>call(k,...a);
+for(const k of ['save','load','chronicleAdd','chronicleRead','chronicleMark','shoreRead','shoreWrite','photoRead','photoWrite','capsuleRead','capsuleWrite','capsuleCommit','hasAI','notificationsOn','notifications','motion'])harbor[k]=(...a)=>call(k,...a);
 harbor.motionAvailable=()=>true;
 harbor.ask=(k,s)=>ipc.send('talk',k,s);
 harbor.configure=()=>window.dispatchEvent(new Event('whale-settings'));

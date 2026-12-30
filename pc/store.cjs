@@ -21,7 +21,46 @@ module.exports=file=>{
   }
   return album
  }
+ // An immutable private enclosure per bottle. Neither the island save nor
+ // the searchable journal is allowed to contain the photo or the message.
+ let glass;
+ function capsules(){
+  if(!glass){
+   db.exec('CREATE TABLE IF NOT EXISTS capsule(slot INTEGER PRIMARY KEY CHECK(slot BETWEEN 0 AND 11),card TEXT NOT NULL)');
+   glass={
+    read:db.prepare("SELECT CASE WHEN length(card) BETWEEN 1 AND 100000 THEN card ELSE '!' END AS card FROM capsule WHERE slot=?"),
+    put:db.prepare('INSERT INTO capsule(slot,card) VALUES(?,?)'),
+    drop:db.prepare('DELETE FROM capsule WHERE slot=?')
+   }
+  }
+  return glass
+ }
+ const inside=n=>Number.isInteger(n)&&n>=0&&n<12;
+ const capsuleRead=n=>inside(n)?capsules().read.get(n)?.card??'null':'';
+ function capsuleWrite(n,value,expected){
+  if(!inside(n)||[value,expected].some(s=>typeof s!=='string'||!s.length||s.length>100000)||
+     (value==='null')===(expected==='null')||value==='!')return false;
+  const q=capsules();
+  db.exec('BEGIN IMMEDIATE');
+  try{
+   if(capsuleRead(n)!==expected){db.exec('ROLLBACK');return false}
+   if(value==='null')q.drop.run(n);else q.put.run(n,value);
+   if(capsuleRead(n)!==value){db.exec('ROLLBACK');return false}
+   db.exec('COMMIT');return true
+  }catch(e){db.exec('ROLLBACK');throw e}
+ }
+ function capsuleCommit(value){
+  if(typeof value!=='string'||value.length>600000)return false;
+  try{const d=JSON.parse(value);if(!d?.S||typeof d.S!=='object'||!Array.isArray(d.S.capsules))return false}catch{return false}
+  db.exec('BEGIN IMMEDIATE');
+  try{
+   put.run('save',value);
+   if(get.get('save')?.v!==value){db.exec('ROLLBACK');return false}
+   db.exec('COMMIT');return true
+  }catch(e){db.exec('ROLLBACK');throw e}
+ }
  return {
+  capsuleRead,capsuleWrite,capsuleCommit,
   get:k=>get.get(k)?.v,put:(k,v)=>put.run(k,v),
   photoRead:n=>photoSlot(n)?pictures().read.get(n===12?128:96000,n)?.card??'null':'',
   photoWrite(n,s){

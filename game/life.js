@@ -45,7 +45,7 @@ function wake(){
  if(prefs.model==='hd')loadCast();if(auto)startCompany();follow();prefs.notify=!!(native&&native.notificationsOn());
  refreshHud();refreshLivingPanel();save()
 }
-function sleepGame(){if(!paused){pierMods.dive?.interrupt?.();pierMods.skies?.suspend?.();pierMods.shoals?.interrupt?.(true);pierMods.projects?.interrupt?.();pierMods.agenda?.suspend?.();pierMods.ripples?.interrupt?.();cancelShutter();stopPersonal();if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
+function sleepGame(){if(!paused){pierMods.starlit?.hide?.();pierMods.dive?.interrupt?.();pierMods.skies?.suspend?.();pierMods.shoals?.interrupt?.(true);pierMods.projects?.interrupt?.();pierMods.agenda?.suspend?.();pierMods.ripples?.interrupt?.();cancelShutter();stopPersonal();if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
 window.addEventListener('pagehide',sleepGame);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){

@@ -1,4 +1,4 @@
-// Only a completed visit can move the one coat or latch the curtains.
+// The second hook is available only after the spare arrives home.
 // The drying deadline is a wall-clock time. It never completes a walk or a job.
 (()=>{
  'use strict';
@@ -34,6 +34,7 @@
  }
  function wetCoat(){
   const q=state();if(q.wet)return;
+  pierMods.coatbox.rotate(q);
   q.hung=q.dry=0;q.wet=clock();save()
  }
  function enter(dest){
@@ -53,7 +54,8 @@
   }else rainAt=0;
   // A manually selected coat comes off the hook as soon as it is worn.
   if(q.hung&&dressIndex()===1){
-   if(!dry())q.wet=q.hung;
+   pierMods.coatbox.rotate(q);
+   if(q.hung&&!dry())q.wet=q.hung;
    q.hung=q.dry=0;save()
   }
   if(shakeAt&&now>=shakeAt){
@@ -162,7 +164,7 @@
   const coat=status()==='wet'?button('hang',Number(S.isle.closet)===1?'换回自动装，挂好雨衣':'去挂好雨衣'):dry()?button('take','去收衣服'):btn('isle/cloth','打开衣柜');
   const pause=personalTrip?'<div class="row">'+btn('close','接着忙')+btn('living/stop','先停下来')+'</div>':'';
   openPanel('窗边与衣架',pause+card('curtain',q.closed?'窗帘合上了':'窗帘拉开了',q.closed?'灯光从帘缝里钻进来。':'海风穿过窗子，把窗帘吹得鼓起来。',button(curtain,names[curtain]))+
-   card(q.hung?'hanger':q.wet?'shake':'tilt',brief(),reply()+'挂起三分钟就能晾干。下雨出门会取走这件雨衣。',coat)+
+   card(q.hung?'hanger':q.wet?'shake':'tilt',brief(),reply()+pierMods.coatbox.note(),coat+btn('coatbox','雨衣心愿'))+
    card('pillow','枕边小事','夜里睡熟后，口渴或雷声会让她短暂醒来。正式夜眠时还可以让她多睡五分钟。',reportSleep(q))+
    '<div class="row">'+btn('houselife','小屋和口味')+btn('living','她的生活')+'</div>','porch')
  }
@@ -191,20 +193,26 @@
    }
   }
   if(o===places.shelf){
-   const u=x-19,v=y-20;
+   drawPeg(x-19,y-20,q.hung&&!(act?.data.task==='take'&&act.progress>1.2),dry());
+   const spare=S.coatbox;
+   if(!spare?.home)return;
+   const taking=t?.kind==='coatbox'&&t.stage==='act'&&t.data.task==='collect'&&t.progress>1.2;
+   drawPeg(x+19,y-20,spare.hung&&!taking,spare.dry<=clock())
+  }
+ }
+ function drawPeg(u,v,hung,done){
    frame(u-4,v-11,9,4,'#af7140',brown);oval(u,v-9,2,2,ochre);
-   if(!q.hung||act?.data.task==='take'&&act.progress>1.2)return;
+   if(!hung)return;
    p(u,v-9,1,4,brown);
    for(let i=0;i<6;i++)p(u-1-i,v-7+i,3+i*2,1,'#f9c047');
    frame(u-9,v-3,19,9,'#efaa32',brown);frame(u-6,v-4,13,16,'#ffcf4c',brown);
    oval(u,v-4,5,3,'#c78120');oval(u,v-5,4,2,'#ffdb70');p(u,v,1,10,'#cc8631');
    for(const i of [0,4,8])patch(u-1,v+i,navy);
    p(u-5,v+9,11,1,cream);
-   if(!dry())for(const i of [-5,4]){
+   if(!done)for(const i of [-5,4]){
     const f=(now/1130+(i<0?.45:0))%1;
     p(u+i,v+13+Math.floor(f*8),1,2,blue);patch(u+i,v+14+Math.floor(f*8),'#adf9fc')
    }
-  }
  }
  registerPier('porch',{init,action,enter,brief,answer,tick,freeTime,arrival,finish,after,stir,bedside,sleptIn})
 })();

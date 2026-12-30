@@ -32,7 +32,7 @@ function livingPanel(){
   card('wishlife',carryingWish()?'carry':ownCardsWaiting()?'offer':count===4?'arrange':'wish','给自己的小心愿',ownCardsWaiting()?'有 '+ownCardsWaiting()+' 张画签等你收下。'+ownWishSummary():ownWishSummary(),'lifeGoal')+
   card('photolife','camera','海岛相册',photoSummary(),'lifePhoto')+
   card('living/poses','relax','动作与表情',fabrics.length+' 套衣服 · 每套 '+livingScenes.length+' 个日常姿态','lifeLooks')+'</div>'+
-  '<div class="lifeFoot">'+btn('porch','窗边与衣架')+btn('pinshop','海星发卡')+btn('ripples','潮汐心愿')+btn('living/walk','沿途拾贝','major')+btn('letters','去跑腿')+btn('letters/purse','零钱包')+btn('book/pages','翻日记')+btn('isle/cloth','换衣服')+btn('chat/me','聊聊天')+'</div>'+
+  '<div class="lifeFoot">'+btn('porch','窗边与衣架')+btn('coatbox','雨衣心愿')+btn('pinshop','海星发卡')+btn('ripples','潮汐心愿')+btn('living/walk','沿途拾贝','major')+btn('letters','去跑腿')+btn('letters/purse','零钱包')+btn('book/pages','翻日记')+btn('isle/cloth','换衣服')+btn('chat/me','聊聊天')+'</div>'+
   '<small>点地面就能接手。买好的东西会留在小心愿里，等你继续带回家。</small>','living')
 }
 let lifeBackScroll=0;

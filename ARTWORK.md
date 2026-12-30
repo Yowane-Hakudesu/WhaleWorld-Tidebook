@@ -1,15 +1,17 @@
-# 原画与提示词 · 四季与潮汐
+# 原画与提示词 · 鲸湾往事
 
-四季和星历、隐藏地点、海洋生物、海底四景和装备分别绘制。溟月穿潜水服有 [16 种姿势及反向对照](images/sea-poses.png)，四个泳姿单独绘制。鲸尾从腰后伸出，避开脚蹼。两端使用同一套原图。
+三幅梦境场景可在游戏里点选。鲸尾书签、漂流瓶、贝壳月历和柠檬雨衣图标分别配合编年史、时间胶囊和个人心愿。另附[雨衣与双手](images/rain-hoods.png)、[手握雨伞](images/gait24.png)和[潜水姿势](images/sea-poses.png)的静态对照。
 
 以下为随本版源码存档的内置生图提示词，包含先前版本。原图保存在 game 或 pc 目录，点击文件名阅读相应的绘制要求和参考图名。角色署名见 [素材说明](ASSETS.md)。
 
 - [agendaicons.png](art/agendaicons.txt)
+- [annual.png](art/annual.txt)
 - [bagturn.png](art/bagturn.txt)
 - [bagwalk.png](art/bagwalk.txt)
 - [cabincut.png](art/cabincut.txt)
 - [cabinsit.png](art/cabinsit.txt)
 - [coastwork.png](art/coastwork.txt)
+- [coatbox.png](art/coatbox.txt)
 - [coatbubblesora.png](art/coatbubblesora.txt)
 - [coatmomolulu.png](art/coatmomolulu.txt)
 - [coatshiorin.png](art/coatshiorin.txt)
@@ -21,7 +23,11 @@
 - [divereef.png](art/divereef.txt)
 - [divesouls.png](art/divesouls.txt)
 - [divewreck.png](art/divewreck.txt)
+- [dreamcabin.png](art/dreamcabin.txt)
+- [dreamstreet.png](art/dreamstreet.txt)
+- [dreamwhale.png](art/dreamwhale.txt)
 - [foamstep.png](art/foamstep.txt)
+- [glassletter.png](art/glassletter.txt)
 - [harborwear.png](art/harborwear.txt)
 - [keepsake.png](art/keepsake.txt)
 - [littlethings.png](art/littlethings.txt)

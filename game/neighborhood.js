@@ -70,7 +70,7 @@ function admit(v){
  Object.assign(v,{settled:clock(),bed:innGuests().length,job:-1,visits:0,path:[],talking:null,line:'钥匙我会好好收着。谢谢你！',rescued:!!v.critical,vitality:100,fright:0,dazed:0,unsettled:0,savings:0,shifts:0});
  for(const k of ['until','water','critical','naturalUntil','cause','beach','former','farewell','drop'])delete v[k];
  a.push(v);const note=travelName(v.id)+(v.rescued?'得到了救治，':'')+'住进星灯旅舍。';
- keep('me',note);recordDay(note,'movein',{place:'inn',actors:[visitorId(v)],text:travelName(v.id)+'住进星灯旅舍。'});
+ keep('me',note);recordDay(note,'movein',{place:'inn',actors:[visitorId(v)],text:travelName(v.id)+'住进星灯旅舍。'},'inn-'+ v.id);
  homeEvent(v,note,'arrival');return true
 }
 // Count completed local shifts without replaying each offline day.

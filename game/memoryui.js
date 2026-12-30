@@ -74,7 +74,7 @@
    '<div class="row">'+(page?button('page/'+(page-1),'较新'):'')+(list.length>10?button('page/'+(page+1),'更早'):'')+
    (day!==today()?button('date/'+today(),'回到今天'):'')+'</div>'+
 
-   '<div class="row">'+btn('archive/chat','搜对话')+btn('archive/event','搜足迹')+btn('souvenirs','纪念匣')+btn('pier','小镇手账')+'</div>');
+   '<div class="row">'+btn('archive/chat','搜对话')+btn('archive/event','搜足迹')+btn('years/day/'+day,'编年史')+btn('souvenirs','纪念匣')+btn('pier','小镇手账')+'</div>');
   $('memoryDate').onchange=e=>{if(e.target.value)browse(e.target.value)}
  }
  function fullText(r){

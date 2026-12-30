@@ -130,6 +130,33 @@ public final class Main extends Activity {
   @JavascriptInterface public boolean chronicleMark(String uid,int star,boolean hidden){
    try{archive.mark(uid,star,hidden);return true;}catch(Exception e){return false;}
   }
+  @JavascriptInterface public String capsuleRead(int slot){
+   try{return archive.capsuleRead(slot);}catch(Exception e){return "";}
+  }
+  @JavascriptInterface public boolean capsuleWrite(int slot,String value,String expected){
+   try{return archive.capsuleWrite(slot,value,expected);}catch(Exception e){return false;}
+  }
+  // A physical hand-off needs a synchronous acknowledgement. The frequent
+  // autosave path can continue using apply() as before.
+  @JavascriptInterface public boolean capsuleCommit(String value){
+   if(value==null||value.length()>600000)return false;
+   String prior;
+   try{
+    new JSONObject(value).getJSONObject("S").getJSONArray("capsules");
+    prior=prefs.getString("save",null);
+   }catch(Exception invalid){return false;}
+   boolean saved=false;
+   try{
+    saved=prefs.edit().putString("save",value).commit()&&value.equals(prefs.getString("save",null));
+   }catch(Exception ignored){}
+   if(!saved){
+    // A failed commit can still update SharedPreferences in memory.
+    try{prefs.edit().putString("save",prior).commit();}catch(Exception ignored){}
+    return false;
+   }
+   try{if(notificationsOn())Tide.changed();}catch(Exception ignored){}
+   return true;
+  }
   @JavascriptInterface public String photoRead(int slot){
    try{return archive.photoRead(slot);}catch(Exception e){return "";}
   }

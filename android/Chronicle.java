@@ -75,6 +75,42 @@ final class Chronicle extends SQLiteOpenHelper {
  }
  // Existing installations already have chronicle.db. Add this isolated table
  // lazily so that opening old history does not depend on a new album.
+ // Private time capsules use neither album slots nor searchable log rows.
+ // Keep version-1 databases readable even when optional storage is full.
+ private SQLiteDatabase glassDb;
+ private synchronized SQLiteDatabase capsules(){
+  SQLiteDatabase db=getWritableDatabase();
+  if(glassDb!=db){
+   db.execSQL("CREATE TABLE IF NOT EXISTS capsule(slot INTEGER PRIMARY KEY CHECK(slot BETWEEN 0 AND 11),card TEXT NOT NULL)");
+   glassDb=db;
+  }
+  return db;
+ }
+ String capsuleRead(int slot){
+  if(slot<0||slot>=12)return "";
+  String sql="SELECT CASE WHEN length(card) BETWEEN 1 AND 100000 THEN card ELSE '!' END FROM capsule WHERE slot=?";
+  try(Cursor c=capsules().rawQuery(sql,new String[]{Integer.toString(slot)})){
+   return c.moveToFirst()?c.getString(0):"null";
+  }
+ }
+ boolean capsuleWrite(int slot,String value,String expected){
+  if(slot<0||slot>=12||value==null||value.isEmpty()||value.length()>100000||
+     expected==null||expected.isEmpty()||expected.length()>100000||
+     "null".equals(value)=="null".equals(expected)||"!".equals(value))return false;
+  SQLiteDatabase db=capsules();
+  db.beginTransaction();
+  try{
+   if(!expected.equals(capsuleRead(slot)))return false;
+   if("null".equals(value))db.delete("capsule","slot=?",new String[]{Integer.toString(slot)});
+   else{
+    ContentValues row=new ContentValues();
+    row.put("slot",slot);row.put("card",value);
+    db.insertOrThrow("capsule",null,row);
+   }
+   if(!value.equals(capsuleRead(slot)))return false;
+   db.setTransactionSuccessful();return true;
+  }finally{db.endTransaction();}
+ }
  private SQLiteDatabase albumDb;
  private synchronized SQLiteDatabase album(){
   SQLiteDatabase db=getWritableDatabase();

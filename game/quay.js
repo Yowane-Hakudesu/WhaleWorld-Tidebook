@@ -137,7 +137,7 @@ function dayTimeline(value=''){
  openPanel('我的时光轴',mailNav('day')+'<div class="postCaption">'+btn('letters/day/'+localDate(shift(-1)),'前一天')+'<b>'+date+'</b>'+(shift(1)<=clock()?btn('letters/day/'+localDate(shift(1)),'后一天'):btn('letters/day','今天'))+'</div>'+
  '<form id="postDate"><input type="date" aria-label="跳到日期" required max="'+localDate(clock())+'" value="'+date+'"><button>翻到这天</button></form><small>个人档案 · 从新到旧。对话原文默认收起。</small>'+btn('memories/date/'+date,'展开当天 · 原话与核对')+
  (rows||'<p class="paper">这天还没有留下记录。</p>')+
- '<div class="row">'+(page?btn('letters/day/'+date+'_'+(page-1),'较新'):'')+(list.length>12?btn('letters/day/'+date+'_'+(page+1),'更早'):'')+btn('archive/event','搜索档案')+'</div>','timeline152');
+ '<div class="row">'+(page?btn('letters/day/'+date+'_'+(page-1),'较新'):'')+(list.length>12?btn('letters/day/'+date+'_'+(page+1),'更早'):'')+btn('archive/event','搜索档案')+btn('years/day/'+date,'编年史')+'</div>','timeline152');
  $('postDate').onsubmit=e=>{e.preventDefault();dayTimeline(e.target.elements[0].value)}
 }
 

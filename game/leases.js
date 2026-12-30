@@ -318,7 +318,7 @@ function commitLease(v,q,t){
  renumberBeds();
  const name=homeTitle(v);
  guestMilestone(v,'从'+old+'搬到'+name+'，用自己的工钱交了 '+rentFee+' 枚房租。','我把钥匙攥了一路。这几天想试试，住在'+name+'，早晨第一眼会看见什么。');
- recordDay(nameOf(v)+'搬进了'+name+'。','movein',{mirror:true});
+ recordDay(nameOf(v)+'搬进了'+name+'。','movein',{mirror:true},'move-'+ v.id);
  finishOuting(v,nameOf(v)+'搬到了'+name+'。原来的位置空出来了。')
 }
 function frontDesk(v,q,t){

@@ -1,6 +1,6 @@
 {
   "name": "whaleworld",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "productName": "Whale World",
   "main": "main.cjs",
   "private": true,

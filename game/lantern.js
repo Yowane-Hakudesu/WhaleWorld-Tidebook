@@ -263,7 +263,7 @@ function arriveHome(v){
  const old=homeTitle(v);v.home=house;v.homeUntil=clock()+120000;v.savings-=homeFee;renumberBeds();
  const name=homeTitle(v);
  guestMilestone(v,'从'+old+'搬进了'+name+'，交了 '+homeFee+' 枚安家费。','第一次打开'+name+'的门。'+lanternHomes[house-1][5]+'从前的小物件都带来了，今晚想给自己留一盏灯。');
- v.greetingUntil=clock()+4800;recordDay(travelName(v.id)+'搬进了'+name+'。','movein',{mirror:!!pierMods.leases?.finished,actors:[visitorId(v)],place:guestHome(v)});
+ v.greetingUntil=clock()+4800;recordDay(travelName(v.id)+'搬进了'+name+'。','movein',{mirror:!!pierMods.leases?.finished,actors:[visitorId(v)],place:guestHome(v)},'move-'+ v.id);
  finishOuting(v,travelName(v.id)+'住进了'+name+'。可以去新家坐坐了。')
 }
 function completeErrand(v,s,t,dt){

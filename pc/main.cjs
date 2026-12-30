@@ -37,6 +37,7 @@ function bridge(){
   save:v=>{const a=JSON.parse(v);db.put('save',v);tray?.setToolTip(('Whale World · 溟月 · '+a.where+' · '+a.doing).slice(0,90));return true},
   chronicleAdd:db.insert,chronicleRead:db.list,chronicleMark:db.mark,
   photoRead:db.photoRead,photoWrite:db.photoWrite,
+  capsuleRead:db.capsuleRead,capsuleWrite:db.capsuleWrite,capsuleCommit:db.capsuleCommit,
   shoreRead:p=>db.get('shore'+Number(p))||'[]',shoreWrite:(p,v)=>{db.put('shore'+Number(p),v);return true},
   notificationsOn:()=>trayOn,notifications:v=>{notify(v);return trayOn},
   motion:v=>shake=!!v,hasAI:()=>configured

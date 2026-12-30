@@ -252,7 +252,7 @@ function photoDetail(row,confirm=false,message=''){
   btn('photolife/open/'+row.key,'再想想')+btn('photolife/confirm/'+row.key,'确认删除','option pbRed')+'</div>':
   '<div class="pbRow">'+(p?btn('photolife/star/'+row.key,p.star?'★ 取消珍藏':'☆ 珍藏','major'):'')+
   btn('photolife/drop/'+row.key,'删除')+'</div>'+nav;
- photoPage(header+card+controls,message,confirm?'photodrop':'photodetail')
+ photoPage(header+card+controls+(p&&!confirm&&pierMods.capsule?.fromPhoto?.(row)||''),message,confirm?'photodrop':'photodetail')
 }
 function photoAction(k,t){
  if(k==='all'||k==='stars')albumStars=k==='stars';

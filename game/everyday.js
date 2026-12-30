@@ -62,10 +62,13 @@ function rollDate(){
  writePage();b.date=localDate(clock());b.events=[]
 }
 // press is a public summary for the paper, or false to keep this entry in the journal.
-function recordDay(text,kind='life',press){
+function recordDay(text,kind='life',press,evidence=''){
  if(!S.book||!text)return;rollDate();
  const b=S.book,note=short(text,100);
- storeEntries([entry('event','me',locationName()+' · '+text)]);
+ const fact=entry('event','me',locationName()+' · '+text);
+ if(/^(?:inn|move|song|replay)-[a-z0-9]{1,24}$/.test(evidence))fact.uid='y1-'+evidence+'-'+fact.uid;
+ storeEntries([fact]);
+ if(/^replay-[a-z0-9]{1,24}$/.test(evidence))return;
  if(b.events.at(-1)?.note===note&&!press?.key)return;
  observeDay(kind,note,press);b.events.push({note,kind,at:clock(),site:locationName()});b.events=b.events.slice(-32)
 }

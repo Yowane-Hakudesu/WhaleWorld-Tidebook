@@ -1,0 +1,49 @@
+/* The three static story illustrations retain their native 3:2 aspect.
+   Object buttons have text equivalents. The dots do not block scrolling. */
+#phone #sheet .lunaBook,#phone #sheet .nightShelf{
+ --ink:#183756;--deep:#163454;--warm:#ffdd96;--moon:#fff3c5;
+ max-width:930px;margin:2px auto 6px;color:var(--ink);text-align:left;
+ font-size:15px;line-height:1.55;overflow-wrap:anywhere
+}
+#phone #sheet .nightShelf{max-width:620px}
+#phone #sheet .lunaBook p,#phone #sheet .nightShelf p{padding:0;margin:6px 0 10px;color:inherit;line-height:1.62;font-size:inherit}
+#phone #sheet .lunaTabs,#phone #sheet .lunaChips,#phone #sheet .lunaDock,#phone #sheet .lunaGo{position:static;display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:7px;padding:0;margin:9px 0 12px;background:none;box-shadow:none;width:auto;height:auto;box-sizing:border-box}
+#phone #sheet .lunaGo{max-width:370px;margin:8px auto}
+#phone #sheet .lunaBook button,#phone #sheet .lunaDock button,#phone #sheet .lunaGo button{min-width:0;flex:1 1 0;white-space:normal;min-height:41px;padding:7px 5px;line-height:1.38;font-size:15px;letter-spacing:.02em;text-align:center;justify-content:center}
+#phone #sheet .lunaBook .picked{border-radius:11px;border:1px solid #1d3b59;background:linear-gradient(#375f88,#1c3f64);color:#fff4c9;border-color:#244260;box-shadow:0 3px #102b43,inset 0 2px #93b7ce6b}
+#phone #sheet .lunaBook .known{border-radius:11px;border:1px solid #e8c886;box-shadow:0 2px #b89566;background:#f5ebc8;color:#714326;border-color:#e8c886}
+#phone #sheet .lunaLayout{isolation:isolate;box-sizing:border-box;border-radius:21px;background:linear-gradient(144deg,#142d4c,#1f476a 64%,#233655);padding:10px;box-shadow:0 4px #0b2943,inset 0 0 0 1px #93c3d7}
+#phone #sheet .lunaWindow{position:relative;aspect-ratio:3 / 2;width:100%;box-sizing:border-box;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #d7b785;background:#163b5a;touch-action:pan-y}
+#phone #sheet .lunaWindow img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;pointer-events:none}
+#phone #sheet .lunaBook .lunaTouch{display:grid;grid-template:100% / 100%;place-items:center;position:absolute;width:clamp(42px,14%,84px);height:auto;min-height:0;aspect-ratio:1;transform:translate(-50%,-50%);background:none;padding:0;border:0;box-shadow:none;isolation:isolate;border-radius:50%;touch-action:pan-y;transition:none}
+#phone #sheet .lunaBook .lunaTouch i{display:block;width:77%;height:77%;box-sizing:border-box;border:2px solid #ffefb5;border-radius:50%;box-shadow:0 0 0 1px #45284e9c,0 0 14px 2px #ffcd5290,inset 0 0 10px #fffcc674}
+#phone #sheet .lunaTouch.remembered i{border-color:#baffea;box-shadow:0 0 0 1px #12515c,inset 0 0 5px #68fae683}
+#phone #sheet .lunaTouch.remembered i::after{content:"✓";color:#fcfff8;position:absolute;right:1%;bottom:6%;font-style:normal;font-size:12px;width:18px;height:18px;line-height:18px;background:#146761;border:1px solid #edfff0;border-radius:100%}
+#phone #sheet .lunaBook .lunaTouch:focus-visible i,#phone #sheet .lunaBook .lunaTouch[aria-pressed="true"] i{width:91%;height:91%;border-style:dashed;background:#fff0a91a;border-width:3px}
+#phone #sheet .lunaWords{min-width:0}
+#phone #sheet .lunaWords .lunaChips{margin:13px 0 5px}
+#phone #sheet .lunaExcerpt{color:#f6fcfa;padding:7px 3px 4px;line-height:1.64}
+#phone #sheet .lunaExcerpt small{font-size:13px;color:#abdfe7;line-height:1.55;display:block}
+#phone #sheet .lunaExcerpt b{font-size:15px;color:var(--warm)}
+#phone #sheet .lunaBook .lunaResult{color:var(--moon);margin-bottom:2px}
+#phone #sheet .lunaBook .lunaHint{color:#ceefef;font-size:13px;margin:2px 0}
+#phone #sheet .lunaBook .lunaEnd{border-top:1px solid #84a6bb88;padding-top:8px;color:var(--warm);margin-bottom:0}
+#phone #sheet .lunaExcerpt .lunaChips button{background:linear-gradient(#fff8d7,#ffc883);border-color:#cfa063;color:#573b25;box-shadow:0 3px #9f673c}
+#phone #sheet .lunaBook .lunaDock{margin-top:16px}
+#phone #sheet .nightShelf h3,#phone #sheet .nightShelf h4{color:#224e73;margin:14px 0 5px}
+#phone #sheet .nightEntry{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:16px;text-align:left;background:linear-gradient(115deg,#112c50,#255b7c);padding:8px;color:#ffebb1;width:100%;border:1px solid #507e8e;box-shadow:0 3px #123551;border-radius:16px;margin:10px auto}
+#phone #sheet .nightEntry img{width:100%;height:auto;border-radius:11px;aspect-ratio:3/2;image-rendering:auto}
+#phone #sheet .nightEntry small{color:#cdece7;display:block;font-size:13px;line-height:1.6;margin-top:4px}
+@media(max-width:389px){
+ #phone #sheet .lunaBook button,#phone #sheet .lunaDock button,#phone #sheet .lunaGo button{font-size:13px;padding:5px 2px}
+ #phone #sheet .lunaBook .lunaTabs button{letter-spacing:0}
+ #phone #sheet .lunaLayout{padding:8px}
+ #phone #sheet .lunaBook,#phone #sheet .nightShelf{font-size:14px}
+ #phone #sheet .lunaWords .lunaChips{gap:5px}
+}
+#phone #sheet .lunaBook{container-type:inline-size}
+@container (min-width:708px){
+ #phone #sheet .lunaLayout{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(228px,1fr);gap:18px;padding:14px;align-items:center}
+ #phone #sheet .lunaWords .lunaChips{margin-top:7px}
+ #phone #sheet .lunaExcerpt{padding:10px 4px}
+}
