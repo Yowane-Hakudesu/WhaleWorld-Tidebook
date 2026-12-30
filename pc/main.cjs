@@ -1,4 +1,4 @@
-const {app,BrowserWindow,Menu,Tray,ipcMain,safeStorage,screen,session}=require('electron');
+const {app,BrowserWindow,Menu,Tray,ipcMain,safeStorage,screen,session,powerMonitor}=require('electron');
 const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url');
 const AI=require('./ai.cjs'),sample=require('./motion.cjs')();
 const root=path.join(__dirname,'game'),page=pathToFileURL(path.join(root,'index.html')).href;
@@ -7,16 +7,16 @@ fs.mkdirSync(folder,{recursive:true});app.setPath('userData',folder);
 const {appId,initIdentity,showNotice,clearNotices}=require('./notifications.cjs');
 app.setName('Whale World');
 app.setAppUserModelId(appId);
-let win,db,moveUntil=0,mini=false,previous,shake=true,tray,closing=false,configured=false,trayOn=false;
+let win,db,buddy,moveUntil=0,mini=false,previous,shake=true,tray,closing=false,configured=false,trayOn=false;
 function send(k,...a){if(win&&!win.isDestroyed())win.webContents.send(k,...a)}
 function restore(){if(win){win.restore();win.show();win.focus()}}
 function notify(on){
  trayOn=!!on;db.put('tray',String(trayOn));
- if(!on){clearNotices();tray?.destroy();tray=null;return}
+ if(!on){buddy?.clear();clearNotices();tray?.destroy();tray=null;return}
  if(tray)return;
  initIdentity();
  tray=new Tray(path.join(__dirname,'whale.ico'));tray.setToolTip('Whale World');
- tray.setContextMenu(Menu.buildFromTemplate([{label:'回到溟月',click:restore},{label:'停止陪伴并退出',click:()=>win.close()}]));
+ tray.setContextMenu(Menu.buildFromTemplate([{label:'回到溟月',click:restore},{label:'桌边陪伴设置',click:()=>{restore();send('buddy:host',{type:'panel'})}},{label:'停止陪伴并退出',click:()=>win.close()}]));
  tray.on('click',restore);tray.on('balloon-click',restore)
 }
 const alerts=require('./alerts.cjs')();
@@ -71,7 +71,7 @@ function bridge(){
  ipcMain.on('notice',(e,kind,line)=>{
   if(!ok(e)||!trayOn||!tray||win.isVisible()&&!win.isMinimized()||closing)return;
   const msg=alerts(kind,line,Date.now());
-  if(msg)showNotice(msg,tray,restore,()=>trayOn&&!closing&&!win.isDestroyed()&&(!win.isVisible()||win.isMinimized()))
+  if(msg&&!buddy?.post(kind))showNotice(msg,tray,restore,()=>trayOn&&!closing&&!win.isDestroyed()&&(!win.isVisible()||win.isMinimized()))
  });
  ipcMain.on('window',(e,k)=>{
   if(!ok(e))return;
@@ -100,9 +100,11 @@ function boot(){
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());
  win.webContents.on('before-input-event',(e,i)=>{if(i.control&&['r','R'].includes(i.key))e.preventDefault()});
  bridge();notify(db.get('tray')==='true');
+ buddy=require('./buddy.cjs').createBuddy({BrowserWindow,ipcMain,screen,session,powerMonitor,db,host:win,page,restore,
+  watching:()=>trayOn&&!!tray&&!closing&&!win.isDestroyed()&&(!win.isVisible()||win.isMinimized())});
  const visibility=()=>{
   const hidden=!win.isVisible()||win.isMinimized();
-  if(!hidden)clearNotices();
+  if(!hidden){clearNotices();buddy?.clear()}
   send('background',hidden)
  };
  for(const e of ['minimize','hide','show','restore'])win.on(e,visibility);
@@ -117,8 +119,8 @@ function boot(){
  win.on('move',()=>track(...win.getPosition()));
  win.on('resize',()=>moveUntil=Date.now()+480);
  win.on('minimize',()=>{if(trayOn)win.hide()});
- win.on('close',e=>{if(closing)return;e.preventDefault();closing=true;send('quit');setTimeout(()=>app.quit(),750)});
+ win.on('close',e=>{if(closing)return;e.preventDefault();closing=true;buddy?.destroy();send('quit');setTimeout(()=>app.quit(),750)});
  win.loadURL(page);
 }
 if(!app.requestSingleInstanceLock())app.quit();
-else {app.on('second-instance',restore);app.whenReady().then(boot);app.on('will-quit',()=>{clearNotices();db?.close()})}
+else {app.on('second-instance',restore);app.whenReady().then(boot);app.on('will-quit',()=>{buddy?.destroy();clearNotices();db?.close()})}

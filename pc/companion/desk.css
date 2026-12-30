@@ -1,0 +1,71 @@
+:root{color-scheme:light;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#fff6db;--rim:#edc17c;--navy:#132845}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+html,body,main{width:100%;height:100%;background:transparent;margin:0;overflow:hidden;position:relative}
+main{cursor:grab;touch-action:none}
+.drag main{cursor:grabbing}
+canvas,img{display:block;-webkit-user-drag:none}
+button{appearance:none;color:inherit;border:0;background:transparent;font:inherit;cursor:pointer;padding:0}
+button:hover,button:focus-visible{color:#ffe099;outline:none}
+button:active{background-color:#346981}
+button:disabled{opacity:.58;cursor:default}
+nav{position:absolute;display:flex;align-items:stretch;justify-content:center;top:3px;right:3px;z-index:4;
+ background:#102646f7;border:1px solid #edca87;border-radius:24px;overflow:hidden;box-shadow:0 2px 3px #00102740;
+ visibility:hidden;opacity:0;pointer-events:none;transition:opacity .12s ease-out}
+.over nav,.prompt nav{visibility:visible;opacity:1;pointer-events:auto}
+.drag nav,.drag #state{opacity:0;pointer-events:none}
+nav button{height:25px;font-size:12px;min-width:24px;padding:0 8px;font-weight:550;letter-spacing:.02em}
+nav button+button{border-left:1px solid #386080}
+nav button:hover{background-color:#285374}
+nav [data-act=close]{font-size:17px;color:#ffd78b}
+#look{position:absolute;width:93%;left:3.5%;bottom:2%;height:auto;z-index:1;filter:drop-shadow(0 2px 2px #17284844)}
+#feet{z-index:0;position:absolute;bottom:3.8%;width:44%;left:28%;background:#17294142;border-radius:100%;height:5%;filter:blur(1px)}
+#room{position:absolute;bottom:0;width:100%;height:auto}
+#state,#bite{position:absolute;z-index:2;max-width:96%;font-weight:600;text-align:center;
+ white-space:nowrap;left:50%;transform:translateX(-50%);border-radius:20px;line-height:1.6;
+ font-size:clamp(10px,6.4vw,13px);padding:2px 10px;letter-spacing:.02em;box-shadow:0 2px 3px #1c325434}
+#state{top:3px;background:#0e2947f5;color:#ffdf98;border:1px solid #e9c576;pointer-events:none}
+#state:empty{display:none}
+#state.running{color:#ddf7ed;background:#0c434d;border-color:#81c5b4;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.over #state{top:auto;bottom:0}
+#bite{bottom:0;background:#ffebbb;color:#503215;border:2px solid #c78547;line-height:1.9;z-index:4}
+.prompt #state{display:none}
+#bite:hover{background:#ffcd76}
+.pet #room,.cabin #look,.cabin #feet,.cabin [data-act=edge]{display:none}
+/* Lay out two unobstructed strips for the commands and confirmation.
+   Visibility changes immediately on pointer exit, before a reply moves up. */
+.pet:is(.over,.prompt):not(.drag) #look{width:79%;left:10.5%;bottom:18%}
+.pet:is(.over,.prompt):not(.drag) #feet{bottom:19.5%}
+.pet:not(.over):not(.prompt):has(#state:not(:empty)) #look{width:89%;left:5.5%}
+.pet .figureButtons{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:99%}
+.pet .figureButtons button{padding:0 clamp(4px,3.1vw,7px);font-size:clamp(10px,6.5vw,13px);height:clamp(22px,13vw,26px)}
+.pet .figureButtons [data-act=close]{font-size:17px}
+.cabin #state{left:10px;transform:none;bottom:12px;top:auto}
+.cabin .figureButtons{left:auto;right:7px}
+.port{position:absolute;inset:3px 3px 5px;border-radius:14px;
+ background:#163652;overflow:hidden;box-shadow:0 3px #111c37,0 0 0 1px #13243d;border:2px solid #e7c47d}
+#lens{width:100%;height:calc(100% - 27px);image-rendering:pixelated}
+.caption{height:27px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 12px;font-size:12px;border-top:1px solid #88b8c588;color:#c5e4ef;letter-spacing:.03em}
+.caption b{font-size:13px;color:#ffe09c;letter-spacing:.1em}
+#view nav{top:6px;right:6px}
+#post{cursor:default}
+#bottle{position:absolute;inset:0;background:none;display:block;filter:drop-shadow(0 2px 2px #07163061)}
+#bottle img{width:100%;height:100%;object-fit:contain}
+#bottle:after{content:"";position:absolute;width:9px;height:9px;right:16%;top:19%;background:#ffba3b;border:2px solid #fff9dc;border-radius:50%}
+#bottle:hover{filter:drop-shadow(0 1px 4px #ffe4a3)}
+#dismiss{display:none;position:absolute;right:2px;top:0;width:21px;height:21px;border-radius:50%;background:#142c4b;color:#ffe9af;
+ border:1px solid #ecba68;font-size:15px;line-height:17px}
+.over #dismiss{display:block}
+#letter{position:absolute;inset:3px 4px 6px;border-radius:18px;background:linear-gradient(105deg,#fff8df,#f7eacc);
+ color:#16344b;box-shadow:0 3px #825532,0 0 0 1px #152745;overflow:hidden;
+ border:2px solid #eac085;padding:13px 15px;cursor:grab}
+#letter h2{font-size:16px;color:#155568;margin:0 0 7px;letter-spacing:.05em}
+#letter p{font-size:13.5px;line-height:1.55;margin:0;width:85%}
+.paperButtons{display:flex;gap:6px;position:absolute;bottom:12px;left:15px}
+.paperButtons button{background:#1e5263;color:#fff7dc;font-size:12.5px;border-radius:8px;padding:6px 12px;box-shadow:0 2px #133949}
+.paperButtons button+button{background:#ffe5ac;color:#684022;box-shadow:0 2px #c28c58}
+.paperButtons button:hover{filter:brightness(1.08)}
+.expanded #bottle{inset:auto 5px 13px auto;width:78px;height:83px}
+.expanded #bottle:after,.expanded #dismiss{display:none}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}

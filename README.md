@@ -4,8 +4,8 @@
 
 <p align="center">
   <strong>和鲸鱼娘溟月一起，在跟着本地时间生活的海岛上住下来。</strong><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.0/WhaleWorld-1.6.0-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.0/WhaleWorld-1.6.0.apk"><strong>Android APK</strong></a><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.6.0">v1.6.0</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.1/WhaleWorld-1.6.1-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.1/WhaleWorld-1.6.1.apk"><strong>Android APK</strong></a><br>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.6.1">v1.6.1</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
 </p>
 
 <img align="right" width="32%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸和摆尾">
@@ -18,7 +18,7 @@
 
 <br clear="all">
 
-[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [聊天与记忆](#memory) · [照护](#care) · [双端操作](#play) · [AI 与存档](#local)
+[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [聊天与记忆](#memory) · [照护](#care) · [桌宠](#buddy) · [双端操作](#play) · [AI 与存档](#local)
 
 <a id="start"></a>
 ## 第一天，从广场出发
@@ -95,7 +95,7 @@
 <a id="home"></a>
 ## 她的小屋，也有她自己的计划
 
-点头像打开 **她的生活**。在小屋布置家具，换上蓝白女仆装、柠檬雨衣、星星睡衣或海风浴衣。每套都有 48 个生活姿势，试试坐在长椅晃脚、凑近看东西、甩掉雨水。
+点头像打开 **她的生活**。在小屋布置家具，换上蓝白女仆装、柠檬雨衣、星星睡衣或海风浴衣。每套都有 52 个生活姿势，试试坐在长椅晃脚、凑近看东西、甩掉雨水。
 
 **清晨**　她可能抱着枕头赖五分钟床，也可能被雷声惊醒。起床后叠被、擦窗、拉窗帘。穿连帽雨衣时双手空着，遇见街坊能一起伸手接雨滴。回家把湿雨衣挂好。
 
@@ -150,6 +150,21 @@
 
 **离开前记得上岸。** 深水、饥饿和重伤按真实时间结算。受伤时点状态栏包扎。自动控制下她会呼救，等待街坊或你来帮忙，不会自行花钱治疗。长期挨饿或生命垂危，溟月可能变成小幽灵。去找能听见她的朋友，回到灯塔点灯，就能免费归来。海岸旅人也需要及时援助，离世后可以翻名册、献上海花。
 
+<a id="buddy"></a>
+## 在 Windows 桌角陪你读一会儿
+
+按 **F8** 打开桌边陪伴。把透明桌宠拖到工作区边缘，看看她走走、坐坐、打哈欠。双击回到小镇。喂蛋糕需要你确认，会从背包取一块。
+
+<p align="center">
+ <img width="47%" src="images/buddy-cabin.png" alt="床边读书的溟月">
+ <img width="47%" src="images/buddy-scene-tower.png" alt="桌边天气窗里的灯塔">
+</p>
+
+- **桌面小屋**　看看她擦窗、整理被子、捧书或睡觉。衣装和天气与小镇同步。
+- **专注陪伴**　设定 1 至 180 分钟，溟月也会翻书。结束提醒可以关闭。
+- **天气窗**　把灯塔、海滩、牧场或小屋放到另一块屏幕。可以选择省电或固定帧率。
+- **漂流瓶来信**　开启后台陪伴后，可把普通通知换成桌角小信件，随时静音或切回。桌边窗口只显示游戏内容，不读取桌面。
+
 <a id="play"></a>
 ## 在电脑与手机上游玩
 
@@ -164,11 +179,12 @@
 | B、C、M、J | 背包、聊天、地图、小本子 |
 | R、L、N、T | 居民册、小镇生活、街角来信、天气手账 |
 | H、P | 她的生活、海岛相册 |
+| F8 | 桌边陪伴 |
 | Tab、F9、F11、Esc | 收起侧栏、置顶小窗、全屏、收起面板 |
 
 开启 **后台陪伴** 后最小化，托盘里会继续过日子。点通知或托盘图标回到小镇。到访、奇景、心事和求助有不同的通知表情，可以单独静音。点窗口关闭按钮退出。
 
-**Android 10 及以上**　安装 APK（构建 10801）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
+**Android 10 及以上**　安装 APK（构建 10802）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
 
 **升级前先备份。** 请按游戏版本从低到高安装，避免用旧版写回高版本存档。已经体验较新版本的玩家请直接选同版或更新的正式包。
 

@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-1.6.0 正式版「一座真正运转的小镇」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.6.0.1`，Android 版本码为 `10801`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.6.1 正式版「屏幕边的小鲸鱼」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.6.1.1`，Android 版本码为 `10802`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## Windows x64
 
@@ -40,7 +40,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | `game/index.html`、`game/life.js`、`game/world.js` | 加载顺序、时钟、主循环、地图和陆地路径 |
 | `game/desktop.js`、`game/swim.js` | 键盘续步、N、H、P 键入口、游泳与水中朝向 |
 | `game/living.js`、`game/livingui.js`、`game/living.css` | 她的生活、前台行程、中断检查、本地问答、动作册 |
-| `game/livingframes.js`、`game/livingart.js` | 四套装扮、192 个生活动作组合、尾根坐标、小物和画签 |
+| `game/livingframes.js`、`game/livingart.js` | 四套装扮、208 个生活动作组合、尾根坐标、小物和画签 |
 | `game/homelife.js`、`game/ownwish.js`、`game/tidewalk.js` | 家务、口味、起床、零钱购物、画签、顺路拾贝 |
 | `game/photobook.js`、`game/photobook.css` | 从渲染中的游戏画布取景、预览与本机保存 |
 | `game/homebook.js`、`game/apprentice.js`、`game/guestroom.js` | 安家手账、工位预约、到岗试工和独立客房 |
@@ -58,6 +58,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | `game/leases.js`、`game/circle.js`、`game/togs.js` | 安家、生计、居民关系、衣装和天候 |
 | `game/porch.js`、`game/ripples.js`、`game/pinshop.js` | 窗帘、雨衣、睡眠、长期心愿、送礼及发卡 |
 | `game/gazette.js`、`game/notices.js` | 日报和公共留言的发布与追溯 |
+| `game/desktopbuddy.js`、`pc/buddy.cjs`、`pc/buddypreload.cjs`、`pc/companion/` | 透明桌宠、小屋、专注、天气窗与漂流瓶。伴随窗口只收渲染数据和白名单事件 |
 | `tests/` | 浏览器回归测试、Android 侧测试探针 |
 
 ## 回归测试
@@ -115,7 +116,7 @@ node tests/startup151.cjs
 
 ```powershell
 foreach ($test in Get-ChildItem tests -Filter *.cjs) {
-    if ($test.BaseName -in 'baytest','fixture') { continue }
+    if ($test.BaseName -in 'baytest','fixture','buddy161') { continue }
     node $test.FullName
     if ($LASTEXITCODE) { throw $test.Name }
 }

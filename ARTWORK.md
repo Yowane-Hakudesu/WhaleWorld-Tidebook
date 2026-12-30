@@ -1,18 +1,20 @@
-# 原画与提示词 · 一座真正运转的小镇
+# 原画与提示词 · 屏幕边的小鲸鱼
 
-八名街坊各有一张值班、庆典和家居动作表，另有四张两人合用的雨衣表。居民合计使用 256 个动作位置。雨衣表只保留带兜帽的角色和自然手势。旅人的两套节日装使用独立的 16 格图集，鲸尾与转身同步。溟月增加窗帘、衣架、接雨、睡过头、歪头、晃腿、甩雨和试戴发卡等 48 个衣装组合。所有动作与既有图集一起在衣橱和动作册验证。
+透明桌面小屋和贝壳玻璃瓶由内置生图工具绘制。溟月按四套衣服补齐捧书、翻页、打哈欠、吃蛋糕 16 个动作，生活册共 208 格。小屋场景通过窗户绘制实时天气，在桌面和主游戏中复用同一条活动鲸尾。
 
 以下为随本版源码存档的内置生图提示词，包含先前版本。原图保存在 game 或 pc 目录，点击文件名阅读相应的绘制要求和参考图名。角色署名见 [素材说明](ASSETS.md)。
 
 
 - [bagturn.png](art/bagturn.txt)
 - [bagwalk.png](art/bagwalk.txt)
+- [cabincut.png](art/cabincut.txt)
 - [cabinsit.png](art/cabinsit.txt)
 - [coastwork.png](art/coastwork.txt)
 - [coatbubblesora.png](art/coatbubblesora.txt)
 - [coatmomolulu.png](art/coatmomolulu.txt)
 - [coatshiorin.png](art/coatshiorin.txt)
 - [coatyukinana.png](art/coatyukinana.txt)
+- [desktime.png](art/desktime.txt)
 - [foamstep.png](art/foamstep.txt)
 - [harborwear.png](art/harborwear.txt)
 - [keepsake.png](art/keepsake.txt)
@@ -26,6 +28,7 @@
 - [rainwalk.png](art/rainwalk.txt)
 - [roadsteps.png](art/roadsteps.txt)
 - [seagifts.png](art/seagifts.txt)
+- [seaglass.png](art/seaglass.txt)
 - [seasalt.png](art/seasalt.txt)
 - [starcase.png](art/starcase.txt)
 - [sunroom.png](art/sunroom.txt)

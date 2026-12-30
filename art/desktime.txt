@@ -1,0 +1,12 @@
+Whale World · desktime.png
+Built-in imagegen. Transparent PNG.
+Reference images from this project: keepsake.png
+
+Use case: stylized-concept. One tidy animation atlas with 16 whole-body acting poses of our own blue-haired chibi hero. Match the supplied reference exactly: very cute two-head-high, flowing wavy cobalt hair with turquoise tips, a hair loop sticking up, bright aqua eyes, soft white fin-shaped ears, dark crisp ink lines and painted cel shading. Same face, body scale, hair, headdress, original clothes, shoes. Each row keeps its original outfit and order from the reference. Row one dark navy blue maid outfit, white apron and lace headdress, blue flower clip. Row two bright yellow hooded raincoat with shiny blue rain boots. Row three pale lilac pajamas with yellow stars, pants and matching nightcap and slippers. Row four red floral yukata and red flower hairclip, white socks and sandals. 
+A PERFECT SQUARE 4 x 4 sheet with exactly four columns and four rows of individual fully clothed characters on true transparency. Approximately 15 percent empty space between sprites, every pose completely inside its equal-sized square. Action determined by COLUMN in every row. 
+First column: standing, both hands hold a thick open turquoise story book below her chin, looks down gently at pages with serene smile, reading carefully.
+Second column: standing, holding that same open teal book but clearly turning a cream paper page with right hand and grinning animatedly with bright eyes.
+Third column: big sleepy open-mouthed yawn with eyes squeezed shut and one little hand poised below lips, other arm dangling.
+Fourth column: cheerful cake eating, closed eyes smiling with puffed cheeks, entire small cream strawberry layer cake slice visible on little white plate in left hand and cake fork in right. 
+DO NOT add any speech bubbles, "Z", effect marks or mood symbols. Every character standing, shoes aligned. Characters holding books have eyes and mouth completely visible.
+All FOUR rows do these same actions. Keep poses different from original. No text, no grid lines, no borders or shadows, no floor, no furniture or backgrounds. Entire character transparent cutout isolated on its own, do not crop shoes or hair. NO TAIL is drawn: the engine adds a separate moving whale tail. No sea monsters, umbrellas or extra people.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whale World · 桌边陪伴</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="desk.js"></script>
+</head>
+<body>
+<main id="figure" hidden>
+  <canvas id="look" width="352" height="304" aria-label="溟月"></canvas>
+  <canvas id="room" width="780" height="520" aria-label="桌边小屋"></canvas>
+  <div id="feet"></div>
+  <output id="state"></output>
+  <nav class="figureButtons">
+    <button data-act="edge" title="让她回到屏幕下沿">贴边</button>
+    <button data-act="switch" title="切换桌宠与小屋">回屋</button>
+    <button data-act="cake" title="使用背包中的海莓蛋糕">蛋糕</button>
+    <button data-act="pause" aria-label="暂停桌边显示" title="暂停桌边显示与专注">Ⅱ</button>
+    <button data-act="close" aria-label="关闭桌宠" title="关闭桌宠和本次专注">×</button>
+  </nav>
+  <button id="bite" data-act="bite" hidden>确认吃掉背包里 1 块蛋糕</button>
+</main>
+<main id="view" hidden>
+ <section class="port">
+  <canvas id="lens" width="240" height="136" aria-label="游戏实景"></canvas>
+  <div class="caption"><b id="spot">潮汐灯塔</b><span id="sky"></span></div>
+  <nav>
+   <button data-act="next" title="切到下一处风景">换景</button>
+   <button data-act="pause" title="暂停桌边显示与专注">暂停</button>
+   <button data-act="close" aria-label="关闭天气窗" title="关闭天气窗">×</button>
+  </nav>
+ </section>
+</main>
+<main id="post" hidden>
+ <article id="letter" hidden>
+  <h2 id="from"></h2>
+  <p id="line"></p>
+  <div class="paperButtons">
+   <button data-act="back">回小镇</button>
+   <button data-act="close">收好信</button>
+  </div>
+ </article>
+ <button id="bottle" data-act="open" title="展开漂流瓶" aria-label="展开漂流瓶">
+  <img id="glass" draggable="false" alt="">
+ </button>
+ <button id="dismiss" data-act="close" title="收起漂流瓶" aria-label="收起漂流瓶">×</button>
+</main>
+</body>
+</html>

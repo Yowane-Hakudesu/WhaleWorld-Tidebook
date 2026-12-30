@@ -81,6 +81,7 @@ function tryLiving(){
  return pierMods.porch.freeTime()||homeLifeAuto()||ownWishAuto()||pierMods.ripples?.freeTime?.()
 }
 function mealPose(id){
+ if(id==='cake')return 'shortcake';
  if(id==='berry')return 'berry';
  if(id==='parcel')return 'bento';
  if(['soupCup','meal','porridge'].includes(id))return 'soup';

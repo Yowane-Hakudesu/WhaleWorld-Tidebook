@@ -13,5 +13,11 @@ contextBridge.exposeInMainWorld('whalePC',{
  on:(k,fn)=>{if(['shake','compact','response','quit','pulse','background'].includes(k))ipc.on(k,(_, ...a)=>fn(...a))},
  notice:(kind,line)=>ipc.send('notice',kind,line),
  command:k=>ipc.send('window',k),
+ buddy:{
+  command:(k,v)=>ipc.invoke('buddy:command',k,v),
+  on:fn=>{if(typeof fn==='function')ipc.on('buddy:host',(_,data)=>fn(data))},
+  frame:(ticket,value)=>ipc.send('buddy:frame',ticket,value),
+  bite:(ticket,result)=>ipc.send('buddy:bite',ticket,result)
+ },
  ai:(action,config)=>ipc.invoke('ai',action,config)
 })

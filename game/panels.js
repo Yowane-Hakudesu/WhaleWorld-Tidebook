@@ -21,7 +21,7 @@ function settings(){
  groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify',window.whalePC?'后台陪伴 · 最小化到托盘':'通知栏陪伴')+(window.whalePC?toggle('pcQuiet','接收桌面通知',!prefs.pcQuiet)+'<small>开启后台陪伴后，最小化仍会过日子。来访、奇景、心事和求助可在 Windows 提醒。后台不发起 AI 请求，点 × 退出。</small>':''))+
  groupBox('画面与声音',group('zoom',[[1,'标准'],[1.35,'近看'],[.76,'远眺']])+toggle('bubbles','对话气泡')+toggle('marks','地图名称')+toggle('night','跟随昼夜')+toggle('sound','互动音效'))+
  groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion',window.whalePC?'大幅摇动窗口':'摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
- '<small class="edition">Whale World　1.6.0 正式版 · 10801<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
+ '<small class="edition">Whale World　1.6.1 正式版 · 10802<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
  for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent)
 }
 function help(){

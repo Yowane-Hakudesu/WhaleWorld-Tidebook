@@ -1,0 +1,5 @@
+Whale World · seaglass.png
+Built-in imagegen. Transparent PNG.
+
+Use case: stylized-concept.
+Create one isolated square 2D pixel-art game inventory sprite for a sea island desktop companion. A single plump, short, small sea-glass aqua message bottle, leaning 30 degrees with its cork at the upper right, clear readable rolled ivory letter tied with red string inside. Amber cork, twine bow and tiny golden starfish charm at neck. Teal shadows, sunlit white pixel glints, dark navy silhouette outline. Cute chunky polished pixel illustration with clean upscaled pixel edges, legible at 48 pixels. Transparent background, no water, no ground shadow, no humans, no letters, no words, no UI. Entire object fully in frame centered and fills 82 percent of the square.

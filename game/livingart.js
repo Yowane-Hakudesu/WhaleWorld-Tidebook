@@ -12,7 +12,8 @@ const livingBooks=[
  ['seagifts','offer blush inspect seashell','送画签 害羞 凑近看 拾贝壳'],
  ['cabinsit','kickleft kickright tilt shake','晃左脚 晃右脚 歪头 甩雨水'],
  ['porch','curtain hanger palms alarm','拉窗帘 整理雨衣 接雨滴 睡过头'],
- ['starcase','unpin mirror pinfit pinshy','打开星盒 照镜子 试戴发卡 抿嘴笑']
+ ['starcase','unpin mirror pinfit pinshy','打开星盒 照镜子 试戴发卡 抿嘴笑'],
+ ['desktime','readbook pageturn slowyawn shortcake','捧书 翻页 打哈欠 享用莓果蛋糕']
 ];
 const livingScenes=livingBooks.flatMap(([key,names,labels])=>names.split(' ').map((name,i)=>({name,i,key,label:labels.split(' ')[i]})));
 const livingIndex=Object.fromEntries(livingScenes.map(row=>[row.name,row]));
@@ -134,6 +135,14 @@ function pixelLiving(x,y,face,name){
   if(face==='right')ctx.scale(-1,1);
   ctx.translate(-10,-12+Math.sin(hero.step*Math.PI)*1.2);
   frame(-3,-2,6,6,cream,brown);frame(-5,1,10,9,'#e7b273',brown);patch(0,5,'#3288ad')
+ }else if(name==='readbook'||name==='pageturn'){
+  frame(-10,-17,20,12,'#258690',navy);p(-9,-16,8,3,cream);p(1,-16,8,3,cream);p(-1,-16,2,10,light);
+  if(name==='pageturn'){frame(-4,-19+beat,6,9,cream,ochre);patch(-7,-16+beat,white)}
+ }else if(name==='slowyawn'){
+  frame(1,-20+beat,5,6,'#ffdebb',brown);p(7,-23,2,3,'#b5def0');p(10,-25,2,2,white)
+ }else if(name==='shortcake'){
+  frame(-7,-15,13,8,'#faac54',brown);p(-6,-14,11,2,white);p(-6,-11,11,1,white);
+  patch(0,-16,'#df5658');p(-9,-8,17,2,cream);p(8,-18+beat,2,8,navy);patch(8,-18+beat,cream)
  }else if(['unpin','mirror','pinfit','pinshy'].includes(name)){
   if(name==='unpin'){
    frame(-8,-20,16,7,'#a84e50',brown);frame(-9,-13,18,8,'#e98576',brown);p(-6,-12,12,4,cream)

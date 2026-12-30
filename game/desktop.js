@@ -26,7 +26,7 @@ if(window.whalePC) (() => {
  $('sideToggle').onclick=()=>{if(!sheet.hidden)closePanel();railVisible(!body.classList.contains('rail'))};
  $('miniToggle').onclick=()=>pc.command('compact');
  $('pcKeys').onclick=()=>openPanel('键盘与鼠标','<div class="pcShortcuts">'+[
-  ['W A S D / 方向键','移动或游泳'],['E','与近处的人或物互动'],['空格','自己逛 / 接手'],['C','聊天'],['M','去哪儿'],['B','背包'],['J','小本子'],['R','居民册'],['L','小镇生活'],['N','街角来信'],['H','她的生活'],['P','海岛相册'],['T','天气手账'],['Shift','瞄准冲刺，再点目的地'],['F','镜头跟随'],['Esc','收起面板或取消瞄准'],['Tab','展开 / 收起手账'],['F9','置顶小窗 / 还原'],['F11','全屏 / 还原']
+  ['W A S D / 方向键','移动或游泳'],['E','与近处的人或物互动'],['空格','自己逛 / 接手'],['C','聊天'],['M','去哪儿'],['B','背包'],['J','小本子'],['R','居民册'],['L','小镇生活'],['N','街角来信'],['H','她的生活'],['P','海岛相册'],['T','天气手账'],['Shift','瞄准冲刺，再点目的地'],['F','镜头跟随'],['Esc','收起面板或取消瞄准'],['Tab','展开 / 收起手账'],['F8','桌边陪伴设置'],['F9','置顶小窗 / 还原'],['F11','全屏 / 还原']
  ].map(([k,v])=>'<div><kbd>'+k+'</kbd>'+v+'</div>').join('')+'</div><p class="paper">鼠标点击行走，按住地图拖动，滚轮缩放。快速来回拖动标题栏会摇晃小镇，可在设置里关闭。</p>','keys');
  function railTick(){
   if(document.hidden||rail.offsetWidth===0)return;
@@ -86,6 +86,7 @@ if(window.whalePC) (() => {
    if(o)go(o.id);else show('靠近一点，再按 E。');return
   }
   if(k==='Tab'&&sheet.hidden){e.preventDefault();$('sideToggle').click()}
+  if(k==='F8'){e.preventDefault();$('deskToggle')?.click()}
   if(k==='F9')pc.command('compact');
   if(k==='F11'){e.preventDefault();pc.command('full')}
  });

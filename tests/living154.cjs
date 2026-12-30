@@ -42,7 +42,7 @@ if(out)fs.mkdirSync(out,{recursive:true});
    });
    if(w===320||w===390)await shot('living-'+w);
    await ev("hit('living/poses');readyLife()");
-   await ev("check(sheet.scrollWidth<=sheet.clientWidth+1,'gallery overflow');check(sheet.querySelectorAll('[data-living]').length===48,'pose count')");
+   await ev("check(sheet.scrollWidth<=sheet.clientWidth+1,'gallery overflow');check(sheet.querySelectorAll('[data-living]').length===52,'pose count')");
    if(w===360)await shot('book-360');
    await ev("closePanel();dispatch('people');hit('living');hit('living/walk');readyLife()");
    await ev("check(sheet.scrollWidth<=sheet.clientWidth+1,'walk overflow '+innerWidth);closePanel()");
@@ -77,9 +77,9 @@ if(out)fs.mkdirSync(out,{recursive:true});
     for(let d=0;d<4;d++){
      tails=0;frames=[];
      livingGallery(d);const cards=[...sheet.querySelectorAll('[data-living]')];
-     check(tails===48&&frames.length===48,'one whole tail per cell '+tails);
+     check(tails===52&&frames.length===52,'one whole tail per cell '+tails);
      cards.forEach((el,n)=>{bodyCounts.add(verify(el,d,n));cells++});
-     for(let n=0;n<48;n++){
+     for(let n=0;n<52;n++){
       tails=0;frames=[];studyLife(d,n,false);
       check(tails===1,'one tail');verify($('lifeStudy'),d,n);zooms++;
       tails=0;frames=[];hit('living/look/'+d+'-'+n+'-1');
@@ -90,7 +90,7 @@ if(out)fs.mkdirSync(out,{recursive:true});
     return {cells,zooms,flips,unique:bodyCounts.size}
    }finally{CanvasRenderingContext2D.prototype.drawImage=old}
   });
-  assert.deepEqual(metrics,{cells:192,zooms:192,flips:192,unique:192});
+  assert.deepEqual(metrics,{cells:208,zooms:208,flips:208,unique:208});
   console.log('PASS actual image layers',JSON.stringify(metrics));
   if(out){
    for(const d of [0,1,2,3]){

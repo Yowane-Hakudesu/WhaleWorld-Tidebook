@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 const runtime=process.env.WHALE_ELECTRON_DIST||'node_modules/electron/dist';
 if(!fs.existsSync(runtime+'/electron.exe'))throw Error('Install the Windows x64 Electron distribution first.');
-const out='../build/WhaleWorld-1.6.0-Windows',root=out+'/resources/app',src='./';
+const out='../build/WhaleWorld-1.6.1-Windows',root=out+'/resources/app',src='./';
 if(fs.existsSync(out))throw Error('Choose a clean build directory. Output already exists: '+out);
 {
  fs.cpSync(runtime,out,{recursive:true,filter:p=>!p.endsWith('electron.exe')&&!p.endsWith('default_app.asar')});
@@ -20,15 +20,17 @@ if(fs.existsSync(out))throw Error('Choose a clean build directory. Output alread
  const iconsNew=R.Data.IconFile.from(ico).icons.map(v=>v.data);
  for(const i of R.Resource.IconGroupEntry.fromEntries(res.entries))R.Resource.IconGroupEntry.replaceIconsForResource(res.entries,i.id,i.lang,iconsNew);
  for(const vi of R.Resource.VersionInfo.fromEntries(res.entries)){
-  vi.setFileVersion(1,6,0,1,1033);vi.setProductVersion(1,6,0,1,1033);
+  vi.setFileVersion(1,6,1,1,1033);vi.setProductVersion(1,6,1,1,1033);
   vi.setStringValues({lang:1033,codepage:1200},{FileDescription:'Whale World',ProductName:'Whale World',CompanyName:'Whale World',InternalName:'WhaleWorld',OriginalFilename:'WhaleWorld.exe'});
   vi.outputToResourceEntries(res.entries)
  }
  res.outputResource(exe);fs.writeFileSync(out+'/WhaleWorld.exe',Buffer.from(exe.generate()))
 }
 fs.mkdirSync(root,{recursive:true});
-for(const f of ['package.json','main.cjs','motion.cjs','alerts.cjs','notifications.cjs','ai.cjs','store.cjs','preload.cjs','roles.json','whale.ico'])fs.copyFileSync(src+f,root+'/'+f);
+for(const f of ['package.json','main.cjs','motion.cjs','alerts.cjs','notifications.cjs','ai.cjs','store.cjs','preload.cjs','buddy.cjs','buddypreload.cjs','roles.json','whale.ico'])fs.copyFileSync(src+f,root+'/'+f);
 fs.cpSync('emotes',root+'/emotes',{recursive:true});
+fs.mkdirSync(root+'/companion',{recursive:true});
+for(const f of ['index.html','desk.css','desk.js','seaglass.png','cabincut.png'])fs.copyFileSync(src+'companion/'+f,root+'/companion/'+f);
 fs.cpSync('../game',root+'/game',{recursive:true});
 fs.copyFileSync(fs.existsSync('../ASSETS.md')?'../ASSETS.md':'../build/publish/site/ASSETS.md',out+'/ASSETS.md');
 fs.copyFileSync('../game/COPYING.txt',out+'/COPYING.txt');
