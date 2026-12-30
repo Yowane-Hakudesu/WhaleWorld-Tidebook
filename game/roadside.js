@@ -7,7 +7,7 @@ const roadUpset=v=>v.unsettled>clock();
 const roadVoices=['轻声细语，爱哼小曲','直率，常先说自己的打算','慢热，珍惜小物件','喜欢听海浪，对声音敏感','乐观，喜欢谈吃的','谨慎，说话很简短'];
 function roadFeeling(v){
  if(!roadAlive(v))return travelState(v);
- if(v.settled)return maps[tenantRoom(v)].name;
+ if(v.settled)return v.journey?lanternState(v):maps[tenantRoom(v)].name;
  if(v.water)return '正往岸边游';
  if(v.dazed>clock())return '受惊了';
  if(roadUpset(v))return v.fright>=2?'害怕，想躲一躲':'有点委屈';
@@ -25,7 +25,7 @@ function roadReaction(v,rough){
  const t=clock(),repeated=t-(v.handled||0)<20000;
  v.handled=t;v.path=[];v.talking=null;v.wait=t+4600;
  if(!rough&&!repeated){
-  callTraveler(v,roadUpset(v)?'让我自己慢慢走吧。':v.look?'帽子歪了……我站稳了。':'呼，碗还在。下次先叫我一声吧。');save();return
+  callTraveler(v,roadUpset(v)?'让我自己慢慢走吧。':v.settled?'站稳啦。小心我的尾巴。':v.look?'帽子歪了……我站稳了。':'呼，碗还在。下次先叫我一声吧。');save();return
  }
  v.fright=Math.min(4,(roadUpset(v)?v.fright:0)+(rough?2:1));v.rough=(v.rough||0)+1;
  v.unsettled=t+v.fright*19000;v.happy=v.calm=0;v.dazed=t+(rough?3300:1300);v.wait=t+4200;
@@ -45,6 +45,7 @@ function easeTraveler(v){
 }
 function roadLocal(v,q){
  const name=travelName(v.id);
+ const fact=socialTone(q)>=0&&homeReply(v,q);if(fact)return fact;
  if(v.settled){
   if(socialTone(q)<0)return '有事可以好好说。';
   if(/谁帮|朋友/.test(q))return v.helped.length?'我一直记得'+v.helped.map(k=>people[k][0]).join('、')+'。':'你帮我在旅舍安了家。';
@@ -62,26 +63,27 @@ function roadLocal(v,q){
  return ['要听我哼一段船上的歌吗？','我在找一棵会在冬天开花的树。','这颗海玻璃，像不像一小块冻住的海？','听，浪花一声长，两声短。','有炉子就好了，我会烤红薯。','我想攒些木头，自己造条船。'][v.story]
 }
 function roadChat(id){
- const v=travelById(id);if(!roadAlive(v)||v.water)return travelPanel(id);
+ const v=travelById(id);if(v?.journey)return voyagePage(v);if(!roadAlive(v)||v.water)return travelPanel(id);
  viewTravelId=id;
  const pend=roadPending.get(id),name=travelName(id),lines=v.dialog||[];
  openPanel(name+(v.settled?' · 邻里闲聊':' · 路边聊聊'),'<div class="roadHead">'+travelIcon(v)+'<div><strong>'+roadFeeling(v)+'</strong><small>'+roadVoices[v.story]+'</small></div>'+btn('archive/chat/'+visitorId(v),'往期')+btn('travel/bio/'+id,'生平')+'</div>'+
  '<div id="roadLog">'+(lines.length?lines.map(([q,a])=>'<p class="fromYou">'+esc(q)+'</p><p>'+esc(a)+'</p>').join(''):'<p>'+esc(v.line||askLines[id%4])+'</p>')+
  (pend?'<p class="fromYou">'+esc(pend.q)+'</p><small>正在想怎么回答……</small>':'')+'</div>'+
- '<div class="row">'+['你从哪里来？',roadUpset(v)?'对不起，我会轻一点。':v.settled?'工作怎么样？':'你饿吗？','谁帮过你？'].map(q=>'<button class="option" data-road="'+q+'">'+q+'</button>').join('')+'</div>'+
+ '<div class="row">'+['你从哪里来？',roadUpset(v)?'对不起，我会轻一点。':v.settled?'工作怎么样？':'你饿吗？','谁帮过你？',v.settled?'有什么作品？':'你的心愿是什么？'].map(q=>'<button class="option" data-road="'+q+'">'+q+'</button>').join('')+'</div>'+
  '<form id="roadForm"><input maxlength="240" aria-label="和旅人聊天" autocomplete="off" placeholder="想跟'+name+'说点什么？"><button '+(pend?'disabled':'')+'>发送</button></form><small>'+esc(v.source||(native?.hasAI()?'会使用已配置的在线服务':'本地对白'))+'</small>','roadChat');
  travelIcons();const box=$('roadLog');box.scrollTop=box.scrollHeight;
  $('roadForm').onsubmit=e=>{e.preventDefault();roadSay(v,e.target.elements[0].value)};
  sheet.querySelectorAll('[data-road]').forEach(el=>el.onclick=()=>roadSay(v,el.dataset.road))
 }
 function roadSay(v,line){
- const q=short(line,240).trim();if(!q||!roadAlive(v)||v.water||roadPending.has(v.id))return;
+ const q=short(line,240).trim();if(!q||!roadAlive(v)||v.journey||v.water||roadPending.has(v.id))return;
  const tone=socialTone(q);if(tone<0){v.fright=Math.min(4,(roadUpset(v)?v.fright:0)+1);v.unsettled=clock()+47000;v.happy=v.calm=0}
  if(tone>=10)easeTraveler(v);
- const n=++serial;roadPending.set(v.id,{n,q});roadChat(v.id);
+ const n=++serial,fact=tone>=0&&homeReply(v,q);roadPending.set(v.id,{n,q,fact});roadChat(v.id);
+ if(fact)return roadReceive(n,'','');
  if(native?.hasAI()){
   try{
-   native.ask('traveler',JSON.stringify({serial:n,姓名:travelName(v.id),经历:origins[v.story],安家:v.settled?tenantStory(v):undefined,性格:roadVoices[v.story],装扮:v.look?'头顶银盆':'手捧碗',心情:roadFeeling(v),被粗暴拖动:v.rough||0,收到食物:v.fed,帮过我的人:v.helped.map(k=>people[k][0]),往事:longContext(visitorId(v),q),作息:v.settled?neighborLife(v):undefined,街坊:v.social||'',近期:(v.dialog||[]).slice(-6),玩家:q}));
+   native.ask('traveler',JSON.stringify({serial:n,姓名:travelName(v.id),经历:origins[v.story],安家:v.settled?tenantStory(v):undefined,旅途手账:homeContext(v),性格:roadVoices[v.story],装扮:(v.settled?lookTitle(activeLook(v)):v.look?'头顶银盆':'手捧碗')+'，有鲸尾',心情:roadFeeling(v),被粗暴拖动:v.rough||0,收到食物:v.fed,帮过我的人:v.helped.map(k=>people[k][0]),往事:longContext(visitorId(v),q),作息:v.settled?neighborLife(v):undefined,街坊:v.social||'',近期:(v.dialog||[]).slice(-6),玩家:q}));
    setTimeout(()=>roadReceive(n,'','等待超时'),55000);return
   }catch{}
  }
@@ -89,10 +91,10 @@ function roadSay(v,line){
 }
 function roadReceive(n,res,error,tokens=0){
  const pair=[...roadPending].find(([,r])=>r.n===n);if(!pair)return;
- const [id,{q}]=pair;roadPending.delete(id);usage().manual+=tokens;
+ const [id,{q,fact}]=pair;roadPending.delete(id);usage().manual+=tokens;
  const v=travelById(id);if(!roadAlive(v))return;
- const online=!!res&&!/主人|我是溟月|我的鲸尾/.test(res);
- const answer=online?short(res,600):pastAnswer(visitorId(v),q)||roadLocal(v,q);
+ const online=!!res&&!/主人|我是溟月/.test(res);
+ const answer=online?short(res,600):fact||pastAnswer(visitorId(v),q)||roadLocal(v,q);
  v.source=online?'在线回复 · '+tokens+' tokens':(error?'连接失败 · ':'')+'本地对白';
  storeEntries([chatEntry(visitorId(v),q,answer)]);
  (v.dialog??=[]).push([q,answer]);v.dialog=v.dialog.slice(-8);
@@ -173,7 +175,7 @@ function travelerSplash(v,toss){
  v.fright=toss?2:1;v.unsettled=t+19000*v.fright;
  if(toss)v.rough=(v.rough||0)+1;
  roadPending.delete(v.id);
- callTraveler(v,v.look?'哎呀！盆要漂走啦！':'好凉！我得往岸边游！');
+ callTraveler(v,!v.settled&&v.look?'哎呀！盆要漂走啦！':'好凉！我得往岸边游！');
  callFromBank(v,false);show('长按旅人，拖回岸上可以救起她。',3000);save()
 }
 function travelerDry(v,rescued){
@@ -199,6 +201,7 @@ function carriedTraveler(){
  const h=a.passenger?ease((now-a.at)/200)*12:12*(1-u)+16*Math.sin(Math.PI*u);
  ctx.save();oval(x,y,8,2,'#17385246');ctx.translate(x,y-h-26);
  ctx.rotate(a.passenger?a.swing*.45+Math.sin(now/210)*.06:.18*Math.sin(u*Math.PI));
+ if(v.settled&&guestPose(ctx,activeLook(v),4,0,26,39,false,v.id)){ctx.restore();return}
  if(!momentFrame(ctx,v.look*4,0,26,39))pilgrimSprite(ctx,v.look*6,0,26,39);
  ctx.restore()
 }

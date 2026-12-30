@@ -2,7 +2,7 @@
 const ways={care:['热心肠','会多去找街坊，喜欢送点心。'],roam:['好奇心','更常去追海鸥、走小路。'],nest:['恋家','更喜欢在家摆弄东西，或在附近发呆。'],music:['乐感','独处时更常哼起学过的歌。']};
 const habitMap={friend:'care',chat:'care',help:'care',movein:'care',share:'care',visit:'care',wild:'roam',date:'roam',decor:'nest',dream:'nest',song:'music',music:'music'};
 const columns={errand:'街角来信',street:'街坊往来',movein:'新邻居',wild:'自然笔记',date:'岛上活动',music:'小镇乐声',song:'小镇乐声'};
-const islandMenu=[['folk','新邻居','探访与工作',11],['links','街坊往来','送礼与和好',2],['decor','布置小屋','家具与摆放',0],['cloth','衣装间','四季穿搭',-1],['wild','海岛生灵','观察与喂食',8],['dream','梦中群岛','找回旧时光',15],['traits','成长足迹','性格与习惯',5],['press','鲸湾小报','今日与往期',7]];
+const islandMenu=[['folk','星灯旅舍','安家与试工',11],['links','街坊往来','送礼与和好',2],['decor','布置小屋','家具与摆放',0],['cloth','衣装间','四季穿搭',-1],['wild','海岛生灵','观察与喂食',8],['dream','梦中群岛','找回旧时光',15],['traits','成长足迹','性格与习惯',5],['press','鲸湾小报','今日与往期',7]];
 let isleAfter=0;
 function loadIsland(){
  const a=S.isle??={closet:'auto',owned:[0],decor:{},locals:[],seen:{},papers:[],traits:{care:0,roam:0,nest:0,music:0},after:{},steps:[],lastTune:0};
@@ -59,7 +59,7 @@ function paintStamps(){
  }
 }
 function islandPanelHome(){
- openPanel('鲸湾生活','<div class="dayIntro"><b>'+localDate(clock()).slice(5).replace('-',' 月 ')+' 日　'+weather+'</b><span>'+esc(dressName())+' · '+temperament()+'</span></div>'+
+ openPanel('鲸湾生活','<div class="dayIntro"><b>'+localDate(clock()).slice(5).replace('-',' 月 ')+' 日　'+weather+'</b><span>'+esc(dressName())+' · '+temperament()+'</span></div>'+ 
  boardLink()+'<div class="whaleTiles">'+islandMenu.map(([k,title,sub,art])=>btn('isle/'+k,stampArt(k==='cloth'?-dressIndex()-1:art)+'<b>'+title+'</b><small>'+sub+'</small>','islet')).join('')+'</div><div class="row">'+btn('song','一起听潮')+btn('trust','小约定')+btn('tasks','委托')+'</div>','island');paintStamps()
 }
 function showGrowth(){
@@ -89,12 +89,14 @@ function islandAction(k,t){
 function isleTick(dt){
  if(!S.isle)return;
  stepResidents(dt);
+ trialTick(dt);lanternTick(dt);
  if(map===town)walkWild(dt);
  if(now<isleAfter&&Math.abs(clock()-lastHousingTick)<180000)return;
  lastHousingTick=clock();isleAfter=now+600;
  planNeighbors();
  for(const v of S.isle.locals)payday(v,clock());
  islandEdition();
+ if(sheet.dataset.open==='guestRoom')refreshGuestRoom();
  if(sheet.dataset.open==='neighbor'&&$('lodging')&&$('lodging').dataset.room!==tenantRoom(lodger(+$('lodging').dataset.id)))newNeighbor(+$('lodging').dataset.id)
 }
 function islandActors(arr){

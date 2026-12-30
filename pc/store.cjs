@@ -17,6 +17,7 @@ module.exports=file=>{
    const q=JSON.parse(s),where=[],args=[];
    for(const k of ['actor','kind'])if(q[k]){where.push(k+'=?');args.push(q[k])}
    if(q.active)where.push('hidden=0');
+   if(q.timeline)where.push("kind NOT IN ('travelerDiary','postcard')");
    if(q.star)where.push('star>0');
    if(q.since){where.push('stamp>=? AND stamp<?');args.push(q.since,q.until)}
    if(q.query){where.push('instr(lower(body),lower(?))>0');args.push(q.query)}

@@ -82,6 +82,7 @@ function draw(o){
  else if(t==='fountain')fountain(x,y);
  else special(o,x,y);
  if(t==='bench'&&resting?.o===o)sitBench(x,y);
+ if(map.lantern||maps[o.id]?.lantern)paintLanternHome(o,x,y);
  ctx.restore()
 }
 let hits=[],vw=0,vh=0,density=2;
@@ -112,6 +113,7 @@ function resize(){
  if(window.whalePC)render()
 }
 function render(){
+ if(!sheet.hidden&&sheet.dataset.open==='pocketpose')paintPreview();
  const w=vw,h=vh,out=map===town;
  const zoom=magnification();
  sx=cv.clientWidth/w;sy=cv.clientHeight/h;
@@ -165,11 +167,17 @@ function render(){
  g.setTransform(density,0,0,density,0,0);
  hits=[];
  const centers=[],talkBoxes=drawVoices(zoom);
+ // On a small screen even another marker's pointer must stay off a raised umbrella.
+ for(const o of objects)if(o.v&&o.height===rainClearance){
+  const cx=(ox+(o.cx+.5)*T*zoom)*sx,fy=oy+(o.fy+.84)*V*zoom;
+  talkBoxes.push([cx-22*zoom*sx,(fy-57*zoom)*sy,cx+22*zoom*sx,(fy-2*zoom)*sy])
+ }
  for(let o of objects){
    if(!o.label||resting?.o===o)continue;
    const x=Math.round(ox+(o.cx+.5)*T*zoom),b=Math.round(oy+(o.fy+.84)*V*zoom);
-   const dy=halls[o.id]?42:({lodger:39,wild:20,deco:23,host:43,traveler:o.height,npc:prefs.model==='hd'?51:44,home:39,shop:39,tower:72,fountain:47,farm:50,scope:38,bed:57,counter:38,shelf:53,table:37,window:31,exit:1,bench:20,dockpost:20,shell:18})[o.type]||25;
+   const dy=halls[o.id]?42:({lodger:o.height||39,wild:20,deco:23,host:43,traveler:o.height,npc:prefs.model==='hd'?51:44,home:39,shop:39,tower:72,fountain:47,farm:50,scope:38,bed:57,counter:38,shelf:53,table:map.lantern?60:37,window:31,exit:1,bench:20,dockpost:20,shell:18})[o.type]||25;
    let y=Math.round(b-dy*zoom-5);
+   if(o.v&&dy===rainClearance)y=Math.min(y,Math.floor(b-57*zoom-19/sy));
    hits.push({x,y:b-dy*zoom*.45,a:Math.max(11,o.w*T*.46*zoom),b:Math.max(11,dy*.48*zoom),o});
    if(o.type==='traveler'&&!roadAlive(o.v))continue;
    const dist=Math.hypot(o.gx-hero.x,o.gy-hero.y);

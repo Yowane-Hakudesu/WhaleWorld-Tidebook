@@ -17,7 +17,8 @@ function drawVoices(z){
   const px=(ox+((me?hero.x:o.cx)+.5)*T*z)*sx,feet=(oy+((me?hero.y:o.fy)+.84)*V*z)*sy;
   if(px<0||px>w||feet<0||feet>h+50)continue;
   const shelter=dayScene?.kind==='rain'&&(me||dayScene.id===id);
-  const top=feet-((shelter?70:me&&S.echo?52:me&&fear()&&startled.freeze?25:me?40:45)*z+5)*sy;
+  const umbrella=o.v&&(o.v.settled?guestAction(o.v)===21:extraRoadPose(o.v)===4);
+  const top=feet-((shelter?80:umbrella?rainClearance:me&&S.echo?52:me&&fear()&&startled.freeze?25:me?40:45)*z+5)*sy;
   const name=people[id]?.[0]||o.label,parts=[];let row='';
   for(const ch of msg.text){
    if(ui.measureText(row+ch).width>Math.min(w*.53,198)){parts.push(row);row=''}

@@ -13,7 +13,8 @@ function pack(){
 function save(){
  if(paused)return;
  if(S.held&&!quantity(S.held))delete S.held;
- const v=JSON.stringify(pack());
+ let v=JSON.stringify(pack());
+ if(native&&v.length>600000)v=guestSnapshot(v);
  if(native&&v.length>600000){nextSave=now+30000;show('存档过大，本次进度未能保存。请保留应用数据。',6500);return}
  try{if(native)native.save(v);else localStorage.setItem('whale.town1',v)}catch(e){show('暂时没能保存，检查设备空间。')}
  nextSave=now+5000
@@ -24,7 +25,9 @@ function wake(){
  try{d=JSON.parse(native?native.load():localStorage.getItem('whale.town1'))}catch{}
  if(d?.S){
   Object.assign(prefs,d.prefs);delete prefs.stroll;Object.assign(S,d.S);
+  for(const v of S.isle?.locals||[])restoreGuestChats(v);
   ({cash,cake,shells,gift,wind,wet,lit,logs,debug}=d);setAuto(!!d.auto);map=maps[d.map]||town;
+  if(map===town&&!d.S.swim)clearNewPlot(d);
   if((d.S.swim&&map===town&&swimmable(Math.round(d.x),Math.round(d.y)))||(d.S.echo&&cell(map,Math.round(d.x),Math.round(d.y)))||free(map,Math.round(d.x),Math.round(d.y))){hero.x=d.x;hero.y=d.y;hero.face=d.face}
   initDays();daily();if(S.swim){strokes=[];castRing=null;returning=false;surfAt=now-3000;walking=false;todo=[];path=[];waterClock()}initCare();
   const from=S.swim||S.danger?clock():restoreSleep(d),n=Math.floor((Math.min(clock(),S.fullUntil)-from)/900000);
@@ -119,6 +122,7 @@ function emote(id,v){S.moods[id]=v;reactionUntil[id]=now+2600}
 function playPose(key,ms=1450){pose=key;poseEnd=now+ms}
 function poseName(){if(fear())return startled.freeze?'装死中':'吓得发抖';if(resting)return restName();return now<poseEnd?({water:'浇菜',brood:'想静一静',gather:'弯腰拾取',rest:'休息中',jump:'好开心',wave:'打招呼',work:'忙着呢',fish:'在钓鱼',seaView:'坐着看海',listen:'听喷泉的声音',write:'在写小本子',sit:'坐着听风',down:'晕乎乎的'})[pose]:''}
 function activity(id){
+ if(map.lantern&&id==='album'+map.lantern)return residenceSign(map.lantern);
  if(id.startsWith('deco'))return enjoyDecor(+id.slice(4));
  const propId=id;
  const festival=eventNow();const harvest=(S.tools.basket?4:2)+(activeGood('glove')?1:0)-(troubled()?1:0);

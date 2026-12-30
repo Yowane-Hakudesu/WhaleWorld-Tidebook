@@ -160,14 +160,15 @@ function drawDay(w,h,z){
    frame(u,v,13,11,'#ce894d',brown);p(u+5,v,2,11,cream);p(u,v+4,13,2,cream)
   }
  }else if(kind==='rain'){
-  ctx.save();ctx.translate(x,Math.min(cy,(o.fy+.84)*V)-43+Math.sin(now/440));
-  p(-1,-21,2,49,brown);p(-4,27,4,2,brown);
+  ctx.save();ctx.translate(x,Math.min(cy,(o.fy+.84)*V)-54+Math.sin(now/440));
+  p(-1,-21,2,60,brown);p(-4,38,4,2,brown);
+  const spread=Math.max(36,Math.ceil(Math.abs(cx-x))+23);
   for(let k=0;k<16;k++){
-   const a=Math.round(36*Math.sqrt(1-((k-16)/16.5)**2));
+   const a=Math.round(spread*Math.sqrt(1-((k-16)/16.5)**2));
    p(-a,k-16,2*a,1,'#305770');p(-a+2,k-16,2*a-4,1,k<9?'#51b3c7':'#398da8');
    p(-Math.round(a*.44),k-16,Math.round(a*.88),1,k<9?'#ffe298':'#ffc669')
   }
-  for(let j=-3;j<=3;j++)oval(j*10,0,5,2,Math.abs(j)>1?'#2f758d':'#efad51');
+  for(let j=-3;j<=3;j++)oval(j*spread/3.5,0,Math.ceil(spread/7),2,Math.abs(j)>1?'#2f758d':'#efad51');
   oval(0,-18,2,2,light);ctx.restore()
  }else if(kind==='invite'&&!dayScene.tide){
   oval(x,cy,7,2,cream);frame(x-4,cy-5,8,5,'#fccf7e',brown);p(x-3,cy-4,6,2,white);oval(x,cy-6,2,2,'#d64c50')

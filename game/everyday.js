@@ -10,6 +10,7 @@ function momentFrame(c,i,x,y,h,flip=false){
  if(!momentSheet.naturalWidth)return false;
  const [a,b,w,k]=momentBoxes[i],s=h/k;
  c.save();c.translate(x,y);c.scale(flip?-1:1,1);c.imageSmoothingEnabled=true;
+ if(i<8)travelerFin(c,w*s,h,4+i%4,i,finRoots.moments[i]);
  c.drawImage(momentSheet,a,b,w,k,-s*w/2,-h,s*w,h);c.restore();return true
 }
 let nextEveryday=0,sideTalk=null,nextIdle=14000,stillPose=null,offering=null,nextPair=0,thoughtAt=0;

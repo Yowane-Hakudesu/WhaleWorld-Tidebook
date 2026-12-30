@@ -1,0 +1,93 @@
+/* Whale Bay • indigo skies, golden lamps and lined writing paper. */
+#sheet :is(.lanternStrip,.lanternLinks,.laneGrid,.laneStops,.laneTimes,.closetTabs,.gestureGrid,.diaryTools){display:grid;gap:8px;margin:10px 0 14px;min-width:0}
+#sheet :is(.lanternStrip,.closetTabs,.gestureGrid){grid-template-columns:repeat(4,minmax(0,1fr))}
+#sheet :is(.lanternLinks,.laneTimes){grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet :is(.laneStops,.diaryTools){grid-template-columns:repeat(3,minmax(0,1fr))}
+#phone #sheet :is(.lanternStrip,.laneTimes,.laneStops,.closetTabs,.diaryTools) button{min-width:0;min-height:38px;padding:8px 1px;line-height:1.35;font-size:13px;white-space:normal}
+#phone #sheet .lanternLinks button{min-width:0;line-height:1.38;background:linear-gradient(120deg,#f6e5b7,#ffeacc);text-align:left;border:2px solid #c99459;border-radius:12px;padding:10px;box-shadow:inset 0 0 0 2px #fff4d7,0 3px #c48a54}
+#sheet .lanternLinks b{display:block;color:#233e59;font-size:15px}#sheet .lanternLinks small{color:#80603d;font-size:11px;line-height:1.5;margin:3px 0 0}
+#sheet .pocketTop{display:flex;align-items:center;justify-content:space-between;color:#705134;font-size:13px;margin:12px 0;gap:4px}
+#phone #sheet .pocketTop button{font-size:12px;padding:6px 9px;line-height:1.5}
+#sheet .nightSky{box-sizing:border-box;position:relative;margin:10px 0 13px;padding:15px 17px;border:2px solid #be8848;border-radius:13px;background:radial-gradient(circle at 12px 21px,#fff7be35 1px,transparent 1.4px) 0 0/33px 28px,linear-gradient(130deg,#183052,#245576 54%,#2f777b);box-shadow:0 3px #74442e45,inset 0 0 0 2px #ffe0a91c;color:#fff2c7;line-height:1.6}
+#sheet .nightSky :is(b,span,small){display:block;margin:0}
+#sheet .nightSky b{font-size:20px;color:#ffe8a6}#sheet .nightSky small{font-size:12px;color:#c5eee4}
+#sheet .nightSky :is(p,span){color:#fff7de;font-size:13px;line-height:1.6;margin:4px 0 0}
+#sheet .lifeHead{display:flex;align-items:center;padding:10px 11px;gap:12px}
+#sheet :is(.lifeHead,.gestureGrid,.marketPiece,.journalHead,.postalCard,.postLandscape) canvas{position:static;display:block;inset:auto;touch-action:pan-y;image-rendering:auto;pointer-events:none;padding:0;margin:0;flex:none}
+#sheet .lifeHead canvas{width:76px;height:76px;background:linear-gradient(#ffe7b5,#ffeeda);border:2px solid #f5be74;box-shadow:inset 0 0 0 3px #fff3d5;border-radius:50%}
+#sheet .pocketFine{line-height:1.7;font-size:13px;margin:12px 2px;color:#6a5239}
+#sheet .lanternTask{margin:12px 0;padding:11px 14px;border-radius:10px;border:1px solid #97b79f;color:#295965;background:linear-gradient(120deg,#e5f2db,#f5f4d4);box-shadow:0 2px #9eae834f}
+#sheet .lanternTask b{display:block;font-size:16px;margin:5px 0;color:#23585c}
+#sheet .lanternTask small{color:#456153;line-height:1.62;margin:0;font-size:12px}
+#sheet .lanternTask .innActions{margin-bottom:1px}
+.inkLine{display:flex;align-items:center;gap:8px}.inkLine i{background:#47a789;box-shadow:0 0 0 3px #5995762c;border-radius:50%;width:8px;height:8px;margin-left:3px}
+#sheet .laneHome{background:#fff5d8;margin:0;padding:11px 13px;border-radius:10px;border:1px solid #cca16c;border-top:5px solid var(--roof);box-shadow:0 2px #85522f3a}
+#sheet .laneHome>div:first-child,#sheet .closetChoice,#sheet .herLine>div,#sheet .postalCard>div{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#sheet .laneHome b,#sheet .closetChoice b{font-size:16px;color:#253955}
+#sheet .laneHome small{color:#69421d;font-size:12px;background:#f8e4b8;margin:0;padding:2px 7px;border-radius:5px}
+#sheet .laneHome p{font-size:13px;line-height:1.65;margin:6px 0;color:#765033}
+#sheet .laneHome .innActions{margin:8px 0 2px}
+#sheet .marketPiece{display:flex;align-items:center;gap:9px;margin:10px 0;padding:8px 9px;background:#fff7da;border:1px solid #d9ac74;border-radius:11px;box-shadow:0 2px #945a3333}
+#sheet .marketPiece div{flex:1}
+#sheet .marketPiece b{font-size:14px;color:#553823}
+#sheet .marketPiece small{font-size:12px;line-height:1.5;margin:0;color:#795439}
+#sheet .marketPiece canvas{width:51px;height:auto}
+#sheet .marketPiece canvas[data-treasure]{width:45px;margin:0 3px}
+#sheet .closetChoice{background:#25506a;padding:10px 12px;border-radius:10px;color:#d2f1e9;line-height:1.55}
+#sheet .closetChoice b{color:#ffe4af;flex:none;font-size:15px}
+#sheet .closetChoice span{font-size:12px}
+#sheet .gestureGrid{gap:6px}
+#sheet .gestureGrid figure{display:grid;align-content:center;margin:0;padding:6px 0 4px;border-radius:9px;background:linear-gradient(#fffae8,#fae5be);border:1px solid #d9b887;box-shadow:0 2px #7f57362c}
+#sheet .gestureGrid canvas{width:100%;height:auto}
+#sheet .gestureGrid figcaption{text-align:center;color:#644326;line-height:1.5;font-size:11px}
+#sheet .journalHead{display:flex;align-items:center;gap:8px;background:linear-gradient(116deg,#244662,#39797b);border-radius:10px;margin:9px 0;padding:5px 4px;box-shadow:0 3px #906540;border:1px solid #b98959}
+#sheet .journalHead canvas{height:86px;width:103px}#sheet .journalHead b{display:block;color:#ffe1ac;font-size:17px}#sheet .journalHead span{color:#dfede8;font-size:13px}
+#sheet .herLine{background:#fffae6;border:1px solid #c89c61;box-shadow:0 2px #9861393d;border-radius:6px 11px 11px 6px;margin:13px 0;padding:11px 12px 13px 18px;position:relative}
+#sheet .herLine:before{content:"";width:4px;position:absolute;inset:0 auto 0 5px;background:radial-gradient(circle,#bc8a5b 1.5px,transparent 2px) center top/4px 18px}
+#sheet .herLine small{line-height:1.55;font-size:12px;margin:0;color:#287570}
+#phone #sheet .herLine button{font-size:11px;padding:4px 7px;line-height:1.4}
+#sheet .herLine p{margin:6px 0 0;color:#543f33;font-size:14px;line-height:26px;background:repeating-linear-gradient(transparent 0 25px,#557c8e2e 25px 26px);overflow-wrap:anywhere}
+#sheet :is(.postalCard,.postLandscape){position:relative;background:#fffbe7;border:1px solid #bd8955;border-radius:9px;box-shadow:0 3px #8c553a54;padding:7px;margin:12px auto;overflow:hidden}
+#sheet :is(.postalCard,.postLandscape) canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:4px}
+#sheet .postLandscape b{position:absolute;left:15px;bottom:15px;padding:5px 8px;border-radius:6px;font-size:13px;background:#142340cc;color:#fff4cc}
+#sheet .postalCard div{padding:9px 8px 0}#sheet .postalCard b{color:#a03e32}
+#sheet .postalCard p{font-size:14px;color:#644932;line-height:1.75;margin:8px}
+#sheet .postalCard strong{display:block;text-align:right;color:#175669;font-size:14px;margin:10px}
+#sheet .postalCard:after{content:"";display:block;height:4px;background:repeating-linear-gradient(120deg,#b85346 0 8px,#fff0c9 8px 16px,#2d6c92 16px 24px,#fff0c9 24px 32px)}
+@media(min-width:800px){
+ body:not(.pc) #phone #sheet:is([data-open^="pocket"],[data-open="laneStreet"],[data-open="lanternRules"],[data-open="roadArt"]){max-width:760px;left:0;right:0;margin-inline:auto}
+ body:not(.pc) #sheet .laneGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ body:not(.pc) #sheet .closetTabs{grid-template-columns:repeat(8,minmax(0,1fr))}
+ body:not(.pc) #sheet .gestureGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ #sheet .gestureGrid figcaption{font-size:13px}
+ #sheet .marketPiece canvas{width:72px}
+ #sheet :is(.postLandscape,.postalCard){max-width:490px}
+ #sheet .innPass canvas{width:83px;height:83px}
+}
+@media(max-width:380px){
+ #sheet .innPass strong{position:static;margin-left:auto;white-space:nowrap;font-size:10px;padding:1px 4px}
+ #sheet .innPass{gap:6px;padding:8px}
+ #sheet .innPass canvas{width:53px;height:53px}
+ #phone #sheet .laneTimes button{font-size:12px}
+ #sheet .marketPiece{gap:5px;padding:7px}
+ #sheet .lifeHead{gap:8px}
+ #sheet .lifeHead canvas{width:62px;height:62px}
+ #sheet .journalHead canvas{height:74px;width:89px}
+}
+
+
+#phone #sheet :is(.lanternStrip,.closetTabs,.laneStops,.laneTimes,.diaryTools) button{display:grid;place-items:center;text-align:center;border-radius:10px}
+#sheet .gestureGrid figure{position:relative;cursor:pointer}
+#phone #sheet .gestureGrid .expandGesture{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:transparent;border:0;box-shadow:none;border-radius:9px}
+#phone #sheet .gestureGrid .expandGesture:is(:focus-visible,:hover){outline:2px solid #3b8d90;outline-offset:-2px}
+#sheet .gestureGrid figure:has(button:active){background:#d8eee5}
+#sheet .galleryStage{padding:13px 12px 15px;position:relative;border:2px solid #b77e45;background:radial-gradient(ellipse 33% 4% at center 81%,#5f36201e 0 80%,transparent 100%),radial-gradient(circle at center 54%,#fffef2 0 42%,transparent 42.6%),radial-gradient(circle at 6px 7px,#b7742828 1px,transparent 1.5px) 0 0/24px 24px,linear-gradient(#ffeec4,#ffdfad);border-radius:13px;box-shadow:inset 0 0 0 3px #fff7d9,0 3px #ab7849}
+#sheet .galleryStage b{display:block;font-size:18px;text-align:center;color:#285164}
+#sheet .galleryStage span{display:inline-block;color:#7d4e2f;font-size:14px}
+#sheet .galleryStage small{float:right;margin:0;line-height:1.6;font-size:13px;color:#946033}
+#sheet .galleryStage canvas{position:static;inset:auto;pointer-events:none;display:block;image-rendering:auto;width:100%;max-width:440px;height:auto;margin:0 auto}
+
+#sheet .postMoment .keyMoment{position:static;float:right;margin:0 0 2px 5px;width:64px;height:50px;image-rendering:auto;touch-action:pan-y}
+
+#phone #sheet #retryGesture[hidden]{display:none}
+#phone #sheet #retryGesture:not([hidden]){display:block;margin:10px auto 0;max-width:100%;min-height:40px}

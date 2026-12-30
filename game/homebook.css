@@ -1,0 +1,45 @@
+/* Star Lantern Inn. All canvases in the guest book stay inside paper cards. */
+#sheet .innLink{display:flex;align-items:center;gap:12px;text-align:left;margin:8px 0 12px;width:100%;padding:10px 14px;line-height:1.45;color:#573917;background:linear-gradient(105deg,#ffe4aa,#fff6d8);border:2px solid #ae7541;border-radius:12px;box-shadow:inset 0 0 0 2px #fff5cc,0 3px #b58258}
+#sheet .innLink i{display:grid;place-items:center;width:31px;height:33px;background:#246673;color:#ffdf8a;font:24px Georgia;box-shadow:0 2px #174050;border-radius:16px 16px 4px 4px}
+#sheet .innLink small{margin:0;color:#785631}
+.innLink strong{margin-left:auto;font-size:23px}
+#sheet .innTabs{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;margin:10px 0 14px}
+#phone #sheet .innTabs button{padding:8px 0;font-size:13px;text-align:center;min-width:0}
+#sheet .innPass,#sheet .innWelcome{position:relative;overflow:hidden;border:2px solid #b88141;border-radius:13px;margin:10px 0;min-height:95px;box-shadow:0 3px #7643274d;background:#193858;background-image:radial-gradient(circle at 17px 17px,#ffe49d52 1px,transparent 1.5px),linear-gradient(122deg,#142745,#276074);background-size:32px 24px,auto;color:#ffedbb;line-height:1.5;text-shadow:none}
+#sheet .innPass{display:flex;align-items:center;gap:10px;padding:11px}
+#sheet .innPass canvas{position:static;inset:auto;width:65px;height:65px;flex:none;image-rendering:auto;touch-action:pan-y;border-radius:50%;border:2px solid #e4b477;background:#f9e3b7}
+#sheet :is(.innPass,.innWelcome) b{color:#ffebad;display:block;font-size:20px;letter-spacing:1px}
+#sheet :is(.innPass,.innWelcome) small{color:#c5e5e5;margin:0;font-size:12px}
+#sheet :is(.innPass,.innWelcome) span{color:#ebf7f1;display:block;font-size:12px}
+#sheet .innPass strong{height:auto;padding:2px 6px;position:absolute;right:10px;top:10px;border:1px solid #ffdd8d;color:#ffdd8d;border-radius:5px;font-size:11px;letter-spacing:1px}
+#sheet .innWelcome{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:13px 16px}
+.innWelcome:after{content:'';position:absolute;right:25px;top:20px;width:27px;height:27px;border-radius:50%;background:#fff0ab;box-shadow:0 0 0 6px #ffe7ac15,0 0 0 13px #ffe7ac0e}
+.innWelcome:before{content:'✧';position:absolute;right:64px;top:11px;color:#ffc372;font-size:22px}
+.innSetting,.innVacancy,.innActions,.innSummary{display:flex;align-items:center;gap:9px}
+#sheet .innSetting,#sheet .innVacancy{justify-content:space-between;font-size:14px;padding:12px 2px;border-bottom:1px dashed #cfb78e;line-height:1.5}
+#sheet :is(.innSetting,.innVacancy) button{padding:9px 11px;font-size:13px;flex:none;min-width:66px;text-align:center}
+#sheet .innSetting small,#sheet .innVacancy small,#sheet .innSummary small,#sheet .innLetter small,#sheet .innTrial small,#sheet .innKeepsake small{display:block;color:#40706d;font-size:12px;margin:2px 0}
+#sheet .innSummary{justify-content:space-around;text-align:center;gap:0;margin:15px 0;color:#294858}
+.innSummary>div{flex:1}.innSummary>div+div{border-left:1px solid #cab687}
+#sheet .innTrial,#sheet .innLetter{padding:13px 15px;border-radius:10px;margin:12px 0;box-shadow:0 2px #bc904937;font-size:15px;line-height:1.6}
+#sheet .innTrial{background:#e9f6ef;border:1.5px solid #6ea49c}
+#sheet .innLetter{background:#fff9df;border:1.5px solid #dda968;border-top:4px dashed #b57143;color:#643f29}
+#sheet .innLetter small{color:#9b5b34}
+#sheet .innLetter p,#sheet .innTrial p,#sheet .innGuide{font-size:14px;line-height:1.65;margin:6px 0 2px;white-space:normal}
+#sheet .innGuide{color:#48676a;margin:12px 2px}
+.innTrack{height:7px;border-radius:5px;overflow:hidden;background:#c6dfd5;margin:10px 0}
+.innTrack i{display:block;height:100%;background:#27867b;transition:width .2s}
+#phone #sheet .innActions{width:100%;margin:12px 0 4px}
+#phone #sheet .innActions button{flex:1;min-width:0;font-size:14px;padding:9px 4px;text-align:center}
+#sheet .innVacancy{padding:11px 12px;background:#fffcf1;border:1px solid #d8b683;border-radius:9px;margin:9px 0}
+#sheet .innVacancy.dreamJob{background:#e7f6f1;border:2px solid #449587}
+#sheet .innVacancy span{display:block;font-size:13px;color:#755334}
+#sheet .innCrafts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sheet .innKeepsake{background:#fff8de;color:#7d4b23;padding:10px 4px;border:3px double #c79252;font-size:14px;text-align:center}
+#sheet .innKeepsake canvas{display:block;position:static;inset:auto;width:48px;height:42px;margin:0 auto;image-rendering:pixelated;pointer-events:none}
+.pc #phone #sheet :is(.innLetter,.innLink,.innPass,.innTrial,.innVacancy,.innWelcome){border-radius:3px}
+@media(max-width:360px){#sheet .innPass{gap:7px;padding:8px}#sheet .innPass canvas{width:52px;height:52px}#sheet .innPass strong{right:6px;top:36px}#sheet .innPass span{font-size:11px}#sheet .innKeepsake small{font-size:11px}}
+
+#sheet .innVacancy canvas{position:static;inset:auto;flex:none;width:40px;height:35px;image-rendering:pixelated;pointer-events:none}
+#sheet .innVacancy div{flex:1;min-width:0}
+@media(max-width:360px){#sheet .innVacancy{gap:6px;padding:9px 6px}#sheet .innVacancy canvas{width:32px;height:28px}}

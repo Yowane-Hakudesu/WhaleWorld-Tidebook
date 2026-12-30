@@ -35,58 +35,80 @@ const beds=openings.length*6,shiftNames=['早班 08–14','晚班 14–20'];
 function lodger(id){return S.isle?.locals.find(v=>v.id===id)}
 function todayWork(v){
  const h=new Date(clock()).getHours();
- return v.job>=0&&h>=8+6*v.shift&&h<14+6*v.shift
+ return !v.journey&&v.job>=0&&h>=8+6*v.shift&&h<14+6*v.shift
 }
-function tenantRoom(v){return dailyRoutes.get(v?.id)?.room||(v&&todayWork(v)?openings[v.job][0]:'inn')}
-function inRoom(v){return tenantRoom(v)===map.id&&(map.id!=='inn'||Math.floor(v.bed/6)===S.isle.wing)}
+function tenantRoom(v){return dailyRoutes.get(v?.id)?.room||(v&&todayWork(v)?openings[v.job][0]:guestHome(v))}
+function inRoom(v){return !!v&&!v.journey&&tenantRoom(v)===map.id&&(map.id!=='inn'||(guestPackage(v)||v.bed<0||Math.floor(v.bed/6)===S.isle.wing))}
 function tenantActor(v){
  const state=dailyRoutes.get(v.id);
- const [x,y]=state?[state.x,state.y]:todayWork(v)?[[3,7],[6,9],[9,7]][v.seat]:[[2,7],[4,8],[6,7],[8,8],[10,7],[10,11]][v.bed%6];
- return {v,id:visitorId(v),type:'lodger',cx:x,fy:y,gx:x,gy:y,w:1,label:travelName(v.id)}
+ const [x,y]=state?[state.x,state.y]:todayWork(v)?[[3,7],[6,9],[9,7]][v.seat]:station(v,guestHome(v));
+ const bed=v.home&&state?.room===guestHome(v)&&!roadUpset(v)&&neighborLife(v)==='熟睡'&&maps[state.room].things.find(o=>o.type==='bed');
+ return {v,id:visitorId(v),type:'lodger',cx:bed?bed.cx:x,fy:bed?bed.fy:y,gx:x,gy:y,w:1,label:travelName(v.id),sleeping:!!bed}
 }
 function welcomeNeighbor(){
  const v=S.isle?.locals.find(inRoom);
- if(v)speak(visitorId(v),todayWork(v)?'今天轮到我'+openings[v.job][1]+'啦！':v.job<0?'今晚终于有地方睡啦！':'下班了，来坐坐呀！')
+ if(!v||neighborLife(v)==='熟睡')return;
+ speak(visitorId(v),map.lantern===v.home&&v.home?'欢迎来'+homeTitle(v)+'，坐一会儿吧！':todayWork(v)?'今天轮到我'+openings[v.job][1]+'啦！':v.job<0?'今晚终于有地方睡啦！':'下班了，来坐坐呀！')
 }
 function tenantStory(v){
+ if(v.journey)return '我正在'+passagePlaces[v.journey.place][0]+'旅行。';
+ if(v.trial)return '我住在'+homeTitle(v)+'。'+trialLabel(v)+'。';
  const job=openings[v.job];
- return job?'我在'+maps[job[0]].name+job[1]+'，上'+shiftNames[v.shift]+'，下班就回星灯旅舍。':'我住在星灯旅舍，饭菜是免费的。想试试'+openings[favoriteJob(v)][1]+'。'
+ return job?'我在'+maps[job[0]].name+job[1]+'，上'+shiftNames[v.shift]+'，下班就回'+homeTitle(v)+'。':'我住在'+homeTitle(v)+(v.home?'。':'，饭菜是免费的。')+'想试试'+openings[favoriteJob(v)][1]+'。'
 }
 function favoriteJob(v){return [2,7,3,8,0,4][v.story]}
 function settleInvite(v){
  if(!roadAlive(v)||v.settled)return '';
- if(S.isle.locals.length>=beds)return '<small>旅舍暂时住满了，重伤旅人仍可免费急救。</small>'+(v.critical?btn('isle/shelter/'+v.id,'免费急救','major'):'');
+ if(!hasInnBed())return '<small>旅舍暂时住满了，重伤旅人仍可免费急救。</small>'+(v.critical?btn('isle/shelter/'+v.id,'免费急救','major'):'');
  return '<div class="row">'+btn('isle/shelter/'+v.id,v.critical?'免费收容并救治':'免费收容','major')+(!v.water&&!v.critical?btn('isle/job/'+v.id,'帮她在小镇安家'):'')+'</div><small>旅舍包食宿，入住后不再有离世纪时，可随时找工作。</small>'
 }
 function canMoveIn(v){return v&&!v.settled&&roadAlive(v)&&!v.water&&!v.critical&&!v.impact&&!roadAir&&!lift&&!healthState()&&map===town&&Math.hypot(hero.x-v.x,hero.y-v.y)<3.3&&v.fed>0&&!roadUpset(v)}
 function admit(v){
  const a=S.isle.locals,i=S.travel.list.indexOf(v);
- if(i<0||!roadAlive(v)||v.settled||v.impact||roadAir?.v===v||lift?.passenger===v||a.length>=beds)return false;
+ if(i<0||!roadAlive(v)||v.settled||v.impact||roadAir?.v===v||lift?.passenger===v||!hasInnBed())return false;
  S.travel.list.splice(i,1);voicesOnMap.delete(visitorId(v));roadPending.delete(v.id);
- Object.assign(v,{settled:clock(),bed:a.length,job:-1,visits:0,path:[],talking:null,line:'钥匙我会好好收着。谢谢你！',rescued:!!v.critical,vitality:100,fright:0,dazed:0,unsettled:0,savings:0,shifts:0});
+ Object.assign(v,{settled:clock(),bed:innGuests().length,job:-1,visits:0,path:[],talking:null,line:'钥匙我会好好收着。谢谢你！',rescued:!!v.critical,vitality:100,fright:0,dazed:0,unsettled:0,savings:0,shifts:0});
  for(const k of ['until','water','critical','naturalUntil','cause','beach','former','farewell','drop'])delete v[k];
  a.push(v);const note=travelName(v.id)+(v.rescued?'得到了救治，':'')+'住进星灯旅舍。';
- keep('me',note);recordDay(note,'movein');return true
+ keep('me',note);recordDay(note,'movein');homeEvent(v,note,'arrival');return true
 }
 // Count completed local shifts without replaying each offline day.
 function workDay(t){const d=new Date(t);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
 function payday(v,t){
  if(v.job<0)return;
  const end=workDay(t)-(new Date(t).getHours()<14+6*v.shift?1:0);
+ if(v.journey){const last=Math.min(t,v.journey.backAt);v.paidDay=Math.max(v.paidDay,workDay(last)-(new Date(last).getHours()<14+6*v.shift?1:0));return}
  if(end<=v.paidDay)return;
  const n=end-v.paidDay,training=Math.min(n,Math.max(0,3-v.shifts));
- v.savings+=n*(v.job===favoriteJob(v)?12:10)+(n-training)*4;v.shifts+=n;v.paidDay=end
+ v.savings+=n*(v.job===favoriteJob(v)?12:10)+(n-training)*4;v.shifts+=n;v.paidDay=end;
+ if(v.shifts===n)homeEvent(v,'第一笔工钱来自'+maps[openings[v.job][0]].name+'。',v.shifts>=3?'payFirst':'pay');
+ if(v.shifts>=3&&v.shifts-n<3)homeEvent(v,'做满三班，下一班起能多领 4 枚贝壳币了。','pay')
 }
 function loadHousing(){
  dailyRoutes.clear();nextChat=now+18000;neighborRequest=null;
  const a=S.isle;a.wing??=0;
  a.locals.forEach((v,i)=>{
   v.bed??=i;v.shift??=0;v.seat??=0;v.savings??=0;v.shifts??=0;
-  v.paidDay??=workDay(clock())-1;payday(v,clock())
- })
+  v.paidDay??=workDay(clock())-1;
+ });
+ loadLantern();for(const v of a.locals)payday(v,clock());loadTrials()
 }
-function freeSeat(job,shift){
- return [0,1,2].find(i=>!S.isle.locals.some(v=>v.job===job&&v.shift===shift&&v.seat===i))
+function freeSeat(job,shift,except){
+ return [0,1,2].find(i=>!S.isle.locals.some(v=>v!==except&&(
+  v.job===job&&v.shift===shift&&v.seat===i||
+  v.trial?.job===job&&v.trial.shift===shift&&v.trial.seat===i
+ )))
+}
+function assignJob(v,j,shift,seat){
+ if(v.journey||v.outing)return;
+ const id=v.id;
+ const t0=clock();payday(v,t0);
+  // A new assignment changes the destination, not the current position.
+  const state=dailyRoutes.get(v.id);if(state){state.rest=0;state.retry=t0}
+  Object.assign(v,{job:j,shift,seat,paidDay:Math.max(v.paidDay??-Infinity,workDay(t0)-(new Date(t0).getHours()<14+shift*6?1:0))});
+ const line=travelName(id)+'在'+maps[openings[j][0]].name+'上'+shiftNames[shift]+'。';
+ recordDay(line,'movein');homeEvent(v,line,'job')
+
 }
 function jobBoard(v){
  const id=v.id;
@@ -94,11 +116,11 @@ function jobBoard(v){
   const best=j===favoriteJob(v);
   return '<div class="tideRow"><div><b>'+maps[m].name+'</b><small>'+name+(best?' · 心愿':'')+' · '+(best?12:10)+' 币</small></div>'+[0,1].map(s=>{
    const label=s?'晚班':'早班';
-   return v.job===j&&v.shift===s?'<small>当前'+label+'</small>':freeSeat(j,s)==null?'<small>'+label+'满</small>':btn('isle/hire/'+id+'-'+j+'-'+s,label,best?'major':'')
+   return v.job===j&&v.shift===s?'<small>当前'+label+'</small>':freeSeat(j,s,v)==null?'<small>'+label+'满</small>':btn('isle/hire/'+id+'-'+j+'-'+s,label,best?'major':'')
   }).join('')+'</div>'
  });
  const first=favoriteJob(v);rows.unshift(...rows.splice(first,1));
- openPanel('给'+travelName(id)+'介绍工作','<p class="paper">早班 8–14 点，晚班 14–20 点。每班招 3 人。下班后工资归她自己，做满 3 班后每班多 4 币。换岗保留资历，从新班次算起。</p>'+rows.join('')+btn('travel/bio/'+id,'返回'),'jobs')
+ openPanel('给'+travelName(id)+'介绍工作',(v.trial?'<p class="paper">直接安排工作会结束当前试工并释放预约，已完成的作品仍会保留。</p>':'')+'<p class="paper">早班 8–14 点，晚班 14–20 点。每班招 3 人。下班后工资归她自己，做满 3 班后每班多 4 币。换岗保留资历，从新班次算起。</p>'+rows.join('')+btn('travel/bio/'+id,'返回'),'jobs')
 }
 function housingAction(k,t){
  const [id,j,shift=0]=String(t).split('-').map(Number),a=S.isle.locals,v=travelById(id);
@@ -111,32 +133,39 @@ function housingAction(k,t){
   }return newNeighbor(id)
  }
  if(k==='shelter'){
-  if(a.length>=beds&&v?.critical&&roadAlive(v)){
+  if(!hasInnBed()&&v?.critical&&roadAlive(v)){
    Object.assign(v,{vitality:100,critical:false,dazed:0,until:Math.max(v.naturalUntil||0,clock()+305000),wait:clock()+3500});
    delete v.cause;delete v.naturalUntil;save();return travelPanel(id,'伤已经处理好了。旅舍满员，她会继续在镇上歇脚。')
   }
-  if(!admit(v))return travelPanel(id,a.length>=beds?'旅舍暂时住满了。':'暂时无法办理入住。');
+  if(!admit(v))return travelPanel(id,!hasInnBed()?'旅舍暂时住满了。':'暂时无法办理入住。');
   save();return newNeighbor(id)
  }
  if(k==='job'||k==='hire'){
+  if(v?.journey||v?.outing)return lanternPage(v);
   if(!lodger(id)&&!canMoveIn(v))return travelPanel(id,'先免费收容就能选工作。也可以走到她身边，送份吃的，等她安心下来。');
   if(k==='job'||!openings[j]||![0,1].includes(shift)||v.job===j&&v.shift===shift)return jobBoard(v);
-  const seat=freeSeat(j,shift);if(seat==null)return jobBoard(v);
+  const seat=freeSeat(j,shift,v);if(seat==null)return jobBoard(v);
   if(!lodger(id)&&!admit(v))return travelPanel(id,'旅舍暂时住满了。');
-  const t0=clock();payday(v,t0);
-  // A new assignment changes the destination, not the current position.
-  if(dailyRoutes.has(v.id))dailyRoutes.get(v.id).rest=0;
-  Object.assign(v,{job:j,shift,seat,paidDay:Math.max(v.paidDay??-Infinity,workDay(t0)-(new Date(t0).getHours()<14+shift*6?1:0))});
-  recordDay(travelName(id)+'在'+maps[openings[j][0]].name+'上'+shiftNames[shift]+'。','movein');save();return newNeighbor(id)
+  delete v.trial;assignJob(v,j,shift,seat);save();return newNeighbor(id)
  }
- const page=Number.isInteger(id)?clamp(id,0,Math.max(0,Math.ceil(a.length/6)-1)):0;
- openPanel('新邻居　'+a.length+' / '+beds,'<p class="paper">星灯旅舍免费包食宿。已有 '+a.filter(v=>v.job>=0).length+' 人上工。每页是一层，点近况可选班、换岗或上门探望。</p><div class="row">'+btn('travel','去旅人名册','major')+(page?btn('isle/folk/'+(page-1),'上一层'):'')+(a.length>page*6+6?btn('isle/folk/'+(page+1),'下一层'):'')+'</div>'+
- a.slice(page*6,page*6+6).map(v=>'<div class="tideRow">'+travelIcon(v)+'<div><b>'+travelName(v.id)+' · '+(v.bed+1)+' 号房</b><small>'+maps[tenantRoom(v)].name+' · '+neighborLife(v)+'</small></div>'+btn('isle/tenant/'+v.id,'近况')+'</div>').join('')+backIsle(),'folk');travelIcons()
+ const guests=innGuests(),page=Number.isInteger(id)?clamp(id,0,Math.max(0,Math.ceil(guests.length/6)-1)):0;
+ openPanel('星灯旅舍　'+guests.length+' / '+beds,innHeader(page)+'<div class="row">'+btn('travel','去旅人名册','major')+(page?btn('isle/folk/'+(page-1),'上一层'):'')+(guests.length>page*6+6?btn('isle/folk/'+(page+1),'下一层'):'')+'</div>'+
+ guests.slice(page*6,page*6+6).map(v=>'<div class="tideRow">'+travelIcon(v)+'<div><b>'+travelName(v.id)+' · '+(v.bed+1)+' 号房</b><small>'+(v.journey?lanternState(v):v.trial?trialLabel(v):maps[tenantRoom(v)].name+' · '+neighborLife(v))+'</small></div>'+btn('isle/tenant/'+v.id,'近况')+'</div>').join('')+backIsle(),'folk');sheet.dataset.floor=page;travelIcons()
 }
 function newNeighbor(id){
  const v=lodger(id);if(!v)return housingAction('folk');
  payday(v,clock());
  const vLoc=tenantActor(v);
- const m=tenantRoom(v),job=openings[v.job],here=inRoom(v)&&(m!=='town'||Math.hypot(vLoc.cx-hero.x,vLoc.fy-hero.y)<3),wing=Math.floor(v.bed/6);
- openPanel(travelName(id)+' · 新邻居','<div class="tideRow" id="lodging" data-id="'+id+'" data-room="'+m+'">'+travelIcon(v)+'<div><b>'+(job?maps[job[0]].name+' · '+job[1]:'星灯旅舍 · 等待工作')+'</b><small>'+(job?shiftNames[v.shift]+' · ':'')+(v.bed+1)+' 号房 · 探访 '+v.visits+' 天</small></div></div><p class="paper">'+(job?(v.shifts>=3?'熟手':'学徒')+' · 已做 '+v.shifts+' 班 · 个人积蓄 '+v.savings+' 币':'食宿已安排，想试试'+openings[favoriteJob(v)][1]+'。')+'</p><div class="row">'+btn('isle/job/'+id,job?'换岗排班':'介绍工作','major')+btn('travel/chat/'+id,'聊天')+(here?v.lastVisit===localDate(clock())?'今天已经见过啦':btn('isle/drop/'+id,'坐坐 · 收下回礼'):btn('isle/visit/'+id,m==='town'?'去找她':'去'+maps[m].name))+'</div><p class="paper">'+esc(neighborLife(v))+(v.favor?'<br>'+esc(v.favor):'')+(v.social?'<br>'+esc(v.social):'')+'</p>'+btn('archive/town','街坊闲聊')+'<p class="paper">'+origins[v.story]+'<br>'+travelTime(v.settled)+(v.rescued?' 受伤后获救安家。':' 安家。')+(v.fed?'还记得你分的 '+v.fed+' 份食物。':'')+(v.helped.length?'当年帮过我的还有'+v.helped.map(k=>people[k][0]).join('、')+'。':'')+(v.rough?'摔落的经历也留在了记忆里。':'')+'</p>'+btn('isle/folk/'+wing,'新邻居'),'neighbor');travelIcons()
+ const m=tenantRoom(v),job=openings[v.job],here=inRoom(v)&&(m!=='town'||Math.hypot(vLoc.cx-hero.x,vLoc.fy-hero.y)<3),wing=Math.max(0,Math.floor(v.bed/6));
+ const visit=v.journey?btn('lantern/voyage/'+id,'查看旅程','major'):here?v.lastVisit===localDate(clock())?'<small>今天已经见过啦</small>':btn('isle/drop/'+id,'坐坐 · 收下回礼','major'):btn('isle/visit/'+id,m==='town'?'去找她':'去'+maps[m].name,'major');
+ const work=job?maps[job[0]].name+' · '+job[1]+'　'+shiftNames[v.shift]:v.trial?'试工 · '+maps[trialRoom(v.trial)].name:'想去'+maps[openings[favoriteJob(v)][0]].name+openings[favoriteJob(v)][1];
+ const past=origins[v.story]+'<br>'+travelTime(v.settled)+(v.rescued?' 受伤后获救安家。':' 安家。')+(v.fed>(v.aidFrom?1:0)?'还记得你分的 '+(v.fed-(v.aidFrom?1:0))+' 份食物。':'')+(v.helped.length?'当年帮过我的还有'+v.helped.map(k=>people[k][0]).join('、')+'。':'')+(v.rough?'摔落的经历也留在了记忆里。':'');
+ openPanel(travelName(id)+' · 新邻居',homeNav(v,'')+
+  '<section id="lodging" data-id="'+id+'" data-room="'+m+'">'+homePortrait(v)+'</section>'+
+  '<article class="innLetter"><small>现在 · '+esc(neighborLife(v))+'　探访 '+v.visits+' 天</small><b>'+work+'</b>'+
+  ('<p>'+guestAddress(v)+' · 已做 '+v.shifts+' 班 · 个人积蓄 '+v.savings+' 币</p>')+
+  (v.favor?'<p>'+esc(v.favor)+'</p>':'')+(v.social?'<p>'+esc(v.social)+'</p>':'')+'</article>'+
+  trialCard(v)+lanternStrip(v)+'<div class="innActions">'+visit+(!v.outing&&!v.journey?btn('isle/job/'+id,job?'换岗排班':'介绍工作'):'')+'</div>'+
+  '<p class="paper">'+past+'</p><div class="innActions">'+btn('archive/town','街坊闲聊')+btn('isle/folk/'+wing,'回旅舍名册')+'</div>','neighbor');
+ travelIcons()
 }

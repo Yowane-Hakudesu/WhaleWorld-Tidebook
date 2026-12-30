@@ -4,6 +4,47 @@ const ledgerSession=Date.now().toString(36)+'-'+crypto.getRandomValues(new Uint3
 function entry(kind,actor,body,stamp=clock(),star=0){
  return {uid:ledgerSession+'-'+(++archiveSerial),kind,actor,body,stamp,star,hidden:0}
 }
+// The eight recent replies in a guest card are a cache of the archive.
+// Under snapshot pressure only, reference identical archived rows by their IDs.
+// Keep two replies inline even if the archive can't be read at the next launch.
+const verifiedGuestChats=new WeakMap();
+function guestSnapshot(raw){
+ if(!S.chronicle||!S.isle?.locals?.length)return raw;
+ const copy=JSON.parse(raw);
+ let size=raw.length;
+ const bySize=copy.S.isle.locals.map(v=>[v,JSON.stringify(v.dialog||[]).length]).sort((a,b)=>b[1]-a[1]);
+ for(const [v,bytes] of bySize){
+  if(size<535000||bytes<800)break;
+  if(v.olderChatIds||v.dialog.length<3)continue;
+  const refs=lodger(v.id)?.dialog;
+  if(!refs)continue;
+  const text=JSON.stringify(v.dialog),cached=verifiedGuestChats.get(refs);
+  let ids=cached?.text===text?cached.ids:null;
+  if(!ids){
+   const rows=records({kind:'chat',actor:visitorId(v),limit:v.dialog.length}).reverse();
+   if(rows.length!==v.dialog.length||rows.some((r,i)=>!r.uid||r.body!==JSON.stringify(v.dialog[i])))continue;
+   ids=rows.slice(0,-2).map(r=>r.uid);
+   verifiedGuestChats.set(refs,{text,ids})
+  }
+  v.olderChatIds=ids;v.dialog=v.dialog.slice(-2);
+  size-=bytes-JSON.stringify(v.dialog).length-JSON.stringify(ids).length-18
+ }
+ return size<raw.length?JSON.stringify(copy):raw
+}
+function restoreGuestChats(v){
+ if(!Array.isArray(v.olderChatIds))return;
+ try{
+  const rows=records({kind:'chat',actor:visitorId(v),limit:100});
+  const byId=new Map(rows.map(r=>[r.uid,r.body]));
+  const earlier=v.olderChatIds.map(id=>JSON.parse(byId.get(id)));
+  if(earlier.some(line=>!Array.isArray(line)||line.length!==2))return;
+  v.dialog=earlier.concat(v.dialog||[]).slice(-8);
+  delete v.olderChatIds
+ }catch{
+  // Preserve the links for a later attempt if storage is unavailable.
+  show('部分旧对话暂时读不到，先显示最近几句。',5000)
+ }
+}
 function storeEntries(rows){
  if(!rows.length)return true;
  try{
@@ -25,7 +66,7 @@ function records(spec){
    return data
   }
   const rows=JSON.parse(localStorage.chronicle||'[]').reverse().filter(r=>
-   (!spec.kind||r.kind===spec.kind)&&(!spec.actor||r.actor===spec.actor)&&(!spec.star||r.star)&&
+   (!spec.timeline||(r.kind!=='travelerDiary'&&r.kind!=='postcard'))&&(!spec.kind||r.kind===spec.kind)&&(!spec.actor||r.actor===spec.actor)&&(!spec.star||r.star)&&
    (!spec.active||!r.hidden)&&(!spec.query||r.body.toLowerCase().includes(spec.query.toLowerCase()))&&
    (!spec.since||r.stamp>=spec.since&&r.stamp<spec.until));
   if(spec.keys){

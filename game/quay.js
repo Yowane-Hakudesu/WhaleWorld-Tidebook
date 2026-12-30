@@ -117,7 +117,7 @@ function pressExtra(p){
 function dayTimeline(value=''){
  const [raw,index]=value.split('_'),date=/^\d{4}-\d{2}-\d{2}$/.test(raw)?raw:localDate(clock());
  const page=Math.max(0,Math.floor(+index||0)),a=new Date(date+'T00:00:00'),shift=n=>new Date(a.getFullYear(),a.getMonth(),a.getDate()+n).getTime();
- const list=records({since:+a,until:shift(1),offset:page*12,limit:13,active:true});
+ const list=records({timeline:true,since:+a,until:shift(1),offset:page*12,limit:13,active:true});
  const rows=list.slice(0,12).map(r=>{
   let line=esc(r.body);
   if(r.kind==='memory'&&r.body.startsWith('你说过「')){

@@ -69,5 +69,6 @@ function surfPose(v){
 function surfFrame(c,n,x,y,height,flip=false){
  const [a,b,w,h]=surfFrames[n],ratio=height/h;
  c.save();c.translate(x,y);c.scale(flip?-ratio:ratio,ratio);c.imageSmoothingEnabled=true;
+ travelerFin(c,w,h,12+n%3,n,finRoots.surf[n]);
  c.drawImage(surfArt,a,b,w,h,-w/2,-h,w,h);c.restore()
 }

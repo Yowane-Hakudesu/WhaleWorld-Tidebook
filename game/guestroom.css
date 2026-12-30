@@ -1,0 +1,22 @@
+#guestSuite{padding-top:3px;font-size:14px;color:#24485e}
+#guestSuite .roomLabel{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
+#guestSuite .roomLabel span{background:#e1efe1;color:#285d54;border-radius:4px;padding:3px 8px;font-size:12px}
+#phone #guestSuite .roomLabel button{font-size:12px;line-height:1.3;padding:7px 14px}
+#guestSuite .roomScene{position:relative;isolation:isolate;overflow:hidden;border:2px solid #7a493e;border-radius:9px;box-shadow:0 3px #ac704c}
+#guestSuite .roomScene canvas{width:100%;height:auto;aspect-ratio:1.5;position:static;image-rendering:pixelated;pointer-events:none;touch-action:pan-y}
+#phone #guestSuite .roomPin{position:absolute;display:grid;place-items:start end;transform:translate(-50%,-50%);width:24%;height:30%;border:0;border-radius:4px;background:transparent;box-shadow:none;min-width:40px;min-height:40px;padding:3px;cursor:pointer;touch-action:manipulation}
+#phone #guestSuite .roomPin:after{content:"";display:block;background:#fff8dc;border:2px solid #90573b;box-shadow:0 0 0 1px #fff4ce,0 2px 0 #66374799;width:6px;height:6px;border-radius:50%}
+#phone #guestSuite .roomPin[aria-pressed=true]:after{background:#43a39c;box-shadow:0 0 0 2px #fff7cf,0 0 8px 3px #fff6ac;border-color:#17566a}
+#phone #guestSuite .roomPin:hover,#phone #guestSuite .roomPin:focus-visible{background:#fffeca1f;outline:2px dashed #fff2b1;outline-offset:-3px}
+#guestSuite :is(.roomTabs,.roomFabric,.roomReturn){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+#phone #guestSuite :is(.roomTabs,.roomFabric,.roomDisplay,.roomReturn) button{padding:8px 3px;text-align:center;font-size:13px;line-height:1.5;min-width:0}
+#phone #guestSuite .picked{background:#195b71;color:#fffce0;font-weight:bold}
+#guestSuite .roomLine{background:#fffdf2;color:#23465f;padding:9px 12px;border-left:4px solid #ce9058;box-shadow:0 2px #874e241c}
+#guestSuite .roomLine p{margin:3px 0 0;line-height:1.65;color:#456061;font-size:13px}
+#guestSuite .roomFabric i{display:block;height:8px;border-radius:2px;box-shadow:inset 0 0 0 1px #47231124;margin:0 4px 5px}
+#guestSuite .roomFabric span{padding:8px 3px;text-align:center;font-size:12px;color:#7b674b;background:#f6ebd3;border:1px dashed #c9a677;border-radius:6px}
+#guestSuite .roomDisplay{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0}
+#phone #guestSuite .roomDisplay button{padding:6px 9px;font-size:12px}
+#guestSuite .roomReturn{grid-template-columns:1fr 1fr;margin-top:16px}
+.pc #guestSuite .roomScene{border-radius:2px}
+

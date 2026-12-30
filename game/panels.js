@@ -21,7 +21,7 @@ function settings(){
  groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify',window.whalePC?'后台陪伴 · 最小化到托盘':'通知栏陪伴')+(window.whalePC?toggle('pcQuiet','接收桌面通知',!prefs.pcQuiet)+'<small>开启后台陪伴后，最小化仍会过日子。来访、奇景、心事和求助可在 Windows 提醒。后台不发起 AI 请求，点 × 退出。</small>':''))+
  groupBox('画面与声音',group('zoom',[[1,'标准'],[1.35,'近看'],[.76,'远眺']])+toggle('bubbles','对话气泡')+toggle('marks','地图名称')+toggle('night','跟随昼夜')+toggle('sound','互动音效'))+
  groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion',window.whalePC?'大幅摇动窗口':'摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
- '<small class="edition">Whale World　1.5.2<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
+ '<small class="edition">Whale World　1.5.3 正式版 · 10511<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
  for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent)
 }
 function help(){
@@ -48,7 +48,7 @@ function tasks(){
   const done=paid(q),p=progress(q),ready=p===q[2],to=nextTask(q[1]);
   return '<div class="quest"><div><b>'+q[0]+'　'+p+'/'+q[2]+'</b><small>'+q[3]+' 枚 · '+q[5]+'</small></div>'+(done?'已领取':ready?btn('claim/'+i,'领奖','major'):goBtn(to,'去'+places[to].label))+'</div>'
  });
- openPanel('委托与活动',isleBanner()+boardLink()+'<div class="row">'+btn('song','一起听潮','major')+btn('trust','信任与约定')+btn('bag',cash+' 枚 · 背包')+btn('notes','账本')+btn('days','小镇日历')+btn('book/wish','潮汐手账')+btn('travel','海岸旅人')+'</div><strong class="gold">'+events[eventNow()]+'</strong><small>每半小时轮换，各区海鸥站可直达。'+(S.mail?'包裹要交给'+people[S.mail][0]:'')+'</small>'+(S.mail?goBtn(S.mail,'去送件'):'')+'<h3>今日委托</h3>'+offers.slice(7).join('')+'<h3>小镇心愿</h3>'+offers.slice(0,7).join('')+'<h3>常去的地方</h3><div class="row">'+['serve','feed','spot','sell','millwork','bake','craft','mail','stew','dig','stall'].map(k=>goBtn(k)).join('')+'</div>','tasks')
+ openPanel('委托与活动',isleBanner()+innLink()+boardLink()+'<div class="row">'+btn('song','一起听潮','major')+btn('trust','信任与约定')+btn('bag',cash+' 枚 · 背包')+btn('notes','账本')+btn('days','小镇日历')+btn('book/wish','潮汐手账')+btn('travel','海岸旅人')+'</div><strong class="gold">'+events[eventNow()]+'</strong><small>每半小时轮换，各区海鸥站可直达。'+(S.mail?'包裹要交给'+people[S.mail][0]:'')+'</small>'+(S.mail?goBtn(S.mail,'去送件'):'')+'<h3>今日委托</h3>'+offers.slice(7).join('')+'<h3>小镇心愿</h3>'+offers.slice(0,7).join('')+'<h3>常去的地方</h3><div class="row">'+['serve','feed','spot','sell','millwork','bake','craft','mail','stew','dig','stall'].map(k=>goBtn(k)).join('')+'</div>','tasks')
 }
 function atlas(){
  openPanel('海岛地图','<canvas id="chart" width="750" height="425"></canvas><small>白点是溟月。点地区前往，点海面游泳。深水会消耗体力。</small><div class="row">'+btn('people','居民册')+btn('tasks','委托')+btn('station','最近的海鸥站')+btn('atlasSea','潮汐图鉴')+'</div><div class="row">'+goBtn('bed','回家睡觉')+goBtn('bath','去泡温泉')+btn('swimming','去游泳','major')+'</div>'+
@@ -185,6 +185,9 @@ function dispatch(v){
  }
  if(a==='hand')return handOver(k,t);
  if(a==='talkHand')return k.startsWith('wander')?roadChat(+k.slice(6)):chat(k);
+ if(a==='lantern')return lanternAction(k,t);
+ if(a==='homebook')return homeAction(k,t);
+ if(a==='room')return k==='view'?guestRoom(+t):roomAction(k,t);
  if(a==='letters')return letterAction(k,t);
  if(a==='archive')return ledger(k,t);
  if(a==='shelf')return shelfAction(k,t);

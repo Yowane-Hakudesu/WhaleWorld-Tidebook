@@ -14,6 +14,7 @@ import java.net.URL;
 import java.io.*;
 import java.security.KeyStore;
 import java.util.concurrent.*;
+import java.util.regex.Pattern;
 import javax.net.ssl.HttpsURLConnection;
 import javax.crypto.*;
 import javax.crypto.spec.GCMParameterSpec;
@@ -48,6 +49,13 @@ public final class Main extends Activity {
  }
  private final ExecutorService pool=Executors.newFixedThreadPool(2);
  private static final String ORIGIN="https://whale.invalid/";
+ // Only flat APK assets. Numbered outfit sheets such as tide0care.png are valid.
+ private static final Pattern ASSET_FILE=Pattern.compile("[a-z][a-z0-9]*\\.(html|js|css|png)");
+ static String assetFile(String url){
+   if(url==null||!url.startsWith(ORIGIN))return null;
+   String file=url.substring(ORIGIN.length());
+   return ASSET_FILE.matcher(file).matches()?file:null;
+ }
  private void js(String s){runOnUiThread(()->{if(web!=null&&!isDestroyed())web.evaluateJavascript(s,null);});}
  @Override public void onCreate(Bundle saved){
    super.onCreate(saved);current=new java.lang.ref.WeakReference<>(this);
@@ -63,13 +71,10 @@ public final class Main extends Activity {
    web.setWebViewClient(new WebViewClient(){
     @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
     @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
-     String url=r.getUrl().toString();
-     if(url.startsWith(ORIGIN)){
-      String f=url.substring(ORIGIN.length());
-      if(f.matches("[a-z]+\\.(html|js|css|png)")){
-       String m=f.endsWith("js")?"application/javascript":f.endsWith("css")?"text/css":f.endsWith("png")?"image/png":"text/html";
-       try{return new WebResourceResponse(m,"UTF-8",getAssets().open(f));}catch(IOException ignored){}
-      }
+     String f=assetFile(r.getUrl().toString());
+     if(f!=null){
+      String m=f.endsWith("js")?"application/javascript":f.endsWith("css")?"text/css":f.endsWith("png")?"image/png":"text/html";
+      try{return new WebResourceResponse(m,"UTF-8",getAssets().open(f));}catch(IOException ignored){}
      }
      return new WebResourceResponse("text/plain","UTF-8",null);
     }

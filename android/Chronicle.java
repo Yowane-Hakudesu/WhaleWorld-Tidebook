@@ -43,6 +43,7 @@ final class Chronicle extends SQLiteOpenHelper {
   }
   if(spec.optBoolean("star"))sql.append(" AND star>0");
   if(spec.optBoolean("active"))sql.append(" AND hidden=0");
+  if(spec.optBoolean("timeline"))sql.append(" AND kind NOT IN ('travelerDiary','postcard')");
   String query=spec.optString("query");
   if(!query.isEmpty()){sql.append(" AND instr(lower(body),lower(?))>0");args.add(query);}
   if(spec.has("since")){sql.append(" AND stamp>=? AND stamp<?");args.add(spec.getString("since"));args.add(spec.getString("until"));}

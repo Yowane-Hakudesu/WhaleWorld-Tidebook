@@ -19,15 +19,10 @@ function loseLodging(v){
  const room=tenantRoom(v),door=places[room],wing=Math.floor(v.bed/6);
  const old={room,wing,x:v.x,y:v.y,job:v.job,shifts:v.shifts,since:v.settled};
  list.splice(i,1);
- // Keep the floor selector and assignment indices contiguous when a bed is freed.
- for(let j=i;j<list.length;j++){
-  const other=list[j];other.bed=j;
-  if(tenantRoom(other)==='inn')dailyRoutes.delete(other.id)
- }
- S.isle.wing=Math.min(S.isle.wing,Math.max(0,Math.ceil(list.length/6)-1));
+ delete v.home;delete v.outing;delete v.journey;renumberBeds();
  dailyRoutes.delete(v.id);
  if(neighborRequest&&(neighborRequest.a===v||neighborRequest.b===v))neighborRequest=null;
- v.former=old;delete v.settled;delete v.drop;
+ v.former=old;delete v.settled;delete v.trial;delete v.drop;
  if(door){v.x=door.gx;v.y=door.gy}
  v.until=clock()+3000;
  S.travel.list.push(v)

@@ -54,7 +54,7 @@ function writeShorePage(p,rows){
 function lastWave(v){
  if(shoreProblem)return false;
  const p=Math.floor(shoreBook.length/pageSize);
- const record={archived:true,id:v.id,former:v.former,look:v.look,born:v.born,until:v.until,story:v.story,fed:v.fed,helped:v.helped,hit:v.hit,rough:v.rough,witness:v.witness,cause:v.cause,flowerAt:v.flowerAt,seenBy:v.seenBy,acquainted:Object.keys(v.met||{}),splashes:v.splashes,x:v.beach.x,y:v.beach.y};
+ const record={archived:true,id:v.id,former:v.former,aidFrom:v.aidFrom,umbrella:v.umbrella,look:v.look,born:v.born,until:v.until,story:v.story,fed:v.fed,helped:v.helped,hit:v.hit,rough:v.rough,witness:v.witness,cause:v.cause,flowerAt:v.flowerAt,seenBy:v.seenBy,acquainted:Object.keys(v.met||{}),splashes:v.splashes,x:v.beach.x,y:v.beach.y};
  try{
   if(!writeShorePage(p,[...shoreBook.slice(p*pageSize),record]))throw Error('full')
  }catch{shoreProblem=true;show('海岸记录暂未写入，存储空间可能不足。');return false}
@@ -78,7 +78,7 @@ function travelSpeaker(id){
  const v=S.travel.list.find(v=>visitorId(v)===id);
  if(map!==town||!roadAlive(v))return null;
  if(lift?.passenger===v)return {cx:lift.x,fy:lift.y-.8,label:travelName(v.id)};
- return v?{cx:v.x,fy:v.y,label:travelName(v.id)}:null
+ return v?{v,cx:v.x,fy:v.y,label:travelName(v.id)}:null
 }
 function callTraveler(v,line){
  v.line=line;v.sayAt=clock();
@@ -93,17 +93,17 @@ function travelSpot(x,y,list,min=2,max=5){
  }
  return options[Math.floor(Math.random()*options.length)]
 }
-function newPilgrims(){
+function newPilgrims(invited=false){
  const t=clock(),a=S.travel,n=1;
  const near=walkers.slice().sort((o,b)=>Math.hypot(hero.x-o.cx,hero.y-o.fy)-Math.hypot(hero.x-b.cx,hero.y-b.fy));
  for(let i=0;i<n;i++){
   const base=i?near[Math.floor(Math.random()*near.length)]:hero;
   const [x,y]=travelSpot(base.x,base.y,a.list,2.2,4)||travelSpot(18,23,a.list,2,9)||[13+i,23];
   const v={id:++a.serial,x,y,look:Math.floor(Math.random()*2),story:Math.floor(Math.random()*origins.length),born:t,until:t+305000+Math.floor(Math.random()*1495001),wait:t+4700,fed:0,helped:[],met:{},path:[]};
-  a.list.push(v);callTraveler(v,askLines[v.id%4])
+  a.list.push(v);if(!invited)callTraveler(v,askLines[v.id%4])
  }
- a.next=t+2700000+Math.floor(Math.random()*2700001);
- save()
+ if(!invited||a.next<=t+60000)a.next=t+2700000+Math.floor(Math.random()*2700001);
+ if(!invited)save()
 }
 const reception={
  lulu:['help','我分你半块蛋糕，慢慢吃。','半块海莓蛋糕'],
@@ -172,9 +172,11 @@ function travelTick(dt){
   }
   if(lift?.passenger===v||roadAir?.v===v)continue;
   if(v.water){paddleTraveler(v,t);continue}
+  if(companionOf(v)?.outing.stage==='walk')continue;
   if(sheet.dataset.open==='roadChat'&&viewTravelId===v.id)continue;
   if(map!==town||v.critical||v.dazed>t||v.happy>t||sheet.dataset.open==='travelBio'&&viewTravelId===v.id)continue;
   if(v.path.length){
+   v.walkFace=travelFace(v.path,v.x,v.y,v.walkFace);
    const [x,y]=v.path[0],dx=x-v.x,dy=y-v.y,d=Math.hypot(dx,dy),step=dt*1.65;
    if(!free(town,x,y)){v.path=[];continue}
    if(d<=step){v.x=x;v.y=y;v.path.shift()}
@@ -210,7 +212,7 @@ function travelState(v){
  if(age< -3000&&v.critical)return '重伤 · 可救助';
  if(age< -3000&&v.water)return t-v.water.at<1450?'刚刚落水':'正在游向岸边';
  if(age< -3000&&v.dryAt>t-4200)return '上岸歇脚';
- return age>=21500?'随潮离岸':age>=18000?'海浪正卷向岸边':age>=0?'已经离世':age>=-3000?'倒地昏厥':v.dazed>t?'跌坐在地':v.happy>t?'捧着食物':v.fed||v.helped.length?'在镇上歇脚':'正在讨饭'
+ return age>=21500?'随潮离岸':age>=18000?'海浪正卷向岸边':age>=0?'已经离世':age>=-3000?'倒地昏厥':v.dazed>t?'跌坐在地':v.happy>t?'捧着食物':v.umbrella?'带着黄伞':v.fed||v.helped.length?'在镇上歇脚':'正在讨饭'
 }
 function travelPose(v){
  if(v.archived)return 5;
@@ -218,7 +220,7 @@ function travelPose(v){
  if(age>=-1950)return 5;
  if(age>=-3000||t<v.dazed)return 4;
  if(t<v.happy)return 3;
- if(step){const [x,y]=step;return Math.abs(x-v.x)>.01?1:y<v.y?2:0}
+ if(step){const dir=travelFace(v.path,v.x,v.y,v.walkFace);return dir==='left'||dir==='right'?1:dir==='back'?2:0}
  return 0
 }
 function visibleTravelers(objects,l,t,r,b){
@@ -237,6 +239,7 @@ function pilgrimSprite(c,n,x,y,height,flip=false){
  if(!pilgrimArt.naturalWidth)return;
  const [a,b,w,h]=pilgrimFrames[n],ratio=height/h;
  c.save();c.translate(x,y);c.scale(flip?-ratio:ratio,ratio);c.imageSmoothingEnabled=true;
+ travelerFin(c,w,h,[0,1,8,10,5,15][n%6],n,finRoots.pilgrims[n]);
  if(n%6===5){
   // Keep the sleeping marks out of the resting silhouette.
   c.translate(0,-h);c.beginPath();c.moveTo(-w/2,0);c.lineTo(16,0);c.lineTo(16,h*.23);c.lineTo(44,h*.42);c.lineTo(w/2,h*.42);c.lineTo(w/2,h);c.lineTo(-w/2,h);c.closePath();c.clip();c.translate(0,h)
@@ -258,16 +261,22 @@ function drawTraveler(o,x,y){
  ctx.save();ctx.translate(x+shove,y-bob);
  oval(0,0,pose===5?15:10,1.8,'#20425b42');
  if(dizzy)ctx.translate(Math.sin(now/29)*.8,Math.cos(now/24)*.55);
+ const gesture=extraRoadPose(v);
+ if(gesture>=0&&streetSprite(ctx,v.look,gesture,0,0,gesture===4?rainHeight:39,v.walkFace==='right',v.id)){if(gesture===4)o.height=rainClearance;ctx.restore();return}
  const reaction=roadFrame(v);
- if(reaction<0||v.path?.length||!momentFrame(ctx,v.look*4+reaction,0,0,reaction===1?34:39))pilgrimSprite(ctx,6*v.look+pose,0,0,o.height-3,pose===1&&v.path[0][0]>v.x);
+ if(reaction<0||v.path?.length||!momentFrame(ctx,v.look*4+reaction,0,0,reaction===1?34:39))pilgrimSprite(ctx,6*v.look+pose,0,0,o.height-3,pose===1&&v.walkFace==='right');
  ctx.restore()
 }
 function travelIcons(){
  const paint=()=>sheet.querySelectorAll('[data-traveler]').forEach(c=>{
-  const v=travelById(+c.dataset.traveler);
-  if(v&&surfPose(v)>=0&&surfArt.naturalWidth)return surfFrame(c.getContext('2d'),v.look*3+surfPose(v),70,130,92);
-  if(v&&roadFrame(v)>=0&&momentFrame(c.getContext('2d'),v.look*4+roadFrame(v),70,134,125))return;
-  if(v)pilgrimSprite(c.getContext('2d'),6*v.look+(v.happy>clock()&&clock()<v.until-3000?3:0),70,134,125)
+  const v=travelById(+c.dataset.traveler),cx=c.getContext('2d');
+  cx.clearRect(0,0,c.width,c.height);
+  // Leave room for the moving fluke on the right of this 140 px portrait.
+  if(v?.settled&&guestFace(v,cx,59,130,114))return;
+  if(v&&!v.settled){const gesture=extraRoadPose(v,true);if(gesture>=0&&streetSprite(cx,v.look,gesture,64,130,114,false,v.id))return}
+  if(v&&surfPose(v)>=0&&surfArt.naturalWidth)return surfFrame(c.getContext('2d'),v.look*3+surfPose(v),62,125,78);
+  if(v&&roadFrame(v)>=0&&momentFrame(c.getContext('2d'),v.look*4+roadFrame(v),59,130,114))return;
+  if(v)pilgrimSprite(c.getContext('2d'),6*v.look+(v.happy>clock()&&clock()<v.until-3000?3:0),59,130,114)
  });
  if(pilgrimArt.naturalWidth)paint();else pilgrimArt.addEventListener('load',paint,{once:true})
 }
@@ -280,12 +289,15 @@ function travelerRow(v){
 }
 function pilgrimGallery(){
  const titles=['讨饭','赶路','背影','道谢','眩晕','倒地'];
- openPanel('旅人动作册',[0,1].map(k=>'<h3>'+(k?'顶碗 · 倒扣的银盆':'抱碗 · 赶路的行囊')+'</h3><div class="pilgrimGrid">'+titles.map((s,i)=>'<div><canvas data-pose="'+(6*k+i)+'" width="200" height="156"></canvas>'+s+'</div>').join('')+['落水','游向岸边','上岸歇脚'].map((s,i)=>'<div><canvas data-surf="'+(3*k+i)+'" width="200" height="156"></canvas>'+s+'</div>').join('')+'</div>').join('')+
+ openPanel('旅人动作册',btn('lantern/streetArt','新的动作与表情 ›','major')+[0,1].map(k=>'<h3>'+(k?'顶碗 · 倒扣的银盆':'抱碗 · 赶路的行囊')+'</h3><div class="pilgrimGrid">'+titles.map((s,i)=>'<div><canvas data-pose="'+(6*k+i)+'" width="200" height="156"></canvas>'+s+'</div>').join('')+['落水','游向岸边','上岸歇脚'].map((s,i)=>'<div><canvas data-surf="'+(3*k+i)+'" width="200" height="156"></canvas>'+s+'</div>').join('')+'</div>').join('')+
  '<div class="row">'+btn('travel','旅人名册')+btn('settings','返回设置')+'</div>','travelArt');
- const paintSurf=()=>sheet.querySelectorAll('[data-surf]').forEach(c=>surfFrame(c.getContext('2d'),+c.dataset.surf,100,145,+c.dataset.surf%3===1?119:139));
+ paintPilgrimArt()
+}
+function paintPilgrimArt(){
+ const paintSurf=()=>sheet.querySelectorAll('[data-surf]').forEach(c=>surfFrame(c.getContext('2d'),+c.dataset.surf,87,145,+c.dataset.surf%3===1?105:132));
  if(surfArt.naturalWidth)paintSurf();else surfArt.addEventListener('load',paintSurf,{once:true});
  const paint=()=>sheet.querySelectorAll('canvas[data-pose]').forEach(c=>{
-  const n=+c.dataset.pose;pilgrimSprite(c.getContext('2d'),n,100,150,n%6===5?98:140)
+  const n=+c.dataset.pose;pilgrimSprite(c.getContext('2d'),n,90,150,n%6===5?92:140)
  });
  if(pilgrimArt.naturalWidth)paint();else pilgrimArt.addEventListener('load',paint,{once:true})
 }
@@ -307,10 +319,10 @@ function travelPanel(id,note=''){
  viewTravelId=id;
  const alive=roadAlive(v)&&!v.water,near=map===town&&Math.hypot(hero.x-v.x,hero.y-v.y)<3.3;
  const helpers=v.helped.map(k=>people[k][0]).join('、');
- const history=[v.former?'曾住在星灯旅舍。'+(v.former.job>=0?'在'+maps[openings[v.former.job][0]].name+'做过 '+v.former.shifts+' 班。':''):'',v.guide?people[v.guide][0]+'指了去旅舍的路。':'',v.splashes?'落水过 '+v.splashes+' 次。':'',v.rough?'被粗暴拖动过 '+v.rough+' 次。'+(v.witness?people[v.witness][0]+'曾为她说话。':''):'',v.fed?'溟月分给她 '+v.fed+' 份食物。':'',helpers?helpers+'给她送过吃的。':'',v.hit?'曾被'+people[v.hit][0]+'推倒。':''].join('');
+ const history=[v.former?'曾住在星灯旅舍。'+(v.former.job>=0?'在'+maps[openings[v.former.job][0]].name+'做过 '+v.former.shifts+' 班。':''):'',v.guide?people[v.guide][0]+'指了去旅舍的路。':'',v.splashes?'落水过 '+v.splashes+' 次。':'',v.rough?'被粗暴拖动过 '+v.rough+' 次。'+(v.witness?people[v.witness][0]+'曾为她说话。':''):'',v.aidFrom?travelName(v.aidFrom)+'分给她面包'+(v.umbrella?'，还送了一把黄伞。':'。'):'',v.fed>(v.aidFrom?1:0)?'溟月分给她 '+(v.fed-(v.aidFrom?1:0))+' 份食物。':'',helpers?helpers+'给她送过吃的。':'',v.hit?'曾被'+people[v.hit][0]+'推倒。':''].join('');
  const line=note||(!alive||!v.line&&roadUpset(v)?'':roadUpset(v)?v.line:v.happy>clock()?'碗里有吃的了，谢谢你！':v.line||askLines[v.id%4]);
  openPanel(travelName(id)+' · 旅人生平','<div class="dayCard"><div class="goodsRow">'+travelIcon(v)+'<div><b id="travelState">'+travelState(v)+'</b><small>'+travelTime(v.born)+' 来到小镇'+(v.archived||clock()>=v.until?'<br>'+travelTime(v.until)+' 离世':'')+'</small></div></div>'+
- '<p>'+origins[v.story]+'</p>'+(history?'<p>'+history+'</p>':'')+'</div>'+
+ '<p>'+origins[v.story]+'</p><small>'+oldTrades[v.story][0]+' · '+oldTrades[v.story][1]+'　想试试'+openings[favoriteJob(v)][1]+'</small>'+(history?'<p>'+history+'</p>':'')+'</div>'+
  settleInvite(v)+flowerCard(v)+(line?'<p class="paper">'+esc(line)+'</p>':'')+
  (v.critical&&alive?'<small>请在 '+when(v.until-3000)+' 前办理收容，旅舍会帮忙救治。</small>':v.water?'<small>长按约半秒，拖回陆地帮她上岸。</small>':alive?'<small>长按约半秒可以抱起。轻轻放下，摔得太重她可能会离世。</small>':'')+
  '<div class="row">'+(alive?btn('travel/chat/'+id,'聊天','major'):'')+(alive&&near&&!condition?btn('travel/food/'+id,'分食物','major')+btn('travel/meal/'+id,'买餐包 · 4 币'):alive?btn('travel/go/'+id,'走到身边','major'):'')+locateTraveler(v)+btn('travel/page/'+memorialPage,'旅人名册')+'</div>','travelBio');

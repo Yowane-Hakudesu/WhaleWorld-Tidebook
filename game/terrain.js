@@ -32,7 +32,7 @@ function background(m){
    p(x,y,T,V,k=='wood'?'#b37958':'#915e48');
    for(let a=0;a<3;a++){p(x,y+5*a,T-1,4,k=='wood'?'#edb97e':'#c68b5a');p(x,y+5*a,T-1,1,k=='wood'?'#f6ca8e':'#dfa765');p(x+2,y+5*a+2,1,1,'#ae734e');p(x+7+Math.floor(r(a)*5),y+5*a+2,4,1,'#d69961')}
    if(k=='wood'&&between(i,3,9)&&between(j,5,10)){
-    p(x,y,T,V,m.host?m.color:'#62a4a3');if(i==3||i==9)p(i==3?x+2:x+T-4,y,2,V,cream);
+    p(x,y,T,V,(m.host||m.lantern)?m.color:'#62a4a3');if(i==3||i==9)p(i==3?x+2:x+T-4,y,2,V,cream);
     if(j==5||j==10)p(x,j==5?y+2:y+V-4,T,2,cream);patch(x+9,y+7,'#9bc9ad')
    }
    continue

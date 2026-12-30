@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-1.5.2「街角来信」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.5.2.0`，Android 版本码为 `10508`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.5.3 正式版「一盏属于自己的灯」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.5.3.3`，Android 版本码为 `10511`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## Windows x64
 
@@ -39,6 +39,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | --- | --- |
 | `game/index.html`、`game/life.js`、`game/world.js` | 加载顺序、时钟、主循环、地图和陆地路径 |
 | `game/desktop.js`、`game/swim.js` | 键盘续步、N 键入口、游泳与水中朝向 |
+| `game/homebook.js`、`game/apprentice.js`、`game/guestroom.js` | 安家手账、工位预约、到岗试工和独立客房 |
+| `game/settlement.js`、`game/lantern.js` | 住处、衣服、花摊、日记、买礼与互助、前台行程和远行 |
+| `game/lanternmap.js`、`game/lanternart.js` | 六间独立小屋、室内陈设、风景明信片 |
+| `game/lanternui.js`、`game/lantern.css` | 生活、市场、衣橱和日记的界面 |
+| `game/tailor.js`、`game/tailorframes.js` | 动作分层、尾鳍、服装和伞的握点，参见 [美术说明](ARTWORK.md) |
 | `game/letters.js`、`game/quay.js`、`game/quay.css` | 每日留言、交接校验、回信册、零钱包与时光轴 |
 | `game/stroll.js`、`game/neighbors.js`、`game/neighborhood.js` | 居民约伴、行走与共同行迹 |
 | `game/view.js`、`game/cast.js`、`game/tail.js` | Canvas 场景、角色图集、原尾巴和呼吸动画 |
@@ -49,10 +54,29 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 
 ## 回归测试
 
-使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖，执行 1.5.2 的四组新增用例及此前的六组重点用例。
+安卓回归先编译并运行 tests/AssetProbe.java，让与安装包相同的 Main.assetFile 检查每个本地资源名。衣橱测试会从 android/Main.java 提取相同的允许规则，模拟本地资源请求，并检验每次绘制的图集、裁框、朝向与重试。可把 WHALE_GAME_DIR 指向解出的 APK 的 assets 目录。静态截图输出目录可通过 WHALE_CLOSET_SHOTS 设定。
+
+使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖。源码包保留了 42 组浏览器用例和 5 个 Android 测试探针。下面列出 1.5.3 新增的 14 组用例和部分历史用例。
+
+- `upgrade153b` 需要第一测试版 10509。可从手头的 `WhaleWorld-1.5.3-test.apk` 提取 `assets/` 的内容，放到 `build/baseline-10509/`。也可以使用该版配套源码中的 `game/`。入口是 `build/baseline-10509/index.html`。
+- `upgrade153` 使用 1.5.2 APK 的 `assets/`，放到 `build/baseline-1.5.2/`。没有旧版时，可以先单独运行与这些基线无关的用例。
 
 ```powershell
 npm install --no-save --package-lock=false playwright-core@1.66.0
+node tests/closet153f.cjs
+node tests/poses153b.cjs
+node tests/lantern153b.cjs
+node tests/aid153b.cjs
+node tests/journal153b.cjs
+node tests/voyage153b.cjs
+node tests/screens153b.cjs
+node tests/capacity153b.cjs
+node tests/upgrade153b.cjs
+node tests/homebook153.cjs
+node tests/apprentice153.cjs
+node tests/guestroom153.cjs
+node tests/upgrade153.cjs
+node tests/innfull153.cjs
 node tests/stride152.cjs
 node tests/letters152.cjs
 node tests/indoor152.cjs
@@ -64,6 +88,10 @@ node tests/sky151.cjs
 node tests/aid151.cjs
 node tests/startup151.cjs
 ```
+
+`poses153b` 对比溟月原图和旅人的两片尾鳍，逐姿态检查根部、辫子遮挡、侧睡和游泳的边缘，以及六套衣服双向撑伞时的间距。`lantern153b` 检查花摊、消费、搬家与衣橱。`aid153b` 检查雨天照应、床位和库存变化。`journal153b` 检查日记归属、写作位置、检索与跨日。`voyage153b` 验证明信片、保留岗位与返程。另有 `screens153b` 跨尺寸交互、`capacity153b` 满员存档、`upgrade153b` 从 10509 升级。
+
+`homebook153` 验证邀请、手账、留任和记忆隔离。`apprentice153` 逐个检查十家店的通勤、暂停、预约与工资。`guestroom153` 检查场景交互和布局。`upgrade153` 从 60 位住客的满员旧档开始，验证试工、换房与未完成委托。`innfull153` 验证 60 个班位、两班交接、模拟在线问答和存档大小。
 
 `stride152` 检查斜向朝向、真实转角和斜游。`letters152` 检查接单、跨日、自动控制、库存变化与隐私。`indoor152` 逐户验证送件和赠礼。`stroll152` 检查相约、避让、重载和中断。
 

@@ -31,7 +31,13 @@ async function test(){
  assert.deepEqual(list({actor:'me'}),['贝壳','潮汐']);
  assert.deepEqual(list({actor:'me',keys:['潮汐']}),['潮汐','贝壳']);
  assert.ok(db.mark('0',1,false));assert.deepEqual(list({star:true}),['潮汐']);
- assert.ok(db.mark('0',1,true));assert.deepEqual(list({active:true,actor:'me'}),['贝壳']);db.close();
+ assert.ok(db.mark('0',1,true));assert.deepEqual(list({active:true,actor:'me'}),['贝壳']);
+ const notes=['chat','travelerDiary','postcard','travelerDiary'].map((kind,i)=>({kind,actor:i===3?'wander2':'wander1',uid:'k'+i,body:['你好','鲸湾的早晨','北岸渔村','小船'][i],stamp:100+i}));
+ db.insert(JSON.stringify(notes));assert.ok(db.mark('k1',1,false));
+ assert.deepEqual(list({actor:'wander1',timeline:true,limit:1}),['你好']);
+ assert.deepEqual(list({actor:'wander1',kind:'travelerDiary',star:true}),['鲸湾的早晨']);
+ assert.deepEqual(list({actor:'wander1',kind:'postcard'}),['北岸渔村']);
+ assert.deepEqual(list({actor:'wander2',kind:'travelerDiary'}),['小船']);db.close();
  const res=[{choices:[{message:{content:'ok'}}]},{choices:[{message:{content:[{text:'ok'}]}}]},
  {output:[{type:'reasoning',content:'hidden'},{type:'message',content:[{text:'ok'}]}]},
  {content:[{type:'text',text:'ok'}]},{candidates:[{content:{parts:[{thought:true,text:'hidden'},{text:'ok'}]}}]},{message:{content:'ok'}}];
