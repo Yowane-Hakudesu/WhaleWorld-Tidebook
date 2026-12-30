@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-1.6.2 正式版「那些没有忘记的事」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.6.2.1`，Android 版本码为 `10803`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.7.0 正式版「四季与潮汐」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.7.0.2`，Android 版本码为 `10804`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## Windows x64
 
@@ -62,6 +62,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | `game/agenda.js`、`game/agenda.css` | 约定、赴约、散步路线、兴趣和成长 |
 | `game/memories.js`、`game/memoryui.js` | 日期回看、原始记录、修订与获知途径 |
 | `game/souvenirs.js` | 纪念匣、故地册、真实物品与在场者 |
+| `game/skies.js`、`game/skies.css` | 四季、昼夜光影、星历、观测与合约 |
+| `game/shelves.js`、`game/shelves.css` | 隐藏地点、寻路、天候入口和解谜 |
+| `game/shoals.js`、`game/shoals.css` | 海洋生灵、海岸观察、风暴修复 |
+| `game/dive.js`、`game/diveart.js`、`game/dive.css` | 旧码头登船、换气、海底观察与拍照 |
 | `tests/` | 浏览器回归测试、Android 侧测试探针 |
 
 ## 回归测试

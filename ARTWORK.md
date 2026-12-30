@@ -1,6 +1,6 @@
-# 原画与提示词 · 那些没有忘记的事
+# 原画与提示词 · 四季与潮汐
 
-新绘日程图标和纪念物插画。六身衣服各有停步、迈步、经过和换步的动作，手、握柄、伞面和腰后鲸尾分层。雨衣与打伞动作互斥。验收包括两片尾鳍、辫子、转身、极端摆角和小尺寸地图。
+四季和星历、隐藏地点、海洋生物、海底四景和装备分别绘制。溟月穿潜水服有 [16 种姿势及反向对照](images/sea-poses.png)，四个泳姿单独绘制。鲸尾从腰后伸出，避开脚蹼。两端使用同一套原图。
 
 以下为随本版源码存档的内置生图提示词，包含先前版本。原图保存在 game 或 pc 目录，点击文件名阅读相应的绘制要求和参考图名。角色署名见 [素材说明](ASSETS.md)。
 
@@ -15,6 +15,12 @@
 - [coatshiorin.png](art/coatshiorin.txt)
 - [coatyukinana.png](art/coatyukinana.txt)
 - [desktime.png](art/desktime.txt)
+- [divegrotto.png](art/divegrotto.txt)
+- [divejellies.png](art/divejellies.txt)
+- [divekit.png](art/divekit.txt)
+- [divereef.png](art/divereef.txt)
+- [divesouls.png](art/divesouls.txt)
+- [divewreck.png](art/divewreck.txt)
 - [foamstep.png](art/foamstep.txt)
 - [harborwear.png](art/harborwear.txt)
 - [keepsake.png](art/keepsake.txt)
@@ -34,6 +40,10 @@
 - [seagifts.png](art/seagifts.txt)
 - [seaglass.png](art/seaglass.txt)
 - [seasalt.png](art/seasalt.txt)
+- [shelfscenes.png](art/shelfscenes.txt)
+- [shelftokens.png](art/shelftokens.txt)
+- [shoalart.png](art/shoalart.txt)
+- [solstice.png](art/solstice.txt)
 - [starcase.png](art/starcase.txt)
 - [sunroom.png](art/sunroom.txt)
 - [swatches.png](art/swatches.txt)

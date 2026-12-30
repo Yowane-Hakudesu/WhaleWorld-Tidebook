@@ -23,7 +23,27 @@ const {chromium}=require('playwright-core');
    }
   }
   if(m.cells.some(c=>!c.solid&&!reach.has(c.y*m.w+c.x)))throw Error('isolated '+m.id);
-  for(let o of m.things.filter(o=>o.id))if(!astar(m,x,y,o.gx,o.gy))throw Error('unreachable '+o.id);
+  // Tide gates and fog lamps change which tiles can be walked on. Prove
+  // both the closed state and the path at each unlocked level, including
+  // the last clue. The live map remains untouched.
+  function checkTargets(world){
+   for(const o of world.things.filter(o=>o.id)){
+    const blocked=o.type==='shelfPoint'&&o.rank>world.level;
+    const path=astar(world,x,y,o.gx,o.gy);
+    if(blocked&&path)throw Error('gate bypass '+o.id);
+    if(!blocked&&!path)throw Error('unreachable '+o.id+' level '+world.level)
+   }
+  }
+  checkTargets(m);
+  if(Number.isInteger(m.shelfIndex)){
+   const cap=Math.max(0,...m.points.map(p=>p.rank));
+   for(let level=0;level<=cap;level++){
+    const cells=m.cells.map(c=>({...c,solid:!!c.occupied||c.rank===undefined||c.rank>level}));
+    const world={...m,cells,level};
+    checkTargets(world);
+    for(const c of cells)if(!c.solid&&!astar(world,x,y,c.x,c.y))throw Error('isolated '+m.id+' level '+level)
+   }
+  }
   return [m.id,reach.size]
  })`);
  console.log('reachable',nav,nav.reduce((s,[k,v])=>s+v,0));

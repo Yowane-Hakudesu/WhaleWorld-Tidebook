@@ -22,11 +22,13 @@ function neighborStatus(id,t=clock(),planned=false){
  if(hour<(6+i%3)||hour>=22+i%2)return '睡觉';
  if([7+i%2,12+i%2,18+i%2].includes(hour))return '吃饭';
  if(!planned&&pierMods.circle?.sick?.(id,t))return '在家';
+ if(!planned&&hour===20&&pierMods.skies?.lateWalk?.(id,t))return '散步';
  if(hour<12||hour>=14&&hour<17)return '工作';
  return hour>=20?'在家':'散步'
 }
 function routineLabel(id){
- const event=pierMods.circle?.label?.(id)||pierMods.shops?.label?.(id);if(event)return event;
+ const stars=pierMods.skies?.label?.(id);if(stars)return stars;
+ const event=pierMods.circle?.label?.(id)||pierMods.shops?.label?.(id)||pierMods.shoals?.label?.(id);if(event)return event;
  const s=neighborStatus(id),p=neighborsBook[id];
  return s==='工作'?p[2]:s==='在家'?p[3]:s==='吃饭'?'吃点东西':s==='睡觉'?'准备休息':'出门走走'
 }

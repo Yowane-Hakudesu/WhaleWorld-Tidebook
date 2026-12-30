@@ -1,6 +1,6 @@
 // 1.4 • Persist only observations and choices. Render caches and paths are transient.
 const ways={care:['热心肠','会多去找街坊，喜欢送点心。'],roam:['好奇心','更常去追海鸥、走小路。'],nest:['恋家','更喜欢在家摆弄东西，或在附近发呆。'],music:['乐感','独处时更常哼起学过的歌。']};
-const habitMap={friend:'care',chat:'care',help:'care',movein:'care',share:'care',visit:'care',wild:'roam',date:'roam',decor:'nest',dream:'nest',song:'music',music:'music'};
+const habitMap={friend:'care',chat:'care',help:'care',movein:'care',share:'care',visit:'care',wild:'roam',coast:'roam',date:'roam',decor:'nest',dream:'nest',song:'music',music:'music'};
 const columns={errand:'街角来信',street:'街坊往来',movein:'新邻居',wild:'自然笔记',date:'岛上活动',music:'小镇乐声',song:'小镇乐声'};
 const islandMenu=[['folk','星灯旅舍','安家与试工',11],['links','街坊往来','送礼与和好',2],['decor','布置小屋','家具与摆放',0],['cloth','衣装间','四季穿搭',-1],['wild','海岛生灵','观察与喂食',8],['dream','梦中群岛','找回旧时光',15],['traits','成长足迹','性格与习惯',5],['press','鲸湾小报','今日与往期',7]];
 let isleAfter=0;

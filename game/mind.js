@@ -212,6 +212,7 @@ window.aiChanged=()=>{
  save();systemChanged();if(sheet.dataset.open==='mind')mind();if(sheet.dataset.open==='chat')chat(talkId)
 };
 function relationTick(){
+ if(pierMods.skies?.holding?.())return;
  if(pierMods.agenda?.holding?.()||S.danger||solace||greeting?.until>now||map!==town||!sheet.hidden||walking||dash||condition||resting||stunned()||meeting||thinking||now<(relationTick.at||0))return;
  relationTick.at=now+7500;
  const o=streetResidents().find(o=>S.bond[o.id]>=8&&!(S.cool[o.id]>clock())&&Math.hypot(o.x-hero.x,o.y-hero.y)<3&&!(S.muted[o.id]>clock()));

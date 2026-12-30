@@ -49,6 +49,13 @@ async function touch({ev,page,shot}){
   for(let n=1;n<=8;n++){await send('touchMove',y-n*18);await page.waitForTimeout(22)}
   await send('touchEnd');
   await page.waitForFunction(()=>sheet.scrollTop>55,null,{polling:50});
+  // A touchend can be followed by native inertia. A tap during the
+  // fling stops scrolling without activating the button underneath.
+  await page.waitForFunction(()=>{
+   const e=sheet,t=performance.now();
+   if(e._restAt==null||e._lastTop!==e.scrollTop){e._lastTop=e.scrollTop;e._restAt=t;return false}
+   return t-e._restAt>=220
+  },null,{polling:50});
   await ev(()=>check(!$('gesturePreview'),'swipe opened gesture'))
  };
  const cmd=key=>'[data-ui="lantern/'+key+'"]';

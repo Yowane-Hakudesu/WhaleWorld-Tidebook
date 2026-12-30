@@ -588,6 +588,7 @@ function board(message=''){
  const hire=!rows.some(q=>q.kind==='hire')&&p?.kind!=='hire';
  rows.sort((a,b)=>Number(b.kind==='hire')-Number(a.kind==='hire'));
  pane('home',0,'公共留言板',lead(13,headline,'一次办一张，中途离开也能接着做。')+link+
+  (pierMods.shoals?.bulletin?.()||'')+
   '<div class="nbPins">'+(hire?callInn(true):'')+rows.map(card).join('')+'</div>'+
   row(btn('letters','街角来信'),btn('isle/folk','星灯旅舍'),btn('gazette','鲸湾日报'))+
   small('只在本机小镇流转。贴条和回话使用预写的短句，不会引用你的私人聊天。'),message);

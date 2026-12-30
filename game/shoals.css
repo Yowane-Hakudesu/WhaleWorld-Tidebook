@@ -1,0 +1,51 @@
+.shoalIcon{display:inline-block;flex:none;width:44px;height:44px;vertical-align:middle;background-image:url(shoalart.png);background-repeat:no-repeat}
+#phone #sheet .shoalBook{min-width:0;color:#18495d;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#phone #sheet .shoalBook small{display:block;font-weight:500;margin:3px 0 0;color:#44646b;font-size:12px;line-height:1.55}
+#phone #sheet .shoalBook p{font-size:14px;line-height:1.7;margin:9px 0}
+#phone #sheet .shoalBook h3{font-size:15px;line-height:1.5;color:#1b4a61;margin:13px 0 7px}
+#phone #sheet .shoalBook button{font:inherit;font-weight:700;min-width:0;line-height:1.45;touch-action:manipulation}
+#phone #sheet .shoalBook :is(.major,.option){display:inline-flex;align-items:center;justify-content:center;min-height:40px;line-height:1.5;padding:8px 10px;margin:0;font-size:13px;text-align:center;white-space:normal}
+#phone #sheet .shActions{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+#phone #sheet .shActions button{flex:1 1 auto}
+#phone #sheet .shActions:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0 14px}
+#phone #sheet .shActions:first-child button{padding:6px 3px}
+#phone #sheet .shBand{display:flex;align-items:center;gap:10px;background:linear-gradient(115deg,#194768,#1c6f77);color:#ffdfa2;padding:12px;margin:10px 0 14px;border-radius:13px;box-shadow:0 2px #15364f,inset 0 0 0 2px #a4ffff1a}
+#phone #sheet .shBand b{font-size:16px;line-height:1.45}
+#phone #sheet .shBand small{font-size:13px;color:#e3fffc}
+#phone #sheet .shBand .shoalIcon{width:55px;height:55px;filter:drop-shadow(0 1px 2px #0b294950)}
+#phone #sheet .shGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:11px 0 15px}
+#phone #sheet .shCard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-height:151px;border-radius:13px;padding:9px 5px;color:#633f2c;border:1px solid #caa46d;background:radial-gradient(ellipse at 20% -12%,#ffffff 5%,#fff2d4 52%,#fae6c4);box-shadow:0 3px #bb7f3b36,inset 0 2px #fff9}
+#phone #sheet .shCard .shoalIcon{width:75px;height:75px;margin:11px 0 2px;filter:drop-shadow(0 2px 1px #134a6533)}
+#phone #sheet .shCard b{font-size:15px}
+#phone #sheet .shCard small{color:#785138;font-size:12px;margin:0}
+#phone #sheet .shTag{position:absolute;left:7px;top:6px;line-height:1.4;font-size:11px;color:#824d28;padding:2px 6px;border-radius:7px;background:#f6dca7}
+#phone #sheet .shActive{background:radial-gradient(ellipse at 16% -15%,#feffff 5%,#d6f1ef 48%,#b1e0df);border-color:#7bb2b6;color:#19516d;box-shadow:0 3px #538a8a45,inset 0 2px #fffa}
+#phone #sheet .shActive .shTag{background:#216b77;color:#f4fff8}
+#phone #sheet .shActive small{color:#275866}
+#phone #sheet .shCard:hover{filter:brightness(1.03);border-color:#367688}
+#phone #sheet .shScene{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 9px;margin:11px 0;border-radius:14px;border:1px solid #94c1bc;background:linear-gradient(150deg,#f5fbeb,#beebe6 57%,#d6efe6);box-shadow:0 2px #5f85813d,inset 0 2px #fff8}
+#phone #sheet .shScene .shoalIcon{width:95px;height:95px;filter:drop-shadow(0 2px 1px #0c495533)}
+#phone #sheet .shScene>span:not(.shoalIcon){color:#367988;font-size:18px;letter-spacing:1px}
+#phone #sheet .shChoices{display:grid;gap:9px;margin:10px 0 13px}
+#phone #sheet .shChoices button{justify-content:flex-start;padding:10px 12px;text-align:left;font-size:14px}
+#phone #sheet .shEntry,#phone #sheet .shProof{background:#fffae9;border-radius:11px;box-shadow:0 2px #6e451523;border:1px solid #d9b57d;padding:10px 12px;color:#68462e;margin:9px 0}
+#phone #sheet .shEntry summary{font-size:13px;font-weight:700;cursor:pointer;color:#754722}
+#phone #sheet .shProof small,#phone #sheet .shEntry small{color:#80533a}
+#phone #sheet :is(.shProof,.shEntry) p{font-size:13px;margin:6px 0}
+#phone #sheet .shTrail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:10px 0}
+#phone #sheet .shTrail span{background:#eee6d7;color:#745a42;font-size:12px;text-align:center;font-weight:700;padding:6px;border-radius:6px}
+#phone #sheet .shTrail .there{background:#235f75;color:#e9fffa}
+#phone #sheet .shTrail .done{background:#c9ebe3;color:#176564}
+#phone #sheet .shTrail .done:before{content:"✓ "}
+#phone #sheet .shoalBook p.shMessage{padding:8px 11px;margin:10px 0;border-left:3px solid #328280;color:#225963;border-radius:6px 11px 11px 6px;background:#e4f2ec;font-size:13px}
+@media(max-width:355px){
+ #phone #sheet .shCard{min-height:140px}
+ #phone #sheet .shCard .shoalIcon{width:65px;height:65px}
+ #phone #sheet .shCard small{font-size:11px}
+ #phone #sheet .shCard b{font-size:14px}
+ #phone #sheet .shScene .shoalIcon{width:86px;height:86px}
+ #phone #sheet .shScene{gap:8px}
+ #phone #sheet .shBand .shoalIcon{width:45px;height:45px}
+ #phone #sheet .shBand{padding:10px;gap:8px}
+ #phone #sheet .shBand small{font-size:12px}
+}

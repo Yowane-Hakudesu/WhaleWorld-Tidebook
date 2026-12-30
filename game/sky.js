@@ -46,7 +46,7 @@ function skyStamp(i){
 }
 function skyBook(){
  const v=seaWeather();
- openPanel('天气手账','<div class="skyLead"><b>'+v+' · '+(skyTrial<0?'自然天气':'体验中')+'</b><p>'+skies.find(k=>k[0]===v)[1]+'</p></div><h3>小镇天气</h3><div class="skyList">'+skies.map(([name],i)=>(i===6?'</div><h3>海上奇景</h3><div class="skyList">':'')+'<button data-ui="sky/'+i+'" class="option '+(name===v?'picked':'')+'">'+skyStamp(i)+name+'</button>').join('')+'</div><p class="paper">点选后体验 10 分钟。出门看天气，海边与灯塔视野最好。</p><div class="row">'+btn('sky/auto','恢复自然','major')+btn('days','小镇日历')+btn('sky/flash',prefs.softSky?'柔光已开':'减弱闪电')+'</div>','sky')
+ openPanel('天气手账',(pierMods.skies?.link?.()||'')+'<div class="skyLead"><b>'+v+' · '+(skyTrial<0?'自然天气':'体验中')+'</b><p>'+skies.find(k=>k[0]===v)[1]+'</p></div><h3>小镇天气</h3><div class="skyList">'+skies.map(([name],i)=>(i===6?'</div><h3>海上奇景</h3><div class="skyList">':'')+'<button data-ui="sky/'+i+'" class="option '+(name===v?'picked':'')+'">'+skyStamp(i)+name+'</button>').join('')+'</div><p class="paper">点选后体验 10 分钟。出门看天气，海边与灯塔视野最好。</p><div class="row">'+btn('sky/auto','恢复自然','major')+btn('days','小镇日历')+btn('shoals/repair','风暴善后')+btn('sky/flash',prefs.softSky?'柔光已开':'减弱闪电')+'</div>','sky')
 }
 function trySky(k){
  if(!k)return skyBook();
@@ -94,7 +94,8 @@ function seekEaves(o){
 // One composite stroke for all visible rings, independent of tile count.
 let waterDark,waterRain,waterStorm,ripples;
 function beginWaterEffects(){
- waterDark=skyDark();waterRain=wetSky();waterStorm=stormSky();
+ const dusk=pierMods.skies?.beam?.();
+ waterDark=dusk===undefined?skyDark():dusk>.55;waterRain=wetSky();waterStorm=stormSky();
  ripples=waterRain?new Path2D():null
 }
 function endWaterEffects(){
@@ -129,7 +130,7 @@ function lightPool(x,y,r,c){
  if(!tile){
   tile=document.createElement('canvas');tile.width=tile.height=160;
   const b=tile.getContext('2d'),g=b.createRadialGradient(80,80,0,80,80,80);
-  g.addColorStop(0,c);g.addColorStop(1,'transparent');b.fillStyle=g;b.fillRect(0,0,160,160);
+  g.addColorStop(0,c);g.addColorStop(1,/^#[\da-f]{6,8}$/i.test(c)?c.slice(0,7)+'00':'transparent');b.fillStyle=g;b.fillRect(0,0,160,160);
   glows.set(c,tile)
  }
  ctx.drawImage(tile,x-r,y-r,2*r,2*r)
@@ -155,12 +156,14 @@ function skyProp(o,x,y){
  }
  if(a==='tower'){
   const h=y-77;
-  if(stormSky()||mistSky()||skyDark()){
+  const ray=stormSky()||mistSky()?1:(pierMods.skies?.beam?.()??(skyDark()?1:0));
+  if(ray>.005){
+   ctx.save();ctx.globalAlpha*=ray;
    ctx.save();ctx.translate(x,h);ctx.rotate(Math.sin(now/2140)*.58+.32);
    const g=ctx.createLinearGradient(0,0,195,0);
    g.addColorStop(0,'#fffdddcb');g.addColorStop(1,'#edfbff00');
    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(195,-41);ctx.lineTo(195,41);ctx.lineTo(0,5);ctx.fill();ctx.restore();
-   lightPool(x,h,39,'#fffde3d9')
+   lightPool(x,h,39,'#fffde3d9');ctx.restore()
   }
   for(let n=0;n<16;n++)p(x+n,y-105+Math.sin(n*.43-now/155)*n*.14,1,6-n*.22,'#ee7158')
  }
@@ -235,7 +238,10 @@ function drawPolar(w,h){
 function skyOverlay(w,h,z){
  const v=weather,storm=stormSky(),black=v==='黑潮风暴',wind=storm||v==='大风',rain=wetSky();
  ctx.save();ctx.setTransform(density,0,0,density,0,0);
- if(v==='晴'&&!skyDark())p(0,0,w,h,'#ffdf710c');
+ if(v==='晴'){
+  const day=1-(pierMods.skies?.beam?.()??(skyDark()?1:0));
+  if(day>.005){ctx.save();ctx.globalAlpha*=day;p(0,0,w,h,'#ffdf710c');ctx.restore()}
+ }
  if(v==='鲸歌极夜'){p(0,0,w,h,'#21174e44');drawPolar(w,h)}
  if(mistSky()||v==='赤雾蜃潮')skyMist(w,h,z,v==='赤雾蜃潮');
  if(wind)for(let j=0;j<4;j++){

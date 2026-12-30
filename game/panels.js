@@ -4,6 +4,7 @@ const goBtn=(k,label)=>'<button class="option" data-go="'+k+'">'+(label||places[
 const stat=()=>'<p class="paper">贝壳币 '+cash+'　心情 '+S.mood+'　体力 '+S.energy+'</p>';
 const allPeople=Object.keys(people);
 function openPanel(name,html,type='other'){
+ if(type!=='diveplay')pierMods.dive?.interrupt?.();
  if(type!=='concert')silenceConcert();
  if(fishing&&type!=='fish'){fishing=null;poseEnd=0}sheet.dataset.open=type;sheet.innerHTML='<div class="sheetHead"><h2>'+name+'</h2><button aria-label="收起" data-ui="close">×</button></div>'+html;
  sheet.hidden=false;sheet.scrollTop=0;fillImages();paintLivingCards();
@@ -21,7 +22,7 @@ function settings(){
  groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify',window.whalePC?'后台陪伴 · 最小化到托盘':'通知栏陪伴')+(window.whalePC?toggle('pcQuiet','接收桌面通知',!prefs.pcQuiet)+'<small>开启后台陪伴后，最小化仍会过日子。来访、奇景、心事和求助可在 Windows 提醒。后台不发起 AI 请求，点 × 退出。</small>':''))+
  groupBox('画面与声音',group('zoom',[[1,'标准'],[1.35,'近看'],[.76,'远眺']])+toggle('bubbles','对话气泡')+toggle('marks','地图名称')+toggle('night','跟随昼夜')+toggle('sound','互动音效'))+
  groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion',window.whalePC?'大幅摇动窗口':'摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
- '<small class="edition">Whale World　1.6.2 正式版 · 10803<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
+ '<small class="edition">Whale World　1.7.0 正式版 · 10804<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
  for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent)
 }
 function help(){
@@ -79,7 +80,7 @@ function minigame(id){
  const song=id==='music';
  fishing={at:now,id,span:song?15:S.tools.rod?24:17,mid:32+Math.random()*36};
  playPose(song?'wave':'fish',60000);
- openPanel(song?'海风舞台':'浮标钓鱼','<p class="paper">'+(song?'等拍子落在橙色区，敲响贝壳琴。':'等浮标进入橙色区，再收线！')+'</p><div id="meter"><div id="zone" style="left:'+(fishing.mid-fishing.span)+'%;width:'+fishing.span*2+'%"></div><div id="needle"></div></div>'+btn('hook',song?'敲一下':'收线','major wide')+'<p class="paper" id="result">'+events[eventNow()]+'</p>','fish')
+ openPanel(song?'海风舞台':'浮标钓鱼','<p class="paper">'+(song?'等拍子落在橙色区，敲响贝壳琴。':'等浮标进入橙色区，再收线！')+'</p><div id="meter"><div id="zone" style="left:'+(fishing.mid-fishing.span)+'%;width:'+fishing.span*2+'%"></div><div id="needle"></div></div>'+btn('hook',song?'敲一下':'收线','major wide')+'<p class="paper" id="result">'+events[eventNow()]+'</p>'+(!song&&pierHere('dock',1.2)?btn('dive','借装备去潜水','option wide'):''),'fish')
 }
 function catchPrize(id,win){
  if(!win){playPose('gather');return id==='music'?'只差一拍，再来一次。':'鱼溜掉了，再试一次。'}

@@ -1,0 +1,79 @@
+/* Deep water fieldbook. The scene is drawn in a fixed 3:2 plane at any
+   logical width, with all controls in the same reachable scroll surface. */
+#phone #sheet .depthBook,#phone #sheet .depthConsole{--ink:#154560;--sea:#1c6b78;--sand:#ffe6ac;color:var(--ink);font-size:15px;line-height:1.6;min-width:0;overflow-wrap:anywhere;max-width:880px;margin:auto;text-align:left}
+#phone #sheet .depthIcon{position:relative;display:inline-block;overflow:hidden;flex:none;width:46px;height:46px;vertical-align:middle}
+#phone #sheet .depthIcon img{position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;pointer-events:none;image-rendering:auto}
+#phone #sheet .diveBanner{display:flex;align-items:center;gap:12px;background:radial-gradient(ellipse at 15% 0%,#247888,#20506c 60%,#173452);border:2px solid #183552;box-shadow:inset 0 0 0 2px #83cbbc40,0 3px #bc8b62;color:var(--sand);padding:12px 15px;border-radius:17px;margin:6px 0 16px}
+#phone #sheet .diveBanner b{display:block;font-size:17px;color:inherit;letter-spacing:.03em}
+#phone #sheet .depthBook small{display:block;font-size:13px;line-height:1.55;font-weight:400;color:#425e65}
+#phone #sheet .depthBook h3{font-size:17px;color:#184663;letter-spacing:.01em;font-weight:700;margin:16px 0 9px}
+#phone #sheet .diveBanner small,#phone #sheet .diveLoan .picked small{color:#e2fbff}
+#phone #sheet .diveMap,#phone #sheet .diveList,#phone #sheet .diveLoan,#phone #sheet .diveGallery,#phone #sheet .depthTargets,#phone #sheet .depthActions{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 16px}
+#phone #sheet .diveMap button,#phone #sheet .diveList button,#phone #sheet .diveGallery button,#phone #sheet .diveNote{
+ display:flex;position:relative;width:100%;flex-direction:column;justify-content:center;padding:0;overflow:hidden;align-items:center;border:1.5px solid #ad8561;border-radius:14px;background:linear-gradient(#fffefa,#ffedce);box-shadow:0 3px #9e744747;color:#17415b;margin:0;white-space:normal;font-size:15px;line-height:1.5;min-width:0}
+#phone #sheet .diveMap img{width:100%;height:auto;display:block;aspect-ratio:3/2;max-width:none;max-height:none;object-fit:cover;image-rendering:auto}
+#phone #sheet .diveMap button>span{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 10px;gap:1px;box-sizing:border-box}
+#phone #sheet .diveRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:12px 0}
+#phone #sheet .diveRow button,#phone #sheet .depthActions button{min-width:0;min-height:40px;margin:0;padding:7px 9px;font-size:14px;justify-content:center}
+#phone #sheet .deepLine,#phone #sheet .diveWarning{font-size:14px;color:#4d5b59;line-height:1.78;margin:13px 0;padding:0 2px}
+#phone #sheet .diveWarning{border-left:3px solid #ad794b;padding:9px 11px;background:#ffedcc;color:#653d23;border-radius:3px 11px 11px 3px}
+#phone #sheet .diveNote,#phone #sheet .diveList button,#phone #sheet .diveLoan button{display:flex;align-items:center;justify-content:flex-start;flex-direction:row;min-width:0;gap:8px;font-size:14px;line-height:1.6;text-align:left;white-space:normal;padding:10px 6px;margin:0}
+#phone #sheet .diveNote{margin:10px 0;padding:11px}
+#phone #sheet .diveList button:disabled{opacity:.75;filter:grayscale(.6)}
+#phone #sheet .diveLoan button.picked{background:linear-gradient(#31848a,#145e71);border:1px solid #20445c;color:white;box-shadow:0 3px #c69c60;border-radius:15px}
+#phone #sheet .divePose{display:block;width:100%;height:auto;image-rendering:auto}
+#phone #sheet .diveBanner .divePose{width:clamp(74px,25%,162px);flex:none}
+#phone #sheet .diveStudy{max-width:540px;background:radial-gradient(ellipse,#defffa,#a4e1e3);border:2px solid #6296a1;border-radius:18px;margin:14px auto}
+#phone #sheet .diveGallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#phone #sheet .diveGallery button{font-size:13px;padding:7px 0;background:linear-gradient(#def8f5,#fdf8e2)}
+#phone #sheet .diveGallery button>span{display:block;margin-top:6px;line-height:1.35}
+#phone #sheet[data-open=diveplay]{background:linear-gradient(160deg,#105474,#112644);max-height:94%;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+#phone #sheet .depthConsole{color:white;max-width:920px}
+#phone #sheet .depthStatus{display:flex;align-items:center;gap:9px;color:#fcdf9f;margin:6px 0 8px;font-size:16px;font-weight:600}
+#phone #sheet .depthStatus small{color:white;font:600 15px Georgia}
+#phone #sheet .depthStatus b{min-width:50px;color:var(--sand);font-variant-numeric:tabular-nums}
+#phone #sheet .depthStatus .depthIcon{width:26px;height:26px}
+#phone #sheet .depthGauge{flex:1;min-width:36px;background:#071b36;border:1px solid #8ed8ec;box-shadow:inset 0 1px 6px #030d22a1;border-radius:12px;overflow:hidden}
+#phone #sheet .depthGauge i{height:11px;display:block;background:linear-gradient(#dbfff6,#31d6bd);border-radius:10px}
+#phone #sheet .depthGauge i.low{background:linear-gradient(#ffe6a3,#eb7959)}
+#phone #sheet .deepPorthole{border:2px solid #b6edeb;border-radius:17px;overflow:hidden;box-shadow:0 5px #0319328c}
+#phone #sheet #deepSea{display:block;width:100%;aspect-ratio:3/2;height:auto;image-rendering:auto;touch-action:none;cursor:crosshair;outline-offset:-4px}
+#phone #sheet .depthTargets{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 9px}
+#phone #sheet .depthTargets button{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:64px;border:1px solid #77c4d5a6;border-radius:12px;padding:4px;background:#184866;box-shadow:0 3px #0a2540}
+#phone #sheet .depthTargets small{color:#e5fafd;font-size:12px;font-weight:600;line-height:1.4}
+#phone #sheet .depthTargets small span{color:#ffe7b5}
+#phone #sheet .depthTargets button.checked small span{color:#98ffca;font-size:0}
+#phone #sheet .depthTargets button.checked small span:after{content:'✓';font-size:13px}
+#phone #sheet .depthTargets button.chosen{border-color:var(--sand);box-shadow:inset 0 0 0 1px var(--sand);background:#276780}
+#phone #sheet .depthTargets .depthIcon{width:34px;height:34px}
+#phone #sheet .deepNotice{color:#e9faff;display:flex;flex-direction:column;justify-content:center;min-height:3.4em;font-size:14px;text-align:left;line-height:1.65;padding:3px 2px}
+#phone #sheet .deepNotice b{font-size:14px;color:#ffecbb}
+#phone #sheet .deepNotice>div{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0}
+#phone #sheet .deepNotice button{font-size:13px;line-height:1.4;white-space:normal;padding:8px;min-height:38px}
+#phone #sheet .depthActions{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 4px;gap:8px}
+#phone #sheet .depthConsole button:disabled{opacity:.57}
+#phone #sheet .depthActions button:first-child{background:linear-gradient(#ffeac2,#f0b566);border-color:#af7044;color:#432b25;box-shadow:0 3px #905639}
+@media (max-width:480px){
+ #phone #sheet .diveMap button>span{font-size:14px;padding:7px}
+ #phone #sheet .diveLoan button,#phone #sheet .diveList button{flex-direction:column;gap:4px;text-align:center;font-size:14px}
+ #phone #sheet .diveLoan small,#phone #sheet .diveList small{font-size:12px}
+ #phone #sheet .diveBanner{padding:10px;gap:5px}
+ #phone #sheet .diveBanner b{font-size:15px}
+ #phone #sheet .diveBanner small{font-size:13px}
+ #phone #sheet .diveGallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#phone #sheet:is([data-open=dive],[data-open=diveplay]){container-type:inline-size}
+@container (min-width:700px){
+ #phone #sheet .depthConsole{display:grid;grid-template-columns:minmax(0,1fr) minmax(234px,32%);grid-template-rows:auto 1fr;column-gap:16px}
+ #phone #sheet .depthStatus{grid-column:1/-1;margin-bottom:11px}
+ #phone #sheet .depthTools{align-self:center}
+ #phone #sheet .depthTargets{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2px}
+ #phone #sheet .diveMap{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #phone #sheet .deepPorthole{align-self:center}
+}
+
+
+#phone #sheet .depthBook canvas,#phone #sheet .depthConsole canvas{position:static;inset:auto;box-sizing:border-box}
+#phone #sheet .depthBook canvas{pointer-events:none;touch-action:pan-y;cursor:inherit}
+#phone #sheet .depthBanner canvas{max-width:33%}
+#phone #sheet .depthConsole .depthTargets{position:static;inset:auto;width:100%;height:auto;box-sizing:border-box;padding:0;box-shadow:none;background:none}

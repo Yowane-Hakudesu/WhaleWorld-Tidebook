@@ -1,0 +1,8 @@
+Whale World · solstice.png
+Built-in imagegen. Transparent PNG.
+
+Use case: illustration. Perfect square transparent game icon atlas for our original Whale World Tidebook coastal life simulation. Exactly 4 rows by 4 columns. A carefully inked illustrated maritime desk stationery collection, tiny volumes and handsome designer silhouettes, whimsical but polished classic Japanese painted game icons in rich deep Prussian blue ink, honey gold brass, turquoise enamel, coral lacquer and ivory paper, strong light from upper left. Narrow clean dark contours. Warm softly highlighted cel shading. Charming details but immediately readable at 64 pixels. No square UI boxes behind them. Large centered standalone symbols, fit within 76 percent of each square grid cell, equally scaled, generous air around, never touching. No background tint, no shadows outside the objects, no grid lines, no text or letters or numbers, no other objects, true alpha transparency. The icons in EXACT reading order, left to right and top to bottom:
+Row 1 : spring branch with pink blossoms, a bright coral and gold fireworks rocket and burst, basket of blackberries with ruby maple leaves, steaming winter cocoa in a mug with a little blue snowflake.
+Row 2 : golden rising sun above rippled light blue water, golden bronze Roman sundial, deep orange sunset disappearing into the ocean, slender silver moon crescent.
+Row 3 : a full ivory moon, a deep red partial lunar eclipse, brilliant cluster of falling meteors with tails, whale-shaped star constellation.
+Row 4 : white and navy lighthouse with coral roof, vintage brass harbor telescope on a tripod, open navy star atlas with constellations, ivory invitation envelope with two twin heart seals.

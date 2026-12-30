@@ -80,5 +80,5 @@ function wildAction(k,t){
    }
   }return show('附近没有合适的观察位置。')
  }
- openPanel('自然图鉴','<p class="paper">跟着足迹走，靠近后点动物观察。每天初见会记进小报。</p>'+creatures.map(([name,kind,i],j)=>'<div class="tideRow">'+stampArt(i)+'<div><b>'+name+' · '+kind+'</b><small>见过 '+(S.isle.seen[j]?.days||0)+' 天 · 亲近 '+(S.isle.seen[j]?.love||0)+'</small></div>'+btn('isle/track/'+j,map===town?'追踪':'出门')+'</div>').join('')+backIsle(),'wild');paintStamps()
+ openPanel('自然图鉴',btn('shoals','去岸边观察海洋生物','major')+'<p class="paper">跟着足迹走，靠近后点动物观察。每天初见会记进小报。</p>'+creatures.map(([name,kind,i],j)=>'<div class="tideRow">'+stampArt(i)+'<div><b>'+name+' · '+kind+'</b><small>见过 '+(S.isle.seen[j]?.days||0)+' 天 · 亲近 '+(S.isle.seen[j]?.love||0)+'</small></div>'+btn('isle/track/'+j,map===town?'追踪':'出门')+'</div>').join('')+backIsle(),'wild');paintStamps()
 }

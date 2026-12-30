@@ -124,16 +124,16 @@ function photoConcern(holding=false){
 }
 // Render calls this between weather and debug drawing. Text, HUD, speech and
 // input live on other surfaces. No screen capture or device camera is used.
-function photoCapture(automatic){
- const bounds=photoBounds();
+function photoCapture(automatic,scene=null){
+ const bounds=scene?.bounds||photoBounds();
  if(!bounds||!photoLoad()||albumRows.length>=albumLimit)return;
  const index=new Set(albumRows.map(r=>r.slot));
  let slot=0;while(index.has(slot))slot++;
  const card=document.createElement('canvas');card.width=320;card.height=240;
  const c=card.getContext('2d',{alpha:false});c.imageSmoothingEnabled=prefs.model==='hd';
  c.imageSmoothingQuality='high';
- c.drawImage(cv,...bounds,0,0,320,240);
- const stamp=clock(),place=locationName(),sky=weather,p={stamp,place,sky,line:photoWords(place,sky,stamp),auto:automatic,star:false};
+ c.drawImage(scene?.canvas||cv,...bounds,0,0,320,240);
+ const stamp=clock(),place=scene?.place||locationName(),sky=scene?.sky||weather,p={stamp,place,sky,line:scene?.line||photoWords(place,sky,stamp),auto:automatic,star:false};
  for(const q of [.93,.82,.67]){
   const s=card.toDataURL('image/jpeg',q);
   if(!s.startsWith('data:image/jpeg;base64,/9j/'))throw Error('photo encoding');

@@ -35,7 +35,7 @@ function seaBook(){
  const finds=tideFinds(),slots=shoreTypes.filter(k=>S.album?.[k]).length;
  const gallery=shoreTypes.map(k=>itemRow(k,wares[k][0],S.album?.[k]?'首次在'+S.album[k]+'找到 · 持有 '+stock(k):'尚未收集',S.album?.[k]?'<b>✓</b>':'')).join('');
  const list=finds.map(o=>itemRow(o.k,beaches[o.site][0],wares[o.k][0],btn('findSea/'+shoreCache.indexOf(o),'去找','major'))).join('');
- openPanel('潮汐图鉴 · '+slots+' / 4','<div class="fairInfo"><b>'+(ebb()?'退潮中':'涨潮中')+'</b><span>'+leftTime((Math.floor(clock()/600000)+1)*600000)+(ebb()?' 后涨潮':' 后退潮')+'</span></div>'+gallery+(S.letter?'<p class="paper">瓶中信　'+esc(S.letter)+'</p>':'')+'<h3>本次潮汐</h3>'+(list||'<p class="paper">'+(ebb()?'这一趟已捡完。':'海水盖住了沙滩上的小东西，退潮再来吧。')+'</p>')+'<small>每 20 分钟退潮一次，持续 10 分钟。点沙滩上的闪光可拾取，售出后仍保留图鉴。</small>','seaBook')
+ openPanel('潮汐图鉴 · '+slots+' / 4','<div class="fairInfo"><b>'+(ebb()?'退潮中':'涨潮中')+'</b><span>'+leftTime((Math.floor(clock()/600000)+1)*600000)+(ebb()?' 后涨潮':' 后退潮')+'</span></div>'+(pierMods.shelves?.link?.()||'')+gallery+(S.letter?'<p class="paper">瓶中信　'+esc(S.letter)+'</p>':'')+'<h3>本次潮汐</h3>'+(list||'<p class="paper">'+(ebb()?'这一趟已捡完。':'海水盖住了沙滩上的小东西，退潮再来吧。')+'</p>')+'<small>每 20 分钟退潮一次，持续 10 分钟。点沙滩上的闪光可拾取，售出后仍保留图鉴。</small>','seaBook')
 }
 function seekFind(index){
  const available=tideFinds(),o=shoreCache[index];
@@ -51,7 +51,7 @@ function findOnArrival(){
  if(map===town&&(hero.x!==o.x||hero.y!==o.y)){huntTarget=o;route(o.x,o.y,'找'+wares[o.k][0]);return true}
  if(map!==town||healthState())return false;
  if(S.shore?.cycle!==lastShore)S.shore={cycle:lastShore,taken:[]};
- S.shore.taken.push(shoreCache.indexOf(o));changeStock(o.k,1);
+ S.shore.taken.push(shoreCache.indexOf(o));changeStock(o.k,1);pierMods.shelves?.discovery?.(o);
  const album=S.album??={},fresh=!album[o.k];album[o.k]??=beaches[o.site][0];
  if(o.k==='bottle'){S.letter=notes[(lastShore+o.site)%notes.length];keep('me','读了一封瓶中信。'+S.letter)}
  playPose('gather',1700);ring();log((fresh?'图鉴点亮 · ':'捡到')+wares[o.k][0]+(o.k==='bottle'?'　'+S.letter:''));return true

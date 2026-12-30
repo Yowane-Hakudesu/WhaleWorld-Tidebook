@@ -27,7 +27,7 @@ function wake(){
  if(d?.S){
   Object.assign(prefs,d.prefs);delete prefs.stroll;Object.assign(S,d.S);
   for(const v of S.isle?.locals||[])restoreGuestChats(v);
-  ({cash,cake,shells,gift,wind,wet,lit,logs,debug}=d);setAuto(!!d.auto);pierMods.leases?.restore?.(d);map=maps[d.map]||town;
+  ({cash,cake,shells,gift,wind,wet,lit,logs,debug}=d);setAuto(!!d.auto);pierMods.leases?.restore?.(d);pierMods.shelves?.restore?.(d);map=maps[d.map]||town;
   if(map===town&&!d.S.swim)clearNewPlot(d);
   if((d.S.swim&&map===town&&swimmable(Math.round(d.x),Math.round(d.y)))||(d.S.echo&&cell(map,Math.round(d.x),Math.round(d.y)))||free(map,Math.round(d.x),Math.round(d.y))){hero.x=d.x;hero.y=d.y;hero.face=d.face}
   initDays();daily();if(S.swim){strokes=[];castRing=null;returning=false;surfAt=now-3000;walking=false;todo=[];path=[];waterClock()}initCare();
@@ -45,7 +45,7 @@ function wake(){
  if(prefs.model==='hd')loadCast();if(auto)startCompany();follow();prefs.notify=!!(native&&native.notificationsOn());
  refreshHud();refreshLivingPanel();save()
 }
-function sleepGame(){if(!paused){pierMods.projects?.interrupt?.();pierMods.agenda?.suspend?.();pierMods.ripples?.interrupt?.();cancelShutter();stopPersonal();if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
+function sleepGame(){if(!paused){pierMods.dive?.interrupt?.();pierMods.skies?.suspend?.();pierMods.shoals?.interrupt?.(true);pierMods.projects?.interrupt?.();pierMods.agenda?.suspend?.();pierMods.ripples?.interrupt?.();cancelShutter();stopPersonal();if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
 window.addEventListener('pagehide',sleepGame);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
@@ -184,6 +184,7 @@ function arrive(){
  walking=false;action='';stopAt=0;
  const o=todo.shift();if(!o){if(findOnArrival())return;if(auto&&condition!=='ghost'&&!solace){quietStop();discover()}save();return}
  const id=o.id;hero.face='back';
+ if(pierMods.shelves?.arrival?.(o))return;
  if(o.type==='swimEntry')return beginSwimming(o);
  if(maps[id]){transit(maps[id],6,12,'back');if(id==='shop'&&!auto&&!todo.length&&condition!=='ghost')fair()}
  else if(o.type==='exit'){const z=places[map.id];transit(town,z.gx,z.gy,'front')}
@@ -274,6 +275,7 @@ function update(dt){
  if(paused)return;
  if(S.swim)waterClock();
  if(now>=nextCare||S.danger&&clock()>=S.danger.until)checkCare();
+ if(Number.isInteger(map.shelfIndex))pierMods.shelves?.beforeMovement?.();
  carryTick(dt);pierTick(dt);tickResidents(dt);
  if(S.swim)waterUpdate(dt);
  else {

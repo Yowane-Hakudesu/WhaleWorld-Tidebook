@@ -68,6 +68,7 @@ function draw(o){
  ctx.save();
  if(t==='npc'&&Math.abs(o.cx-hero.x)<.85&&o.fy>hero.y&&o.fy-hero.y<2.55)ctx.globalAlpha=.48;
  if(o.solid&&t!='npc'&&hero.x>=o.x-.6&&hero.x<=o.x+o.w-.4&&hero.y<o.y&&hero.y>o.y-4)ctx.globalAlpha=.54;
+ if(map===town&&t==='lamp'&&pierMods.skies?.covers?.(x,y))ctx.globalAlpha=.11;
  if(map===town&&(t==='tree'||t==='lamp')&&(weather==='大风'||stormSky())){ctx.translate(x,y);ctx.rotate((t==='tree'?.047:.066)*(.9+.57*Math.sin(now/235+x*.018)));ctx.translate(-x,-y)}
  if(t==='wild'||t==='deco'||t==='lodger')drawIslandObject(o,x,y);
  else if(t==='host')drawGuest({id:map.host,face:hero.x<o.cx?'left':'right',sat:!offering},x,y);
@@ -90,7 +91,7 @@ function draw(o){
 }
 let hits=[],vw=0,vh=0,density=2;
 const overlay=$('labels'),ui=overlay.getContext('2d');
-const coverNodes=[...document.querySelectorAll('.hud>*,.bar,#wallet,#care,#hint,#focusBtn')];
+const coverNodes=[...document.querySelectorAll('.hud>*,.bar,#wallet,#care,#hint,#focusBtn,#shelfPin')];
 let blocked=[];
 function measureControls(){
  const top=cv.getBoundingClientRect().top;
@@ -155,8 +156,9 @@ function render(){
  if(out)visibleTravelers(objects,left,top,right,bottom);
  islandActors(objects);
  if(map===home&&guest)objects.push({...guest,type:'visitor'});
- objects.push({type:'hero',cx:hero.x,fy:hero.y});objects.sort((a,b)=>(stunned()||condition==='ghost')&&a.type==='hero'?1:(stunned()||condition==='ghost')&&b.type==='hero'?-1:(a.type==='farm'?-1:a.fy)-(b.type==='farm'?-1:b.fy));objects.forEach(draw);drawBird();drawPet();offerFX();airborne();showThought();
- if(out&&skyDark()){
+ objects.push({type:'hero',cx:hero.x,fy:hero.y});if(out)pierMods.skies?.shadows?.(objects);
+ objects.sort((a,b)=>(stunned()||condition==='ghost')&&a.type==='hero'?1:(stunned()||condition==='ghost')&&b.type==='hero'?-1:(a.type==='farm'?-1:a.fy)-(b.type==='farm'?-1:b.fy));objects.forEach(draw);drawBird();drawPet();offerFX();airborne();showThought();
+ if(out&&!pierMods.skies?.wash?.(objects,w,h,zoom)&&skyDark()){
    p(-ox/zoom,-oy/zoom,Math.ceil(w/zoom)+2,Math.ceil(h/zoom)+2,'#15204e50');
    for(const o of objects.filter(o=>o.type==='lamp'||maps[o.id]&&pierMods.shops?.lit?.(o.id)!==false)){
     let a=o.cx*T+9,b=(o.fy+.8)*V-20;oval(a,b,19,17,'#ffc64f27');oval(a,b,10,10,'#ffe58740');patch(a,b-3,light)
@@ -164,6 +166,7 @@ function render(){
  }
  if(out)drawDay(w,h,zoom);
  if(out)skyOverlay(w,h,zoom);
+ if(out)pierMods.skies?.air?.(w,h,zoom);
  photoFrame();
  if(debug){
   for(const c of map.cells)if(c.x>=left&&c.x<=right&&c.y>=top&&c.y<=bottom){const x=c.x*T,y=c.y*V;if(c.solid)p(x,y,T,V,'#df40565e');else{p(x,y,T,1,'#176d793d');p(x,y,1,V,'#176d793d')}}
@@ -231,6 +234,7 @@ function press(x,y){
  if(map===town&&condition!=='ghost'&&touchFind((x-ox)/zoom/T,(y-oy)/zoom/V))return;
  const target=hits.slice().reverse().find(o=>Math.abs(x-o.x)<=o.a&&Math.abs(y-o.y)<=o.b);
  if(target){const o=target.o;if(showOffer(o.type==='host'?map.host:o.v?visitorId(o.v):o.id))return;if(o.type==='wild')return watchWild(o);if(o.type==='lodger')return newNeighbor(o.v.id);go(o.id);return}
+ if(map===town&&pierMods.shoals?.touch?.((x-ox)/zoom/T,(y-oy)/zoom/V))return;
  const tx=Math.floor((x-ox)/zoom/T),ty=Math.floor((y-oy)/zoom/V);
  if(condition==='ghost'){cancel();drift(tx,ty);return}
  if(resting?.o.id==='bed'&&cell(map,tx,ty)?.solid&&between(tx,1,3)&&between(ty,2,5))return turnInBed();

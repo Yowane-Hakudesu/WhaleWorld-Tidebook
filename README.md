@@ -4,8 +4,8 @@
 
 <p align="center">
   <strong>和鲸鱼娘溟月一起，在跟着本地时间生活的海岛上住下来。</strong><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.2/WhaleWorld-1.6.2-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.2/WhaleWorld-1.6.2.apk"><strong>Android APK</strong></a><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.6.2">v1.6.2</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.7.0/WhaleWorld-1.7.0-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.7.0/WhaleWorld-1.7.0.apk"><strong>Android APK</strong></a><br>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.7.0">v1.7.0</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
 </p>
 
 <img align="right" width="32%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸和摆尾">
@@ -18,7 +18,7 @@
 
 <br clear="all">
 
-[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [记忆与约定](#memory) · [照护](#care) · [桌宠](#buddy) · [双端操作](#play) · [AI 与存档](#local)
+[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [潜水与四季](#dive) · [记忆与约定](#memory) · [照护](#care) · [桌宠](#buddy) · [双端操作](#play) · [AI 与存档](#local)
 
 <a id="start"></a>
 ## 第一天，从广场出发
@@ -128,6 +128,23 @@
  <img width="31%" src="images/bag150.png" alt="背包与道具">
 </p>
 
+<a id="dive"></a>
+## 等潮水退下去，再潜进水母海
+
+**四季星历**　跟着本地日期等春花、夏夜烟火、秋收与冬日热饮，也可以加快季节。黄昏的影子会慢慢变长。约朋友到灯塔看满月、月食、流星雨和鲸鱼座。
+
+**潮迹手账**　沿退潮露出的礁石进洞，找林中小屋、旧观测站、灯塔地下、无人岛和赤雾里的路。留意涨潮提醒。风暴过后，和街坊一起修路牌、清木箱。
+
+**潜水手记**　选好海域，到旧码头免费借装备。带相机下潜 54 秒，换双气瓶可停留 80 秒，最后 8 秒自动返航。到珊瑚园、沉船邮局、潜流洞或水母海，游近再观察。岸上与水下的发现都能在海洋图鉴里重读。
+
+![从旧码头出发，在水母海近距离观察跃鲸](images/pc-whale.png)
+
+<p align="center">
+ <img width="31%" src="images/sky-view-whale.png" alt="在灯塔观测鲸鱼座">
+ <img width="31%" src="images/shelves-prints.png" alt="潮迹拓印">
+ <img width="31%" src="images/whale390.png" alt="海洋图鉴记录跃鲸">
+</p>
+
 <a id="memory"></a>
 ## 留住一句话，也能翻回那一天
 
@@ -194,9 +211,11 @@
 | F8 | 桌边陪伴 |
 | Tab、F9、F11、Esc | 收起侧栏、置顶小窗、全屏、收起面板 |
 
+潜水时用 WASD 或方向键游动，**E** 观察、**P** 拍照、**R** 返航。手机上点目标游近，停稳后用画面下方的按钮。
+
 开启 **后台陪伴** 后最小化，托盘里会继续过日子。点通知或托盘图标回到小镇。到访、奇景、心事和求助有不同的通知表情，可以单独静音。点窗口关闭按钮退出。
 
-**Android 10 及以上**　安装 APK（构建 10803）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
+**Android 10 及以上**　安装 APK（构建 10804）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
 
 **升级前先备份。** 请按游戏版本从低到高安装，避免用旧版写回高版本存档。已经体验较新版本的玩家请直接选同版或更新的正式包。
 

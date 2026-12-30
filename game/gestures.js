@@ -1,12 +1,14 @@
 // World-space controls. All gesture endpoints are in logical canvas pixels.
 const fingers=new Map();
 let pinch=null,zoomUntil=0,petEffect=null,grouped=false;
-function magnification(){return (map===town?1:Math.min(vw/(13*T+18),vh/(17*V)))*clamp(prefs.zoom,.55,3.8)}
+function magnification(){
+ if(Number.isInteger(map.shelfIndex))return Math.min(vw/(map.w*T+6),vh/(map.h*V+40))*clamp(prefs.zoom,.55,3.8);
+ return (map===town?1:Math.min(vw/(13*T+18),vh/(17*V)))*clamp(prefs.zoom,.55,3.8)}
 function lensCenter(){
  if(camera.pan)return [camera.x,camera.y];
  if(resting&&prefs.zoom>1.01)return [resting.o.cx,resting.o.fy-1];
  if(camera.offset)return [hero.x+camera.offset.x,hero.y+camera.offset.y];
- if(map!==town&&prefs.zoom<=1.01)return [6,7];
+ if(map!==town&&prefs.zoom<=1.01)return Number.isInteger(map.shelfIndex)?[(map.w-1)/2,(map.h-1)/2]:[6,7];
  return [hero.x,hero.y]
 }
 function panTo(x,y){

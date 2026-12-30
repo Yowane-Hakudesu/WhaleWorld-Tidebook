@@ -72,3 +72,39 @@ body.pc{--gold:#ffd47e;--navy:#102242;--sea:#203b60;--rim:#577fa1;--dock:clamp(3
 }
 @media(max-width:795px){.pc #pcWatch{display:none}}
 @media(max-width:460px){.pc #pcTitle>span{font-size:0}.pc #pcTitle>span:before{content:"鲸湾";font-size:13px}.pc #pcTitle{padding-right:144px}}
+
+/* A scene needs the actual viewport, not the width of the journal. */
+body.pc:has(#sheet:is([data-open=diveplay],[data-open=dive]):not([hidden])){--rail:0px}
+body.pc #phone:has(#sheet:is([data-open=diveplay],[data-open=dive]):not([hidden]))::after{
+ content:"";position:fixed;inset:var(--head) 0 0;z-index:9;
+ background:#02152caa;pointer-events:auto
+}
+body.pc #phone #sheet:is([data-open=diveplay],[data-open=dive]){
+ position:fixed;inset:calc(var(--head) + 12px) 0 12px;
+ margin:auto;width:min(970px,calc(100vw - 32px));height:fit-content;
+ max-height:calc(100vh - var(--head) - 24px);
+ padding:0 18px 18px;overscroll-behavior:contain;
+ border:2px solid #c99b54;border-radius:16px;
+ box-shadow:0 3px 0 #503b35,0 15px 36px #011a37ad
+}
+body.pc #phone #sheet:is([data-open=diveplay],[data-open=dive]) .sheetHead{
+ margin:0 -18px 14px;border-bottom:2px solid #d7aa5c;
+ box-shadow:none;padding:10px 15px
+}
+body.pc #phone #sheet[data-open=diveplay]{
+ background:linear-gradient(158deg,#115776,#112744 76%);
+ scrollbar-color:#8cc9d2 #102947
+}
+body.pc #phone #sheet[data-open=diveplay] .deepNotice{color:#f1fcff}
+body.pc #phone #sheet[data-open=diveplay] .depthActions button{font-size:14px;line-height:1.4;padding:8px 3px;min-height:40px}
+body.pc #phone #sheet[data-open=diveplay] .depthStatus small{color:#fff3c8}
+body.pc #phone #sheet[data-open=diveplay] .depthStatus b{min-width:60px}
+body.pc #phone #sheet[data-open=diveplay] .deepPorthole{box-shadow:0 5px #071f38}
+@media(max-height:630px){
+ body.pc #phone #sheet:is([data-open=diveplay],[data-open=dive]){inset:var(--head) 0 0;max-height:calc(100vh - var(--head));border-radius:8px}
+ body.pc #phone #sheet:is([data-open=diveplay],[data-open=dive]) .sheetHead{margin-bottom:6px;padding:6px 12px}
+}
+@media(max-width:580px){
+ body.pc #phone #sheet:is([data-open=diveplay],[data-open=dive]){width:100%;padding-inline:12px;border-inline:0;border-radius:6px}
+ body.pc #phone #sheet:is([data-open=diveplay],[data-open=dive]) .sheetHead{margin-inline:-12px}
+}

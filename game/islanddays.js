@@ -66,6 +66,7 @@ function skyJob(){
 function islandPanel(){
  const a=S.appointment,job=skyJob(),done=S.weatherDone>=islandSlot(),late=a&&clock()>a.due;
  let rows='<div class="fairInfo"><b>'+skyNow()+' · '+when(clock())+'</b><span>'+when(skyTrial>=0?skyUntil:(islandSlot()+1)*600000)+' 天气变化</span></div>'+btn('sky','天气手账 · 体验九种天气','major');
+ rows=(pierMods.skies?.link?.()||'')+rows;
  if(a)rows+='<article class="dayCard"><div class="dayFrom"><canvas data-actor="'+a.id+'"></canvas><div><b>'+people[a.id][0]+'约你'+(a.tide?'看潮':'吃点心')+'</b><small>'+(a.move?'已改期 · ':'')+when(a.due)+' 见面'+(late?' · 正在等你':'')+'</small></div></div><p>'+inviteWords(a)+'</p><div class="row">'+btn('days/invite','现在赴约','major')+(a.move?'':btn('days/later','改期'))+btn('days/skip','这次不去')+'</div></article>';
  else rows+='<p class="paper">'+esc(S.lastOuting||'今天还没收到邀约。居民会主动捎来口信。')+'</p>';
  if(job)rows+='<article class="dayCard"><b>'+job.name+'</b><p>'+job.line+'</p>'+(done?'这次已经完成':btn('days/weather',job.kind==='fog'&&S.fogAt===islandSlot()?'继续找汐':'出发','major'))+'</article>';
@@ -157,7 +158,8 @@ function islandTick(){
  clockBtn.classList.toggle('letter',(!!S.appointment||!!pierMods.agenda?.due?.())&&!condition);
  if(S.echo){crossroads();return}
  if(!S.nextInvite)S.nextInvite=t+90000;
- if(!condition&&!S.swim&&!S.danger&&!a&&!dayScene&&!walking&&!dash&&!resting&&!rescue&&!lift&&!flight&&!stunned()&&!guest&&!solace&&!meeting&&!visit&&!thinking&&!outing&&!fear()&&sheet.hidden&&t>=S.nextInvite&&!pierMods.agenda?.holding?.()&&S.mood>25&&new Date(t).getHours()>=7&&new Date(t).getHours()<22)inviteFriend()
+ if(!condition&&pierMods.skies?.due?.())clockBtn.classList.add('letter');
+ if(!pierMods.skies?.holding?.()&&!condition&&!S.swim&&!S.danger&&!a&&!dayScene&&!walking&&!dash&&!resting&&!rescue&&!lift&&!flight&&!stunned()&&!guest&&!solace&&!meeting&&!visit&&!thinking&&!outing&&!fear()&&sheet.hidden&&t>=S.nextInvite&&!pierMods.agenda?.holding?.()&&S.mood>25&&new Date(t).getHours()>=7&&new Date(t).getHours()<22)inviteFriend()
 }
 
 function drawDay(w,h,z){

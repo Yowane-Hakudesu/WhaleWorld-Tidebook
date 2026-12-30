@@ -261,6 +261,7 @@ function timeReason(a,old){
  if(times(due)<420||times(due)>=1320)return '七点以前和晚上十点以后想留给休息，换个钟点吧。';
  if(!old&&A().dates.length>=MAX)return '手账里已有八个约定，先处理一个吧。';
  if(A().dates.some(b=>b!==old&&Math.abs(b.due-due)<GAP))return '这时已经有约了，前后留出半小时走路吧。';
+ if(pierMods.skies?.clashes?.(due))return '这个时段约好了在灯塔观星，前后留出半小时吧。';
  if(a.who!=='me'){
   const id=a.who;
   if(S.cool[id]>t||S.cool[id]>due||pierMods.circle?.sick?.(id,due))return '让'+name(id)+'好好休息，过些时候再约吧。';

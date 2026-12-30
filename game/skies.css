@@ -1,0 +1,54 @@
+#sheet .skPage,#sheet .skLink{color:#174764;line-height:1.52;font-size:14px;overflow-wrap:anywhere;margin:8px 0}
+#sheet .skPage :where(nav,footer,.skSeasons,.skChoices,.skFruit,.skSet,.skChain){display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+#sheet .skPage :is(nav,.skSet){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:7px 0 13px}
+#sheet .skPage :is(.skFruit,.skChain){grid-template-columns:repeat(3,minmax(0,1fr))}
+#sheet .skPage .skRow{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#sheet .skPage .skRow button{flex:1 1 auto}
+#sheet .skPage button{font-size:14px;line-height:1.48;min-height:43px;min-width:0;margin:0;text-align:center;padding:8px;white-space:normal}
+#sheet .skPage nav button{padding:8px 3px}
+body:not(.pc) #sheet .skPage button.picked{border:1px solid #0e4960;box-shadow:0 2px #1e475c,inset 0 1px #ffffff78;border-radius:11px;font-weight:700}
+#sheet .skPage :is(input,button):focus-visible{outline:2px solid #b96623;outline-offset:2px}
+#sheet .skCard,#sheet .skLink,#sheet .skPage .skTile,#sheet .skSet>div,#sheet .skRange,#sheet .skChain>span{padding:12px;border:1px solid #c99553;border-radius:14px;box-shadow:0 2px #9253274a,inset 0 1px #fff;background:linear-gradient(145deg,#fffef1,#ffe6bf);color:#67412a;margin:11px 0;text-align:left}
+#sheet .skCard header,#sheet .skLink,#sheet .skPage .skTile{display:flex;align-items:center;gap:11px;min-width:0}
+#sheet .skLink{width:100%;padding:10px 12px}
+#sheet .skLink em{font-size:21px;margin-left:auto;font-style:normal}
+#sheet .skPage .skTile{padding:10px 7px;font-weight:700;font-size:13px;gap:6px;margin:0}
+#sheet .skPage .skOcean{background:linear-gradient(132deg,#132c51,#1c4c71 60%,#276375);box-shadow:0 2px #ba8751,inset 0 1px #ffffff50;border-color:#173c58;color:#ffe5a5}
+#sheet .skCard canvas[data-actor]{position:static;display:block;inset:auto;flex:none;width:51px;height:51px;border-radius:50%;background:#5f95a2;border:2px solid #fff0ca;outline:1px solid #976947;pointer-events:none;touch-action:pan-y}
+#sheet .skPage b,#sheet .skLink b{display:block;font-size:15px;line-height:1.5;font-weight:700}
+#sheet .skPage small,#sheet .skLink small{display:block;color:#47656a;font-size:13px;font-weight:400;line-height:1.53;margin-top:4px}
+#sheet .skOcean small{color:#f6f9ed}
+#sheet .skPage h3{color:#734526;font-size:16px;margin:16px 0 8px}
+#sheet .skStamp{display:grid;place-items:center;flex:none;width:62px;height:62px;pointer-events:none}
+#sheet .skStamp i{display:block;background-image:url(solstice.png);background-repeat:no-repeat}
+#sheet :is(.skTile,.skLink) .skStamp{width:43px;height:43px}
+#sheet .skSet>div,#sheet .skChain>span{padding:9px 4px;text-align:center;margin:0}
+#sheet .skSet>div .skStamp{width:100%;height:auto;aspect-ratio:1;max-width:74px;margin:2px auto 6px}
+#sheet .skSet b{font-size:13px}
+#sheet .skSet small{font-size:12px;margin-top:1px}
+#sheet .skPale .skStamp{opacity:.44;filter:saturate(.24)}
+#sheet .skPage :is(.skAlert,.skHelp){border-radius:4px 10px 10px 4px;padding:10px 12px;background:#e1f1ea;border-left:3px solid #4a9aa2;color:#2d5267;font-size:14px;line-height:1.62;margin:10px 0}
+#sheet .skPage .skAlert{color:#7d4322;border-color:#d29642;background:#ffebc6}
+#sheet #skDome{display:block;position:static;inset:auto;pointer-events:none;touch-action:pan-y;width:100%;height:auto;aspect-ratio:640/332;border-radius:14px;border:2px solid #d1ab6c;box-shadow:0 2px 0 #996b3861;background:#172951}
+#sheet .skPage .skRange{display:block;margin:11px 0 9px}
+#sheet .skRange b{font-size:14px}
+#sheet .skRange input[type=range]{display:block;position:static;appearance:auto;width:100%;height:37px;padding:0;margin:4px auto 0;min-width:0;accent-color:#147085;touch-action:pan-y}
+#sheet .skColor{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #805329;vertical-align:middle;margin-right:6px}
+#sheet .skPetal{display:block;font-size:13px;font-weight:700;color:inherit}
+#sheet .skPetal.p0{--petal:#ff9fb6}
+#sheet .skPetal.p1{--petal:#fffffb}
+#sheet .skPetal.p2{--petal:#ffd866}
+#sheet .skPetal i{display:block;position:relative;width:10px;height:10px;background:#a2642d;border:1px solid #94502f;border-radius:50%;box-shadow:0 -8px var(--petal),8px -2px var(--petal),5px 7px var(--petal),-5px 7px var(--petal),-8px -2px var(--petal);margin:12px auto 13px;filter:drop-shadow(0 1px 1px #98592d)}
+#sheet .skBerry{display:block;width:22px;height:25px;margin:5px auto 9px;border-radius:42% 42% 50% 50%;background:radial-gradient(circle at 30% 25%,#e8c8ff 1px,#7654aa 4px,#37275a 13px);box-shadow:inset 0 -3px #22163966,0 2px #65412f4d;transform:rotate(20deg)}
+#sheet .skBerry:before{display:block;content:'';width:10px;height:7px;border-radius:0 80%;background:#468568;transform:rotate(4deg) translateY(-3px)}
+#sheet .skBerry.b1{background:radial-gradient(circle at 30% 25%,#dafba8 2px,#85b35e 5px,#457441 13px)}
+#sheet .skBerry.b2{background:#ef8545;clip-path:polygon(50% 0,65% 29%,85% 16%,81% 54%,100% 55%,72% 79%,54% 77%,50% 100%,45% 78%,26% 80%,0 56%,21% 48%,14% 13%,37% 30%)}
+@media(max-width:371px){
+ #sheet .skPage button{font-size:13px;padding:8px 7px}
+ #sheet .skPage b{font-size:14px}
+ #sheet .skPage small{font-size:12px}
+ #sheet .skStamp{width:52px;height:52px}
+ #sheet .skPage .skTile{flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:9px 4px}
+ #sheet .skSet b,#sheet .skSet small{font-size:12px}
+}
+

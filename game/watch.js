@@ -15,7 +15,9 @@ if(window.whalePC)(()=>{
  function background(hidden){
   if(window.pcBackground===hidden)return;
   window.pcBackground=hidden;reset();
+  if(hidden)pierMods.skies?.suspend?.();
   if(hidden){
+   pierMods.dive?.interrupt?.();
    pierMods.projects?.interrupt?.();
    pierMods.agenda?.suspend?.();
    cancelShutter();stopPersonal();
