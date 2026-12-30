@@ -15,7 +15,10 @@ function homeEvent(v,text,kind='life'){
  notes.unshift({at,line,kind});notes.length=Math.min(8,notes.length);
  storeEntries([entry('memory',visitorId(v),line,at)]);
  journalPage(v,guestReflection(v,kind),at);
- if(kind==='trial'||kind==='work')reportIsland('movein',line)
+ if(kind==='trial'||kind==='work'){
+  const place=kind==='trial'&&v.trial?trialRoom(v.trial):openings[v.job]?.[0];
+  if(place)reportIsland('movein',line,{place,actors:[visitorId(v)]})
+ }
 }
 function mentorMeeting(a,b,favor){
  if(!favor||!a.settled||!b.settled||!a.partner||a.id===b.id)return;

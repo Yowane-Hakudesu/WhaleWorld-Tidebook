@@ -4,8 +4,8 @@
 
 <p align="center">
   <strong>和鲸鱼娘溟月一起，在跟着本地时间生活的海岛上住下来。</strong><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.1/WhaleWorld-1.6.1-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.1/WhaleWorld-1.6.1.apk"><strong>Android APK</strong></a><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.6.1">v1.6.1</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.2/WhaleWorld-1.6.2-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.6.2/WhaleWorld-1.6.2.apk"><strong>Android APK</strong></a><br>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.6.2">v1.6.2</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>
 </p>
 
 <img align="right" width="32%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸和摆尾">
@@ -18,7 +18,7 @@
 
 <br clear="all">
 
-[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [聊天与记忆](#memory) · [照护](#care) · [桌宠](#buddy) · [双端操作](#play) · [AI 与存档](#local)
+[第一天](#start) · [街坊](#friends) · [打工与开店](#market) · [旅舍](#inn) · [小屋](#home) · [海岛](#sea) · [记忆与约定](#memory) · [照护](#care) · [桌宠](#buddy) · [双端操作](#play) · [AI 与存档](#local)
 
 <a id="start"></a>
 ## 第一天，从广场出发
@@ -84,7 +84,7 @@
 - **谋生**　介绍工作，或让她自己报名试工。等她到岗、做出第一件作品，再决定是否留用。还可以跟师傅练手艺，在门前开一间小店。
 - **搬家**　到 **在这里安家** 看六处独立住所。每三天 4 枚可试住，也能办常住。门牌随主人更换，去鲸湾小巷找她串门。
 - **远行**　挑航线、送她去港口，或让她自己决定出发。离镇期间保留房间与工作。等一张明信片，归航那天去旧码头迎接她。
-- **衣橱和手记**　日常装、工作服、庆典装和旅行装随行程切换。点动作放大、转身。翻她的日记，读读路上认识的朋友。
+- **衣橱和手记**　日常装、工作服、庆典装和旅行装随行程切换。点动作放大、转身，也能看她握伞站定和换步。翻她的日记，读读路上认识的朋友。
 
 <p align="center">
  <img width="31%" src="images/trial-390.png" alt="到岗试工">
@@ -143,6 +143,18 @@
  <img width="31%" src="images/dream140.png" alt="梦中群岛">
 </p>
 
+**在聊天里约个时间**　试着说「明天下午三点到灯塔」。核对时间和地点后确认，能改期或取消。到点亲自带她出发，也能单独开启自动赴约。错过不会扣信任。按自己的节奏排一到四站，近四周的作息和爱好会影响她偏爱的行程。
+
+**如果她记错了**　说「你记错了，是前天，不是昨天」，选择原句再确认。原文、当时的回答和修订都能回看，也能撤回更正。问街坊一件事时，她能说清亲眼看到了什么、又听谁提起过。
+
+**纪念匣**　从背包取出一枚贝壳，系上纪念绳。24 个位置各自保留来源、同伴和地点。可以送给朋友，也可以解开绳结放回背包。和老朋友再走到那个地方，听听她想起了什么。
+
+<p align="center">
+ <img width="31%" src="images/pact-320.png" alt="把口头约定记进日程">
+ <img width="31%" src="images/mem-history.png" alt="回看更正前后的原文">
+ <img width="31%" src="images/objects320.png" alt="纪念匣里不同编号的物品">
+</p>
+
 <a id="care"></a>
 ## 照顾好她，给她一点时间
 
@@ -184,7 +196,7 @@
 
 开启 **后台陪伴** 后最小化，托盘里会继续过日子。点通知或托盘图标回到小镇。到访、奇景、心事和求助有不同的通知表情，可以单独静音。点窗口关闭按钮退出。
 
-**Android 10 及以上**　安装 APK（构建 10802）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
+**Android 10 及以上**　安装 APK（构建 10803）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
 
 **升级前先备份。** 请按游戏版本从低到高安装，避免用旧版写回高版本存档。已经体验较新版本的玩家请直接选同版或更新的正式包。
 

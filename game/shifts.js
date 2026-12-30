@@ -84,9 +84,10 @@
   s.slips.unshift({at,i:t.i,made,paid:wage-3});s.slips.length=Math.min(s.slips.length,12);
   const note='溟月在'+name+'帮忙，完成了「'+tips[t.i]+'」。'+(made?'多备了一份'+made+'。':'');
   const uid=bayEvent({kind:'shift',key:t.uid,title:tips[t.i],body:note,actors:['hero'],place,scope:'public'});
+  pierMods.souvenirs?.remember?.(uid);
   pierMods.notices?.credit?.('shift',place,uid);
   pierMods.projects?.help?.(t.i,uid);
-  pierMods.ripples?.worked?.(t.i,uid);playPose('wave',2400);log(note+' 贝壳币 ＋'+(wage-3)+'，零钱 ＋3');
+  pierMods.agenda?.worked?.(t.i,uid);pierMods.ripples?.worked?.(t.i,uid);playPose('wave',2400);log(note+' 贝壳币 ＋'+(wage-3)+'，零钱 ＋3');
   list('收工啦。'+(made?made+'已入库。':'')+'你拿到 '+(wage-3)+' 枚，溟月拿到 3 枚。')
  }
  function controls(t){

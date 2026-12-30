@@ -1,12 +1,14 @@
 // The service chooses an index. Only game code can move characters or spend items.
 let waitingResult=null,serial=0,thinking=null,meeting=null,visit=null,rushGoal='',aiError='',nextThink=0;
 const replyInfo={},ticket={},short=(v,n=80)=>typeof v==='string'?v.replace(/[\x00-\x1f]/g,' ').trim().slice(0,n):'';
-function keep(id,line){
- const note=short(line,150);if(!note||S.memories[0]?.note===note)return;
- const at=clock();storeEntries([entry('memory',id,note,at)]);S.memories.unshift({id,note,at,...siteNote(id,note)});S.memories.length=Math.min(48,S.memories.length)
+function keep(id,line,source='',shared=false){
+ const note=short(line,150);if(!note||!source&&S.memories[0]?.id===id&&S.memories[0]?.note===note)return;
+ const at=clock(),row=entry('memory',id,note,at);
+ if(source)row.uid='quote:'+source;
+ storeEntries([row]);S.memories.unshift({id,note,at,...(shared?{withHero:true}:{}),...(source?{source}:{}),...siteNote(id,note)});S.memories.length=Math.min(48,S.memories.length)
 }
 function recall(id,n=3){
- return S.memories.filter(v=>id==='me'?v.id==='me'||!v.note.startsWith('你说过「'):v.id===id&&!crossedRole(id,v.note)).slice(0,n).map(v=>short(v.note,78))
+ return pierMods.memories.recall(id,n)
 }
 function usage(){
  const u=S.usage;
@@ -38,7 +40,7 @@ function replyStatus(id){
 }
 function mind(){
  const u=usage(),online=!!native?.hasAI();
- const rows=S.memories.map((m,i)=>'<div class="entry"><div><small>'+people[m.id][0]+' · '+new Date(m.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</small>'+esc(m.note)+'</div>'+btn('book/pin/'+i,'珍藏')+btn('forget/'+i,'忘掉')+'</div>').join('');
+ const rows=S.memories.map((m,i)=>'<div class="entry"><div><small>'+people[m.id][0]+' · '+new Date(m.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</small>'+esc(pierMods.memories.cleanNote(m.id,m))+'</div>'+btn('book/pin/'+i,'珍藏')+btn('forget/'+i,'忘掉')+'</div>').join('');
  const mode=mindStatus();
  openPanel('溟月的手账','<p class="paper">'+sleepInfo()+'</p><div class="trust">压力 '+pressure()+' · 信任 '+S.trust+' · '+trustName()+'　探索 '+Object.keys(S.explored).length+' 处</div><div class="planCard"><b>'+mode+'</b><p>'+esc(S.thought||'想在这里坐一会儿，听听风。')+'</p><small>今日自动请求 '+u.calls+' / 60　·　已报告 '+u.tokens+' tokens<br>手动聊天另计 · 已报告 '+u.manual+' tokens</small></div>'+
  '<div class="settingsline">在线 AI 接管'+btn('enableMind',prefs.remoteAuto?'已开启':'开启','option'+(prefs.remoteAuto?' on':''))+'</div>'+
@@ -53,9 +55,9 @@ function sensing(){
 }
 function playerRequest(id,q){
  const n=++serial;ticket[id]=n;pending[id]=q;emote(id,socialTone(q)<0?3:feeling(q));chat(id);
- const history=historyOf(id).filter(([a,b])=>!a||!profileFact(id,a)||b===profileFact(id,a)).slice(-7).map(([a,b])=>[short(a,90),short(b,90)]);
+ const history=pierMods.memories.transcript(id,historyOf(id)).filter(([a,b])=>!a||!profileFact(id,a)||b===profileFact(id,a)).slice(-7).map(([a,b])=>[short(a,90),short(b,90)]);
  const role=id==='me'?{name:'溟月',状态:sensing(),街角来信:letterContext(id),作息:sleepInfo(),关系:ties(id)}:residentContext(id,q);
- const data={serial:n,...role,往事:longContext(id,q),记忆:recall(id),相关经历:lifeContext(id,q),珍藏:bestMemory(id,q).map(m=>short(m,85)),偏好:S.facts[id]||'',近期:history,玩家:q};
+ const data={serial:n,...role,往事:longContext(id,q),记忆:recall(id),相关经历:lifeContext(id,q),珍藏:bestMemory(id,q).map(m=>short(m,85)),偏好:pierMods.memories.preference(id),有据见闻:pierMods.memories.context(id,q),近期:history,玩家:q};
  try{native.ask(id,JSON.stringify(data))}catch{receiveAI(id,'','请求未发出',0,n)}
  setTimeout(()=>{if(ticket[id]===n)receiveAI(id,'','等待超时',0,n)},55000)
 }
@@ -106,6 +108,7 @@ function applyPlan(result,task){
  if(!Number.isInteger(result.pick)||!task.ids[result.pick])throw Error();
  const goal=task.ids[result.pick];
  if(S.cool[goal]>clock()||goal==='bed'&&S.wakeGrace>clock())return;
+ pierMods.agenda?.suggest?.(goal);
  S.thought=short(result.thought,42)||'想去附近看看。';
  if(goal==='gull'||goal==='find'){if(!startDiscovery(goal==='gull'&&Math.random()<.3?'lost':goal))quietStop();return}
  if(goal==='stay'){quietStop();takeInView();show(S.thought);return}
@@ -138,7 +141,7 @@ function finishMeet(result){
  const reply=crossedRole(meeting.id,result.reply)?residentLines[meeting.id][1]:short(result.reply,68);if(!reply)throw Error();
  const {id,hello}=meeting;meeting=null;const name=people[id][0];
  const event='溟月「'+hello+'」'+name+'「'+reply+'」';
- recordDay('和'+name+'聊了一会儿。她说「'+reply+'」','chat');keep(id,event);bond(id,2);mood(4);emote(id,1);places[id].greetUntil=now+3000;playPose('wave');
+ recordDay('和'+name+'聊了一会儿。她说「'+reply+'」','chat');keep(id,event,'',true);bond(id,2);mood(4);emote(id,1);places[id].greetUntil=now+3000;playPose('wave');
  if(result.invite===true)S.quests[id]=clock()+15*60000;
  S.nextInvite=Math.max(S.nextInvite||0,clock()+6*60000);
  S.thought=result.invite===true?'记得下次再找'+name+'。':'记住了'+name+'刚刚说的话。';
@@ -209,7 +212,7 @@ window.aiChanged=()=>{
  save();systemChanged();if(sheet.dataset.open==='mind')mind();if(sheet.dataset.open==='chat')chat(talkId)
 };
 function relationTick(){
- if(S.danger||solace||greeting?.until>now||map!==town||!sheet.hidden||walking||dash||condition||resting||stunned()||meeting||thinking||now<(relationTick.at||0))return;
+ if(pierMods.agenda?.holding?.()||S.danger||solace||greeting?.until>now||map!==town||!sheet.hidden||walking||dash||condition||resting||stunned()||meeting||thinking||now<(relationTick.at||0))return;
  relationTick.at=now+7500;
  const o=streetResidents().find(o=>S.bond[o.id]>=8&&!(S.cool[o.id]>clock())&&Math.hypot(o.x-hero.x,o.y-hero.y)<3&&!(S.muted[o.id]>clock()));
  if(!o)return;

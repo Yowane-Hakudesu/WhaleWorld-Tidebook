@@ -59,12 +59,13 @@ function rollDate(){
  const b=S.book;if(b.date===localDate(clock()))return;
  writePage();b.date=localDate(clock());b.events=[]
 }
-function recordDay(text,kind='life'){
+// press is a public summary for the paper, or false to keep this entry in the journal.
+function recordDay(text,kind='life',press){
  if(!S.book||!text)return;rollDate();
  const b=S.book,note=short(text,100);
  storeEntries([entry('event','me',locationName()+' · '+text)]);
- if(b.events.at(-1)?.note===note)return;
- observeDay(kind,note);b.events.push({note,kind,at:clock(),site:locationName()});b.events=b.events.slice(-32)
+ if(b.events.at(-1)?.note===note&&!press?.key)return;
+ observeDay(kind,note,press);b.events.push({note,kind,at:clock(),site:locationName()});b.events=b.events.slice(-32)
 }
 function writePage(){
  const b=S.book;if(!b?.events.length)return;
@@ -80,7 +81,7 @@ function writePage(){
 function bestMemory(id,q){
  const b=S.book;
  if(!b)return [];
- return b.pins.filter(p=>p.id===id).sort((a,b)=>Number(q.includes(b.note.slice(0,5)))-Number(q.includes(a.note.slice(0,5)))).slice(0,2).map(p=>p.note)
+ return b.pins.filter(p=>p.id===id).sort((a,b)=>Number(q.includes(b.note.slice(0,5)))-Number(q.includes(a.note.slice(0,5)))).slice(0,2).map(p=>pierMods.memories.cleanNote(id,p)).filter(Boolean)
 }
 function chooseWish(){
  const b=S.book,prior=b.plan?.kind;
@@ -314,7 +315,7 @@ function openNotebook(tab='wish',id){
  }
  if(tab==='pins'){
   html='<small>珍藏保留到你主动移除。对话时只取当前角色相关的片段。</small>'+
-   (b.pins.map((m,i)=>card('<b>'+people[m.id][0]+' · '+travelTime(m.at)+'</b><p>'+esc(m.note)+'</p>'+btn('book/drop/'+i,'移除珍藏'))).join('')||'<p class="paper">可以在日记或 AI 记忆里挑一段珍藏。</p>')+btn('mind','最近记忆')
+   (b.pins.map((m,i)=>card('<b>'+people[m.id][0]+' · '+travelTime(m.at)+'</b><p>'+esc(pierMods.memories.cleanNote(m.id,m))+'</p>'+btn('book/drop/'+i,'移除珍藏'))).join('')||'<p class="paper">可以在日记或 AI 记忆里挑一段珍藏。</p>')+btn('mind','最近记忆')
  }
  openPanel('潮汐手账',nav+html,'book')
 }
@@ -369,7 +370,7 @@ function curateDiary(manual=false,kind='diary'){
  const events=[];
  for(let hour=0;hour<24;hour+=3){
   const from=atMinute(since,hour*60),until=atMinute(since,(hour+3)*60);
-  const segment=records({kind:'event',since:from,until,limit:100}).reverse();
+  const segment=pierMods.memories.rows({kind:'event',byDate:true,since:from,until,limit:100},'me').reverse();
   if(segment.length)events.push(segment)
  }
  const moments=[];
@@ -380,12 +381,12 @@ function curateDiary(manual=false,kind='diary'){
    moments.push(when(e.stamp)+' '+short(e.body,90))
   }
  }
- const important=records({kind:'chat',actor:'me',star:true,since,until:atMinute(since,1440),limit:2})
-  .map(e=>short(JSON.parse(e.body)[0],125)).filter(Boolean);
+ const important=pierMods.memories.rows({kind:'chat',actor:'me',byDate:true,star:true,since,until:atMinute(since,1440),limit:2},'me')
+  .map(e=>short(pierMods.memories.talk(e)[0],125)).filter(Boolean);
  if(manual)show('溟月在写了…');
  save();
  try{
-  native.ask('diary',JSON.stringify({serial:n,篇幅:kind==='note'?'只写一句心里话':'日记和心里话',心情:S.mood,体力:S.energy,惦记:everydayThought(),今天叮嘱:important,事件:moments.length?moments:page.lines.map(e=>e.note)}));
+  native.ask('diary',JSON.stringify({serial:n,篇幅:kind==='note'?'只写一句心里话':'日记和心里话',心情:S.mood,体力:S.energy,惦记:everydayThought(),今天叮嘱:important,事件:moments}));
   setTimeout(()=>finishDiary(n,''),55000)
  }catch{finishDiary(n,'')}
 }

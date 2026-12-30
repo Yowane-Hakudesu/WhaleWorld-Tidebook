@@ -43,6 +43,7 @@ final class Chronicle extends SQLiteOpenHelper {
   }
   if(spec.optBoolean("star"))sql.append(" AND star>0");
   if(spec.optBoolean("active"))sql.append(" AND hidden=0");
+  if(spec.optBoolean("timeline")||spec.optBoolean("byDate"))sql.append(" AND kind<>'amend'");
   if(spec.optBoolean("timeline"))sql.append(" AND kind NOT IN ('travelerDiary','postcard')");
   String query=spec.optString("query");
   if(!query.isEmpty()){sql.append(" AND instr(lower(body),lower(?))>0");args.add(query);}
@@ -55,6 +56,7 @@ final class Chronicle extends SQLiteOpenHelper {
    }
    sql.append(") DESC, ");
   }else sql.append(" ORDER BY ");
+  if(spec.optBoolean("byDate"))sql.append("stamp DESC, ");
   sql.append("seq DESC LIMIT ").append(Math.min(100,Math.max(1,spec.optInt("limit",13)))).append(" OFFSET ").append(Math.max(0,spec.optInt("offset")));
   JSONArray out=new JSONArray();
   try(Cursor c=getReadableDatabase().rawQuery(sql.toString(),args.toArray(new String[0]))){

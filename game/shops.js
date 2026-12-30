@@ -53,7 +53,7 @@ function init(){
  for(const k of streets){
   s.due[k]=integer(a.due?.[k],9e15);
   const q=a.calls?.[k];
-  if(known(q?.id)&&q.until>clock()&&q.until-clock()<=600000)s.calls[k]={id:q.id,until:q.until};
+  if(known(q?.id)&&q.until>clock()&&q.until-clock()<=600000&&!relieving(q.id))s.calls[k]={id:q.id,until:q.until};
   if(a.issued?.[k]===s.day)s.issued[k]=s.day
  }
  for(const id of residentKeys){
@@ -150,6 +150,10 @@ function usable(id){
 function occurs(k){
  const p=counters[k],t=new Date(clock());
  return t.getHours()>=p.from&&t.getHours()<p.to&&p.off!==t.getDay()
+}
+// Reserve the relief worker at the button click, before the next path tick.
+function relieving(id){
+ const t=clock();return Object.values(world().calls).some(q=>q.id===id&&q.until>t&&q.until<=t+600000)
 }
 function callFor(k){
  const q=world().calls[k];
@@ -256,7 +260,7 @@ function request(id,kind,k,host='',source='',spontaneous=false){
  const p=sourceFor(kind,k,host),s=world();
  if(!p)return false;
  if(source&&typeof source!=='string')return false;
- if(!source&&(!p.open||p.qty<=reservedOrders(kind,k,host)||!usable(id)||duty(id)||busy(id)||life(id).pay<p.price+4||(s.bought[id]||0)>=2))return false;
+ if(!source&&(!p.open||p.qty<=reservedOrders(kind,k,host)||!usable(id)||duty(id)||busy(id)||relieving(id)||life(id).pay<p.price+4||(s.bought[id]||0)>=2))return false;
  const old=seat(id);
  if(old){
   if(source&&source===old.source&&old.good===k)return true;
@@ -274,7 +278,7 @@ function ask(id,good,source=''){
 }
 function candidates(place){
  const door=doorstep(place),d=id=>Math.hypot(places[id].x-door.gx,places[id].y-door.gy);
- return residentKeys.filter(id=>usable(id)&&!duty(id)&&!busy(id)&&!seat(id)&&
+ return residentKeys.filter(id=>usable(id)&&!duty(id)&&!busy(id)&&!relieving(id)&&!seat(id)&&
   !paid.has(id)&&!strollBusy(places[id])&&(world().bought[id]||0)<2)
   .sort((a,b)=>d(a)-d(b)||life(b).pay-life(a).pay)
 }
@@ -417,7 +421,7 @@ function tick(){
  for(const [id,p] of paid)if(p.until<=now)paid.delete(id);
  legs.clear();
  for(const k of streets){
-  if(s.calls[k]&&(s.calls[k].until<=t||!occurs(k)))delete s.calls[k];
+  if(s.calls[k]&&(s.calls[k].until<=t||s.calls[k].until>t+600000||!occurs(k)))delete s.calls[k];
   if(s.line.length)arrangeCover(k);
   if(now>=firstRoute||s.calls[k]||s.line.some(q=>q.place===k)||tab==='desk'&&detail===k&&opened())activeCounter(k);
   production(k,status(k))

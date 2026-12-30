@@ -106,7 +106,7 @@ function finishDuet(){
  const score=c.blind&&!c.wrong?4:Math.max(1,3-c.wrong),old=r.scores[id]||0,name=people[id][0],line='和'+name+'合奏了《'+c.label+'》。';
  c.mode='done';c.game=false;r.scores[id]=Math.max(old,score);
  const gain=trustEvent('song',3);
- if(!old||gain||score>old){bond(id,old?1:3);mood(4);strain(-3);checkCare(false);recordDay(line,'song');keep(id,line)}
+ if(!old||gain||score>old){bond(id,old?1:3);mood(4);strain(-3);checkCare(false);recordDay(line,'song',map===town&&localFriend(id)?{actors:['hero',id]}:false);keep(id,line)}
  if(localFriend(id)){speak(id,tideSongs[id][2],4100);emote(id,1)}
  save();drawScore();
  $('cue').textContent='★'.repeat(score)+'　'+(score===4?'记忆满星':!old?'已收进曲谱册':'合奏完成')+(gain?'　信任 +'+gain:'');
@@ -126,7 +126,7 @@ function postTune(c,id){
  r.draft='';const gain=trustEvent('compose',2);
  const note='寄给'+people[id][0]+'一段小曲，回信里多了三个音。';
  if(gain)bond(id,2);
- recordDay(note,'music');keep(id,note);save();startConcert('listen','0')
+ recordDay(note,'music',false);keep(id,note);save();startConcert('listen','0')
 }
 function concertAction(k,t){
  const c=concert,r=S.together;
@@ -179,7 +179,7 @@ function tryHumming(){
  if(near){
   const o=residentActor(id);o.nextWalk=now+7400;
   const note='我哼起《'+name+'》，'+people[id][0]+'接上了下一句。';
-  recordDay(note,'song');keep(id,note)
+  recordDay(note,'song',map===town?{actors:['hero',id]}:false);keep(id,note)
  }
  playPose('listen',5200);save();return true
 }

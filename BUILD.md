@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-1.6.1 正式版「屏幕边的小鲸鱼」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.6.1.1`，Android 版本码为 `10802`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.6.2 正式版「那些没有忘记的事」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.6.2.1`，Android 版本码为 `10803`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## Windows x64
 
@@ -59,6 +59,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | `game/porch.js`、`game/ripples.js`、`game/pinshop.js` | 窗帘、雨衣、睡眠、长期心愿、送礼及发卡 |
 | `game/gazette.js`、`game/notices.js` | 日报和公共留言的发布与追溯 |
 | `game/desktopbuddy.js`、`pc/buddy.cjs`、`pc/buddypreload.cjs`、`pc/companion/` | 透明桌宠、小屋、专注、天气窗与漂流瓶。伴随窗口只收渲染数据和白名单事件 |
+| `game/agenda.js`、`game/agenda.css` | 约定、赴约、散步路线、兴趣和成长 |
+| `game/memories.js`、`game/memoryui.js` | 日期回看、原始记录、修订与获知途径 |
+| `game/souvenirs.js` | 纪念匣、故地册、真实物品与在场者 |
 | `tests/` | 浏览器回归测试、Android 侧测试探针 |
 
 ## 回归测试

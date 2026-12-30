@@ -41,11 +41,19 @@
   pierMods.notices?.credit?.('project',id,uid);
   log(place+' · '+name+'，完工啦！');return true
  }
+ function interrupt(){
+  if(!work)return;
+  work=null;
+  if(pose==='work'||pose==='gather')poseEnd=0
+ }
+ const away=()=>paused||document.hidden||window.pcBackground;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()});
  function tick(dt){
+  if(away())return interrupt();
   if(work){
    const {i,kind}=work,j=d().jobs[i];
    if(!sheet.hidden||!pierReady()||auto||!pierHere(kind==='salvage'?'sea':plans[i][1],1.15)){
-    work=null;if(pose==='work'||pose==='gather')poseEnd=0;return
+    return interrupt()
    }
    work.elapsed+=Math.min(.15,dt);
    if(work.elapsed>=work.length){
@@ -65,7 +73,7 @@
    if(!j.wood||j.done||j.cash>=plans[i][5])continue;
    const site=places[plans[i][1]];
    for(const o of walkers){
-    if(o.indoors||o.walk||o.topple||pierBusy(o.id)||j.neighbors[o.id]||Math.hypot(o.x-site.gx,o.y-site.gy)>4.5)continue;
+    if(!actorPresent(o)||o.walk||o.topple||o.seek||rescue?.o===o||pierBusy(o.id)||j.neighbors[o.id]||Math.hypot(o.x-site.gx,o.y-site.gy)>4.5)continue;
     const life=S.book.lives[o.id];
     if(!life||!(life.pay>=24))continue;
     const n=Math.min(3,plans[i][5]-j.cash);
@@ -75,6 +83,7 @@
   }
  }
  function begin(i,kind){
+  if(away())return;
   const j=d().jobs[i];
   if(j.done||!pierReady())return page(i);
   if(kind==='salvage'&&d().wood>28)return page(i);
@@ -93,11 +102,15 @@
   if(kind==='look')return page(i);
   begin(i,kind)
  }
+ function benefit(j,date){
+  if(j.done>clock()||j.prize>date)return '等时间恢复后再来吧。';
+  return j.prize===date?'今天已体验，明天再来吧。':''
+ }
  function prize(i){
-  const j=d().jobs[i];
-  if(!j.done||j.prize===today()||!here(i))return page(i);
+  const j=d().jobs[i],date=today();
+  if(!j.done||benefit(j,date)||!here(i))return page(i);
   if(i===2&&!skyDark())return page(i,'等夜灯亮起来再来看看吧。');
-  j.prize=today();d().revision++;
+  j.prize=date;d().revision++;
   const text=['今天的小网里有一尾鱼。','坐在花香里，心情和体力各恢复 12。','捡到一枚星光下的贝壳。','把一碗新煮的汤收进背包。'][i];
   if(i===0)S.fish++;if(i===1)mood(12,12);if(i===2)shells++;if(i===3)changeStock('soupCup',1);
   playPose(i===1?'sit':'gather',2700);log(text);page(i,text)
@@ -117,8 +130,9 @@
   const button=(act,text)=>btn('projects/'+act+'/'+i+'/'+s.revision,text,'major');
   let body='<div class="pierBand"><b>'+place+'</b><span>木料 '+s.wood+' 块　钱包 '+cash+' 枚</span></div>'+
    '<p class="paper">'+desc+'</p>'+(msg?'<p class="buildMsg">'+esc(msg)+'</p>':'');
-  if(j.done)body+='<p class="buildMsg">'+localDate(j.done)+' 竣工 · '+(j.prize===today()?'今天已体验，明天再来吧。':'今天还可以来一次。')+'</p><div class="row">'+
-   (here(i)?(j.prize===today()?'':button('prize',reward)):button('look','前往现场'))+'</div>';
+  const unavailable=j.done&&benefit(j,today());
+  if(j.done)body+='<p class="buildMsg">'+localDate(j.done)+' 竣工 · '+(unavailable||'今天还可以来一次。')+'</p><div class="row">'+
+   (here(i)?(unavailable?'':button('prize',reward)):button('look','前往现场'))+'</div>';
   else body+='<article class="buildCard">'+bar('木板',j.wood,w)+bar('贝壳币',j.cash,c)+
    '<small>去海边捡漂流木，或到灯塔、海滩、邮局、旅舍当班回收旧木板。交出木板后，路过的街坊也会添一点预算。捐出后不退回。</small></article>'+
    '<div class="row">'+(s.wood<29&&j.wood<w?button('salvage','拾木板 ＋2'):'')+
@@ -201,5 +215,5 @@
    for(const k of [-1,1])lantern(x+25*k,y-12,'#dc6841')
   }
  }
- registerPier('projects',{init,tick,action,arrive,draw,after,help,finished,plans})
+ registerPier('projects',{init,tick,interrupt,action,arrive,draw,after,help,finished,plans})
 })();

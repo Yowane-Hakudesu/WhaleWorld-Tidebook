@@ -70,7 +70,8 @@ function admit(v){
  Object.assign(v,{settled:clock(),bed:innGuests().length,job:-1,visits:0,path:[],talking:null,line:'钥匙我会好好收着。谢谢你！',rescued:!!v.critical,vitality:100,fright:0,dazed:0,unsettled:0,savings:0,shifts:0});
  for(const k of ['until','water','critical','naturalUntil','cause','beach','former','farewell','drop'])delete v[k];
  a.push(v);const note=travelName(v.id)+(v.rescued?'得到了救治，':'')+'住进星灯旅舍。';
- keep('me',note);recordDay(note,'movein');homeEvent(v,note,'arrival');return true
+ keep('me',note);recordDay(note,'movein',{place:'inn',actors:[visitorId(v)],text:travelName(v.id)+'住进星灯旅舍。'});
+ homeEvent(v,note,'arrival');return true
 }
 // Count completed local shifts without replaying each offline day.
 function workDay(t){const d=new Date(t);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
@@ -108,7 +109,7 @@ function assignJob(v,j,shift,seat){
   const state=dailyRoutes.get(v.id);if(state){state.rest=0;state.retry=t0}
   Object.assign(v,{job:j,shift,seat,paidDay:Math.max(v.paidDay??-Infinity,workDay(t0)-(new Date(t0).getHours()<14+shift*6?1:0))});
  const line=travelName(id)+'在'+maps[openings[j][0]].name+'上'+shiftNames[shift]+'。';
- recordDay(line,'movein');homeEvent(v,line,'job')
+ recordDay(line,'movein',{place:openings[j][0],actors:[visitorId(v)]});homeEvent(v,line,'job')
 
 }
 function jobBoard(v){

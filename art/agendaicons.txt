@@ -1,0 +1,8 @@
+Whale World · agendaicons.png
+Built-in imagegen. Transparent PNG.
+
+Use case: illustration. Perfect square transparent game icon atlas for our original Whale World Tidebook coastal life simulation. Exactly 2 rows by 2 columns. A carefully inked illustrated maritime desk stationery collection, tiny volumes and handsome designer silhouettes, whimsical but polished classic Japanese painted game icons in rich deep Prussian blue ink, honey gold brass, turquoise enamel, coral lacquer and ivory paper, strong light from upper left. Narrow clean dark contours. Warm softly highlighted cel shading. Charming details but immediately readable at 64 pixels. No square UI boxes behind them. Large centered standalone symbols, fit within 76 percent of each square grid cell, equally scaled, generous air around, never touching. No background tint, no shadows outside the objects, no grid lines, no text or letters or numbers, no other objects, true alpha transparency. The icons in EXACT reading order, left to right and top to bottom:
+1 upper left: an antique small round ivory brass pocket watch with marks instead of numbers and a rolled coral sealed appointment letter.
+2 upper right: a lightly unrolled map of an island with a red dotted path and a little pennant on it, shell compass.
+3 lower left: an arched wooden window with pulled back sea green curtains and brilliant gold sunrise over three blue waves beyond.
+4 lower right: a handsome navy leather travel journal with a gold whale tail buckle and orange pencil on top.

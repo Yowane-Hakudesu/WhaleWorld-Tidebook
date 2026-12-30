@@ -1,0 +1,58 @@
+#sheet .agenda,#sheet .agendaAsk{--ag-ink:#194968;--ag-blue:#347987;--ag-edge:#d4af74;color:var(--ag-ink);margin:9px 0 5px;font-size:14px;line-height:1.56;overflow-wrap:anywhere}
+#sheet .agenda :where(nav,footer,.agendaTracks,.agendaWhen,.agendaChoose){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0}
+#sheet .agenda nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 12px}
+#sheet .agenda footer{margin:17px 0 7px}
+#sheet :is(.agenda,.agendaAsk) button{font-size:14px;line-height:1.42;min-height:42px;min-width:0;margin:0;padding:9px 10px;text-align:center;white-space:normal}
+#sheet .agenda nav button{padding:8px 3px}
+#sheet .agendaRow{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#sheet .agendaRow button{flex:1 1 auto}
+#sheet .agenda .agendaRow+.agendaRow{margin-top:8px}
+#sheet .agenda b,#sheet .agendaLink b{font-size:15px;font-weight:700;line-height:1.45;display:block}
+#sheet .agenda h3{font-size:16px;color:#71482b;margin:17px 0 7px}
+#sheet .agenda small,#sheet .agendaLink small{display:block;color:#4a6667;font-size:13px;line-height:1.56;font-weight:400;margin:3px 0 0}
+#sheet .agenda :is(canvas,.pierIcon){display:block;position:static;inset:auto;flex:none;pointer-events:none;touch-action:pan-y}
+#sheet .agenda canvas[data-actor]{width:50px;height:50px;border-radius:50%;background:#489caa;border:2px solid #fce3a4;outline:1px solid #886d51}
+#sheet .agendaStamp{display:inline-block;flex:none;width:65px;height:65px;vertical-align:middle;background:url(agendaicons.png) 0 0/200% 200% no-repeat}
+#sheet .agendaLink,#sheet .agendaCard,#sheet .agenda .agendaTrack,#sheet .agendaAsk{padding:12px 13px;border:1px solid #d5ae70;border-radius:14px;color:#6b4325;background:linear-gradient(152deg,#fffef0,#ffe5bc);box-shadow:0 2px #b9824a54,inset 0 1px #fff;margin:11px 0}
+#sheet .agendaLink,#sheet .agendaCard header,#sheet .agenda .agendaTrack{display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
+#sheet .agendaLink .agendaStamp{width:43px;height:43px}
+#sheet .agendaLink{padding:10px;width:100%;min-height:64px}
+#sheet .agendaLink i{font-size:22px;font-style:normal;margin-left:auto}
+#sheet .agenda .agendaTrack{margin:0;padding:11px 8px;gap:8px}
+#sheet .agenda .agendaNight{color:#ffe2a2;border-color:#163d5b;background:linear-gradient(130deg,#153e60,#206577);box-shadow:inset 0 1px #ffffff63,0 3px #c39455}
+#sheet .agendaNight small{color:#effced}
+#sheet .agenda .agendaHelp,#sheet .agenda .agendaNotice{border-radius:4px 9px 9px 4px;margin:11px 0;padding:9px 12px;font-size:14px;line-height:1.64;color:#314e60;background:#e1f2ea;border-left:3px solid #4a9aa2}
+#sheet .agenda .agendaNotice{background:#ffebcc;border-color:#d49758;color:#804426}
+#sheet .agendaField{display:block;color:#3a5c6b;font-size:13px;font-weight:700;line-height:1.6;margin:10px 0 2px;min-width:0;text-align:left}
+#sheet .agendaWhen{grid-template-columns:1.45fr 1fr}
+#sheet .agendaWhen .agendaField{margin:0}
+#sheet .agenda .agendaField :is(select,input){appearance:auto;position:static;display:block;min-width:0;max-width:100%;width:100%;height:45px;margin:4px 0 0;padding:5px 9px;font-family:inherit;font-size:15px;color:var(--ag-ink);line-height:1.42;border:1px solid #93babe;border-radius:10px;background:#fffffa;box-shadow:0 2px #bad8d7}
+#sheet .agenda .agendaField :is(select,input):focus{outline:2px solid #217788}
+#sheet .agendaField b{color:#75553c}
+#sheet .agendaPhases{list-style:none;margin:14px 0;padding:0}
+#sheet .agendaPhases li{position:relative;padding:7px 5px 7px 45px;margin:0;min-height:64px;border-left:2px dashed #b5aa8a;margin-left:16px;color:#6c553c}
+#sheet .agendaPhases li:last-child{border-color:transparent}
+#sheet .agendaPhases li>span{display:grid;place-items:center;position:absolute;top:5px;left:-17px;width:32px;height:32px;border:1px solid #caa975;border-radius:50%;font-size:15px;color:#6a452b;background:#fff4d9;box-shadow:0 2px #b79b7375;font-weight:bold}
+#sheet .agendaPhases .agChecked>span,#sheet .agendaScale .agDot{background:#2e7a7e;border-color:#1e656c;color:#edfff8}
+#sheet .agendaPhases .agCurrent>span{background:#ffdf93;border-color:#bc873a}
+#sheet .agendaPhases .agCurrent b{color:#135c71}
+#sheet .agendaStat{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#sheet .agendaStat strong{font-size:13px;color:#1d6e73}
+#sheet .agendaScale{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px;margin:9px 0}
+#sheet .agendaScale i{display:block;height:12px;border-radius:2px;background:#dbcfb4}
+#sheet .agendaAsk{margin:7px 0;padding:8px 10px;font-size:13px}
+#sheet .agendaAsk .agendaRow{margin-top:6px}
+#sheet .agendaAsk button{font-size:13px;padding:7px}
+@media(max-width:380px){
+ #sheet .agenda button{padding:9px 7px;font-size:13px}
+ #sheet .agendaCard{padding:10px}
+ #sheet .agenda b{font-size:14px}
+ #sheet .agenda small{font-size:12px}
+ #sheet .agendaStamp{width:56px;height:56px}
+ #sheet .agenda .agendaTrack{gap:6px;padding:10px 6px}
+ #sheet .agenda .agendaTrack .pierIcon{width:32px;height:32px}
+ #sheet .agenda .agendaField input[type=date],#sheet .agenda .agendaField input[type=time]{font-size:14px;padding:5px}
+ #sheet .agendaPhases li{padding-left:31px}
+}
+body:not(.pc) #sheet .agenda button.picked{border:1px solid #125060;border-radius:11px;font-weight:700;box-shadow:0 2px #245469,inset 0 2px #9be6e65c}
+#sheet .agenda :is(button,select,input):focus-visible{outline:2px solid #b46b27;outline-offset:2px}

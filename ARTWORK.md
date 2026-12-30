@@ -1,10 +1,10 @@
-# 原画与提示词 · 屏幕边的小鲸鱼
+# 原画与提示词 · 那些没有忘记的事
 
-透明桌面小屋和贝壳玻璃瓶由内置生图工具绘制。溟月按四套衣服补齐捧书、翻页、打哈欠、吃蛋糕 16 个动作，生活册共 208 格。小屋场景通过窗户绘制实时天气，在桌面和主游戏中复用同一条活动鲸尾。
+新绘日程图标和纪念物插画。六身衣服各有停步、迈步、经过和换步的动作，手、握柄、伞面和腰后鲸尾分层。雨衣与打伞动作互斥。验收包括两片尾鳍、辫子、转身、极端摆角和小尺寸地图。
 
 以下为随本版源码存档的内置生图提示词，包含先前版本。原图保存在 game 或 pc 目录，点击文件名阅读相应的绘制要求和参考图名。角色署名见 [素材说明](ASSETS.md)。
 
-
+- [agendaicons.png](art/agendaicons.txt)
 - [bagturn.png](art/bagturn.txt)
 - [bagwalk.png](art/bagwalk.txt)
 - [cabincut.png](art/cabincut.txt)
@@ -25,7 +25,11 @@
 - [purchases.png](art/purchases.txt)
 - [quaywork.png](art/quaywork.txt)
 - [raincanopy.png](art/raincanopy.txt)
+- [rainother.png](art/rainother.txt)
+- [rainpass.png](art/rainpass.txt)
+- [rainstill.png](art/rainstill.txt)
 - [rainwalk.png](art/rainwalk.txt)
+- [relics.png](art/relics.txt)
 - [roadsteps.png](art/roadsteps.txt)
 - [seagifts.png](art/seagifts.txt)
 - [seaglass.png](art/seaglass.txt)

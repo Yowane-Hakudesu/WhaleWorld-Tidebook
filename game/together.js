@@ -83,7 +83,7 @@ function trustPanel(k){
  const p=r.promise,control=p?'<p>约好一起'+sharedMoments[p][0]+'</p><div class="row">'+btn(...choices[p],'major')+btn('trust/cancel','换一个')+'</div>':
  Object.keys(choices).map(id=>r.done.includes(id)?'<span>✓ '+sharedMoments[id][0]+'</span>':btn('trust/'+id,sharedMoments[id][0])).join('');
  openPanel('信任与小约定','<div class="tideBanner"><canvas data-actor="me"></canvas><div><b id="trustTotal"></b><div class="trustBar"><i id="trustFill"></i></div><span id="trustTip"></span></div></div>'+
- '<small>前台相伴到 35 前每 20 秒 +4，之后每 30 秒 +2 到 60。离开游戏会保留进度。</small><h3>小约定 · 额外 +4</h3><div class="row pact">'+control+'</div><small>同一种每天一次。随时换约，不限时，不扣分。</small>'+
+ (pierMods.agenda?.link?.()||'')+'<small>前台相伴到 35 前每 20 秒 +4，之后每 30 秒 +2 到 60。离开游戏会保留进度。</small><h3>小约定 · 额外 +4</h3><div class="row pact">'+control+'</div><small>同一种每天一次。随时换约，不限时，不扣分。</small>'+
  '<h3>最近的变化</h3><div id="trustLog"></div><small id="trustWait"></small><div class="row">'+btn('care','照顾溟月')+btn('song','一起听潮','major')+'</div>','trust');
  paintTrust()
 }

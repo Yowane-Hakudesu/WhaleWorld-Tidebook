@@ -9,7 +9,7 @@ function rhythm(t=clock()){
  const eve=d.getHours()<12?atMinute(day,-1440):day;
  const k=Math.floor(eve/86400000),n=Math.floor(day/86400000);
  return {night:atMinute(eve,1335+Math.floor(seed(k,7)*62)-(S.energy<30?45:0)),
-  morning:atMinute(eve,1440+400+Math.floor(seed(k,3)*70)),
+  morning:atMinute(eve,1440+400+Math.floor(seed(k,3)*70)-(pierMods.agenda?.early?.(eve)||0)),
   noon:atMinute(day,750+Math.floor(seed(n,9)*80)),nap:seed(n,12)<.55}
 }
 function sleepDue(t=clock(),planning=auto){
@@ -43,6 +43,7 @@ function startSleep(plan){
 }
 function finishSleep(natural){
  const s=S.slumber;if(!s)return;
+ if(natural&&resting?.scheduled)pierMods.agenda?.woke?.(s);
  delete S.slumber;
  S.wakeGrace=clock()+(natural?5:30)*60000;
  if(natural){

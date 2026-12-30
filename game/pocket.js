@@ -72,13 +72,14 @@ function pocketAction(k,id){
  }
  openPanel(name,'<div class="inspection">'+itemImage(id)+'<h3>持有 '+n+(wares[id]?'　·　卖价 '+sellPrice(id)+' 枚':'')+'</h3><p>'+esc(desc)+'</p>'+
  (activeGood(id)?'<small>剩余 '+leftTime(S.buffs[id])+'</small>':'')+(likes?'<small>适合赠给 '+likes.split(' ').map(k=>people[k][0]).join('、')+'</small>':'')+
- '</div><div class="row">'+(n?btn(S.held===id?'pocket/away':'pocket/hold/'+id,S.held===id?'收起':'拿在手上'):'')+use+btn('bag','回背包')+(map===shop&&wares[id]?btn('fair/'+(type||'sell'),'回商店'):'')+'</div>','inspect')
+ '</div><div class="row">'+(n?btn(S.held===id?'pocket/away':'pocket/hold/'+id,S.held===id?'收起':'拿在手上'):'')+use+btn('bag','回背包')+(map===shop&&wares[id]?btn('fair/'+(type||'sell'),'回商店'):'')+'</div>'+(pierMods.souvenirs?.bagLink?.(id)||''),'inspect')
 }
 function bag(){
  const items=itemKeys.filter(k=>quantity(k)>0);
  const held=items.includes(S.held)?S.held:'';
  const cards=items.map(id=>btn('pocket/view/'+id,itemImage(id)+'<span>'+catalog[id][0]+'</span><b>×'+quantity(id)+'</b>','packItem'+(id===held?' equipped':''))).join('');
  openPanel('随身背包','<div class="packTop"><b>'+cash+' 枚贝壳币</b>'+(held?btn('pocket/away','收起'+catalog[held][0]):'<small>点物品查看用途</small>')+'</div>'+
+ (pierMods.souvenirs?.bagLink?.()||'')+
  '<div class="pockets">'+cards+'</div>'+(cards?'':'<p class="paper">去海滩捡一枚贝壳吧。</p>')+
  '<div class="row">'+goBtn('shop','海风杂货铺')+goBtn('stall','集市工具')+btn('atlasSea','潮汐图鉴')+btn('care','照顾')+btn('notes','小本子')+'</div>','pack')
 }

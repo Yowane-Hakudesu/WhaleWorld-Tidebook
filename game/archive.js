@@ -4,46 +4,86 @@ const ledgerSession=Date.now().toString(36)+'-'+crypto.getRandomValues(new Uint3
 function entry(kind,actor,body,stamp=clock(),star=0){
  return {uid:ledgerSession+'-'+(++archiveSerial),kind,actor,body,stamp,star,hidden:0}
 }
-// The eight recent replies in a guest card are a cache of the archive.
-// Under snapshot pressure only, reference identical archived rows by their IDs.
-// Keep two replies inline even if the archive can't be read at the next launch.
+// Only reference immutable archive rows that match this actor's entire cache.
+// Keep the last two replies inline, including when SQLite is unavailable.
 const verifiedGuestChats=new WeakMap();
+function chatPrefix(actor,live,lines){
+ if(!Array.isArray(live)||!Array.isArray(lines)||lines.length<3)return;
+ const text=JSON.stringify(lines),cached=verifiedGuestChats.get(live);
+ if(cached?.actor===actor&&cached.text===text)return cached.ids;
+ const rows=records({kind:'chat',actor,limit:lines.length}).reverse();
+ if(rows.length!==lines.length||rows.some((r,i)=>typeof r?.uid!=='string'||!r.uid||r.kind!=='chat'||r.actor!==actor||r.body!==JSON.stringify(lines[i])))return;
+ const ids=rows.slice(0,-2).map(r=>r.uid);
+ verifiedGuestChats.set(live,{actor,text,ids});return ids
+}
 function guestSnapshot(raw){
  if(!S.chronicle||!S.isle?.locals?.length)return raw;
- const copy=JSON.parse(raw);
+ const copy=JSON.parse(raw),data=copy.S;
  let size=raw.length;
- const bySize=copy.S.isle.locals.map(v=>[v,JSON.stringify(v.dialog||[]).length]).sort((a,b)=>b[1]-a[1]);
+ const bySize=data.isle.locals.map(v=>[v,JSON.stringify(v.dialog||[]).length]).sort((a,b)=>b[1]-a[1]);
  for(const [v,bytes] of bySize){
   if(size<535000||bytes<800)break;
-  if(v.olderChatIds||v.dialog.length<3)continue;
-  const refs=lodger(v.id)?.dialog;
-  if(!refs)continue;
-  const text=JSON.stringify(v.dialog),cached=verifiedGuestChats.get(refs);
-  let ids=cached?.text===text?cached.ids:null;
-  if(!ids){
-   const rows=records({kind:'chat',actor:visitorId(v),limit:v.dialog.length}).reverse();
-   if(rows.length!==v.dialog.length||rows.some((r,i)=>!r.uid||r.body!==JSON.stringify(v.dialog[i])))continue;
-   ids=rows.slice(0,-2).map(r=>r.uid);
-   verifiedGuestChats.set(refs,{text,ids})
-  }
+  if(v.olderChatIds||v.dialog?.length>8)continue;
+  const ids=chatPrefix(visitorId(v),lodger(v.id)?.dialog,v.dialog);
+  if(!ids)continue;
   v.olderChatIds=ids;v.dialog=v.dialog.slice(-2);
   size-=bytes-JSON.stringify(v.dialog).length-JSON.stringify(ids).length-18
  }
- return size<raw.length?JSON.stringify(copy):raw
+ const compact=size<raw.length?JSON.stringify(copy):raw;
+ if(compact.length<=600000)return compact;
+ // callTraveler also put the same reply in the speech bubble.
+ for(const v of data.isle.locals){
+  if(typeof v.line==='string'&&v.line.length>20&&v.line===v.dialog?.at?.(-1)?.[1]){
+   delete v.line;v.inlineReply=true
+  }
+ }
+ const lean=JSON.stringify(copy);
+ if(lean.length<=600000)return lean;
+ size=lean.length;
+ for(const id of Object.keys(people)){
+  if(size<535000)break;
+  const lines=data.history?.[id];
+  if(data.historyIds?.[id]||!Array.isArray(lines)||lines.length>15)continue;
+  const ids=chatPrefix(id,S.history[id],lines);
+  if(!ids)continue;
+  const recent=lines.slice(-2),gain=JSON.stringify(lines).length-JSON.stringify(recent).length-JSON.stringify(ids).length-32;
+  if(gain<=0)continue;
+  (data.historyIds??={})[id]=ids;data.history[id]=recent;size-=gain
+ }
+ return size<lean.length?JSON.stringify(copy):lean
+}
+function olderReplies(actor,ids){
+ try{
+  const rows=records({kind:'chat',actor,limit:100});
+  const byId=new Map(rows.filter(r=>r.kind==='chat'&&r.actor===actor).map(r=>[r.uid,r.body]));
+  const earlier=ids.map(id=>JSON.parse(byId.get(id)));
+  if(earlier.every(line=>Array.isArray(line)&&line.length===2&&line.every(s=>typeof s==='string')))return earlier
+ }catch{}
+ // Preserve the links for another load, even if a new message arrives.
+ show('部分旧对话暂时读不到，先显示最近几句。',5000)
 }
 function restoreGuestChats(v){
- if(!Array.isArray(v.olderChatIds))return;
- try{
-  const rows=records({kind:'chat',actor:visitorId(v),limit:100});
-  const byId=new Map(rows.map(r=>[r.uid,r.body]));
-  const earlier=v.olderChatIds.map(id=>JSON.parse(byId.get(id)));
-  if(earlier.some(line=>!Array.isArray(line)||line.length!==2))return;
-  v.dialog=earlier.concat(v.dialog||[]).slice(-8);
-  delete v.olderChatIds
- }catch{
-  // Preserve the links for a later attempt if storage is unavailable.
-  show('部分旧对话暂时读不到，先显示最近几句。',5000)
+ if(v.inlineReply===true){
+  const answer=v.dialog?.at?.(-1)?.[1];
+  if(v.line==null&&typeof answer==='string')v.line=answer;
+  delete v.inlineReply
  }
+ // historyIds can only exist in a snapshot with lodgers. Process once per wake.
+ if(v===S.isle?.locals?.[0]&&S.historyIds){
+  for(const id of Object.keys(people)){
+   const ids=S.historyIds[id],lines=S.history?.[id];
+   if(!Array.isArray(ids)||!Array.isArray(lines))continue;
+   const earlier=olderReplies(id,ids);
+   if(!earlier)continue;
+   S.history[id]=earlier.concat(lines).slice(-15);delete S.historyIds[id]
+  }
+  if(!Object.keys(S.historyIds).length)delete S.historyIds
+ }
+ if(!Array.isArray(v.olderChatIds))return;
+ const earlier=olderReplies(visitorId(v),v.olderChatIds);
+ if(!earlier)return;
+ v.dialog=earlier.concat(v.dialog||[]).slice(-8);
+ delete v.olderChatIds
 }
 function storeEntries(rows){
  if(!rows.length)return true;
@@ -55,27 +95,28 @@ function storeEntries(rows){
    const seen=new Set(all.map(r=>r.uid));
    localStorage.chronicle=JSON.stringify(all.concat(rows.filter(r=>!seen.has(r.uid))))
   }
-  return true
+  pierMods.memories?.written?.(rows);return true
  }catch{show('记录写入失败，请检查本机剩余空间。',6500);return false}
 }
-function records(spec){
+function records(spec,strict=false){
  try{
   if(native?.chronicleRead){
    const data=JSON.parse(native.chronicleRead(JSON.stringify(spec)));
-   if(!data)throw Error();
+   if(!Array.isArray(data))throw Error('Unreadable archive');
    return data
   }
   const rows=JSON.parse(localStorage.chronicle||'[]').reverse().filter(r=>
-   (!spec.uid||spec.uid===r.uid)&&(!spec.timeline||(r.kind!=='travelerDiary'&&r.kind!=='postcard'))&&(!spec.kind||r.kind===spec.kind)&&(!spec.actor||r.actor===spec.actor)&&(!spec.star||r.star)&&
+   (!spec.uid||spec.uid===r.uid)&&(!(spec.timeline||spec.byDate)||r.kind!=='amend')&&(!spec.timeline||(r.kind!=='travelerDiary'&&r.kind!=='postcard'))&&(!spec.kind||r.kind===spec.kind)&&(!spec.actor||r.actor===spec.actor)&&(!spec.star||r.star)&&
    (!spec.active||!r.hidden)&&(!spec.query||r.body.toLowerCase().includes(spec.query.toLowerCase()))&&
    (!spec.since||r.stamp>=spec.since&&r.stamp<spec.until));
+  if(spec.byDate)rows.sort((a,b)=>b.stamp-a.stamp);
   if(spec.keys){
    const score=r=>r.star*3+4*spec.keys.filter(k=>r.body.toLowerCase().includes(k)).length;
    rows.sort((a,b)=>score(b)-score(a))
   }
   const start=spec.offset||0;
   return rows.slice(start,start+(spec.limit||13))
- }catch{show('历史记录暂时无法读取。');return []}
+ }catch(error){if(strict)throw error;show('历史记录暂时无法读取。');return []}
 }
 function markRecord(r,star,hidden=false){
  try{
@@ -86,7 +127,8 @@ function markRecord(r,star,hidden=false){
    Object.assign(all.find(x=>x.uid===r.uid),{star,hidden:+hidden});
    localStorage.chronicle=JSON.stringify(all)
   }
- }catch{show('标记未保存，请检查设备空间。')}
+  pierMods.memories?.invalidate?.({...r,hidden});return true
+ }catch{show('标记未保存，请检查设备空间。');return false}
 }
 function priority(q){
  if(/^(?:你|还)?(?:记不记得|记得吗|还记得)/.test(q))return 0;
@@ -129,11 +171,11 @@ function lookupKeys(q){
 }
 function longContext(actor,q){
  const keys=lookupKeys(q);
- const hits=records({kind:'chat',actor,active:true,keys,limit:10});
- const marked=records({kind:'chat',actor,active:true,star:true,limit:4});
+ const hits=pierMods.memories.rows({kind:'chat',actor,active:true,keys,limit:10},actor);
+ const marked=pierMods.memories.rows({kind:'chat',actor,active:true,star:true,limit:4},actor);
  const out=[],seen=new Set();
  for(const row of [...marked.slice(0,2),...hits,...marked]){
-  const [ask,answer]=JSON.parse(row.body);
+  const [ask,answer]=pierMods.memories.talk(row);
   if(!ask&&!row.star||seen.has(ask||answer)||!row.star&&!keys.some(k=>row.body.toLowerCase().includes(k)))continue;
   seen.add(ask||answer);
   out.push((row.star?'★ ':'')+short(ask,row.star?420:130)+(row.star&&ask?'':' → '+short(answer,90)));
@@ -144,7 +186,7 @@ function longContext(actor,q){
 function lifeContext(actor,q){
  const keys=lookupKeys(q);
  if(!keys.length)return [];
- const pick=kind=>records({kind,actor,active:true,keys,limit:5})
+ const pick=kind=>pierMods.memories.rows({kind,actor,active:true,keys,limit:5},actor)
   .filter(r=>!r.body.startsWith('你说过「')&&keys.some(k=>r.body.toLowerCase().includes(k)));
  const facts=pick('memory');
  if(actor==='me')facts.push(...pick('event'));
@@ -153,8 +195,8 @@ function lifeContext(actor,q){
 function pastAnswer(id,q){
  if(!/记得|上次说|我叫什|我的.{0,12}(是什么|几月|多少)|还记不记/.test(q))return '';
  const keys=lookupKeys(q);
- const rows=records({kind:'chat',actor:id,active:true,keys,limit:32});
- const candidates=rows.map(x=>JSON.parse(x.body)[0]).filter(a=>a&&!/[?？]|记得|什么/.test(a));
+ const rows=pierMods.memories.rows({kind:'chat',actor:id,active:true,keys,limit:32},id);
+ const candidates=rows.map(x=>pierMods.memories.talk(x)[0]).filter(a=>a&&!/[?？]|记得|什么/.test(a));
  const r=candidates.find(a=>keys.some(k=>a.toLowerCase().includes(k)))||
   (/说过什么|让你记|记住了什么/.test(q)?candidates[0]:'');
  return r?'你那时说「'+r+'」。':''
@@ -162,21 +204,21 @@ function pastAnswer(id,q){
 function ledgerTitle(id){return people[id]?.[0]||(id.startsWith('wander')?travelName(+id.slice(6)):'街坊')}
 const sections={chat:'聊天',memory:'记忆',event:'足迹',diary:'日记',note:'小本子',town:'街谈'};
 function ledger(kind='chat',actor='',page=0,query='',star=false){
- const rows=records({kind,actor,offset:page*12,query,star});
+ const rows=pierMods.memories.rows({kind,actor,offset:page*12,query,star});
  ledgerView={kind,actor,page,query,star,rows};
  const tabs=Object.entries(sections).map(([key,label])=>btn('archive/'+key,label,key===kind?'major':'option')).join('');
  const items=rows.slice(0,12).map((r,i)=>{
   const name=ledgerTitle(r.actor);
   let body=esc(r.body);
   if(kind==='chat'){
-   const [q,a]=JSON.parse(r.body);
-   body=(q?'<p>你　'+esc(q)+'</p>':'')+'<p>'+esc(name)+'　'+esc(a)+'</p>'
+   const [q,a]=pierMods.memories.talk(r);
+   body=(q?'<p>你　'+esc(q)+'</p>':'')+(a?'<p>'+esc(name)+'　'+esc(a)+'</p>':r.corrected?'<small>当时的回复随原话保存。</small>':'')
   }
   return '<article class="dayCard"><small>'+(r.stamp?localDate(r.stamp)+'　'+when(r.stamp):'旧存档 · 时间未知')+(kind==='memory'?' · '+name:'')+'</small>'+body+
-    (kind==='chat'?'<div class="row">'+btn('shelf/star/'+i,r.star?'★ 已标记':'☆ 记住')+'</div>':'')+'</article>'
+    '<div class="row">'+(kind==='chat'?btn('shelf/star/'+i,r.star?'★ 已标记':'☆ 记住'):'')+btn('memories/ledger/'+i,r.corrected?'已核对 · 看原话':'查看与核对')+'</div>'+'</article>'
  }).join('');
  const back=actor?(actor.startsWith('wander')?btn('travel/bio/'+actor.slice(6),'回到生平'):btn('chat/'+actor,'回到聊天')):'';
- openPanel((actor?ledgerTitle(actor)+' · ':'')+'时光档案','<div class="row">'+tabs+'</div><form id="ledgerSearch"><input maxlength="80" placeholder="查找原话或小事" value="'+esc(query)+'"><button>搜索</button></form><div class="row">'+back+
+ openPanel((actor?ledgerTitle(actor)+' · ':'')+'时光档案','<div class="row">'+tabs+btn('memories','按日回顾')+'</div><form id="ledgerSearch"><input maxlength="80" placeholder="查找原话或小事" value="'+esc(query)+'"><button>搜索</button></form><div class="row">'+back+
  (kind==='chat'?btn('shelf/only',star?'全部对话':'★ 重点'):'')+(page?btn('shelf/prev','上一页'):'')+(rows.length>12?btn('shelf/next','下一页'):'')+'</div>'+ (items||'<p class="paper">这一页还没有记录。</p>'),'ledger');
  $('ledgerSearch').onsubmit=e=>{e.preventDefault();ledger(kind,actor,0,e.target.elements[0].value.trim(),star)}
 }

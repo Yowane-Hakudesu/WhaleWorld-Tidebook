@@ -118,7 +118,7 @@ function pressExtra(p){
 function dayTimeline(value=''){
  const [raw,index]=value.split('_'),date=/^\d{4}-\d{2}-\d{2}$/.test(raw)?raw:localDate(clock());
  const page=Math.max(0,Math.floor(+index||0)),a=new Date(date+'T00:00:00'),shift=n=>new Date(a.getFullYear(),a.getMonth(),a.getDate()+n).getTime();
- const list=records({timeline:true,since:+a,until:shift(1),offset:page*12,limit:13,active:true});
+ const list=pierMods.memories.rows({timeline:true,byDate:true,since:+a,until:shift(1),offset:page*12,limit:13,active:true});
  const rows=list.slice(0,12).map(r=>{
   let line=esc(r.body);
   if(r.kind==='bay'){
@@ -135,7 +135,7 @@ function dayTimeline(value=''){
   return '<article class="postMoment"><small>'+when(r.stamp)+'　'+(sections[r.kind]||'印记')+(r.kind==='memory'?' · '+esc(ledgerTitle(r.actor)):'')+'</small>'+line+'</article>'
  }).join('');
  openPanel('我的时光轴',mailNav('day')+'<div class="postCaption">'+btn('letters/day/'+localDate(shift(-1)),'前一天')+'<b>'+date+'</b>'+(shift(1)<=clock()?btn('letters/day/'+localDate(shift(1)),'后一天'):btn('letters/day','今天'))+'</div>'+
- '<form id="postDate"><input type="date" aria-label="跳到日期" required max="'+localDate(clock())+'" value="'+date+'"><button>翻到这天</button></form><small>个人档案 · 从新到旧。对话原文默认收起。</small>'+
+ '<form id="postDate"><input type="date" aria-label="跳到日期" required max="'+localDate(clock())+'" value="'+date+'"><button>翻到这天</button></form><small>个人档案 · 从新到旧。对话原文默认收起。</small>'+btn('memories/date/'+date,'展开当天 · 原话与核对')+
  (rows||'<p class="paper">这天还没有留下记录。</p>')+
  '<div class="row">'+(page?btn('letters/day/'+date+'_'+(page-1),'较新'):'')+(list.length>12?btn('letters/day/'+date+'_'+(page+1),'更早'):'')+btn('archive/event','搜索档案')+'</div>','timeline152');
  $('postDate').onsubmit=e=>{e.preventDefault();dayTimeline(e.target.elements[0].value)}

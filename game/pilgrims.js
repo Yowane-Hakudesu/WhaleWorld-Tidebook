@@ -133,7 +133,7 @@ function meetPilgrim(v,o,t){
  save()
 }
 function wander(v,t){
- const near=streetResidents().filter(o=>!o.topple&&!o.walk&&!voicesOnMap.has(o.id)&&!(o.greetUntil>now)&&!(v.met[o.id]>t-180000)&&!S.travel.list.some(w=>w!==v&&w.talking===o.id&&w.wait>t))
+ const near=streetResidents().filter(o=>!o.topple&&!o.walk&&!pierBusy(o.id)&&!voicesOnMap.has(o.id)&&!(o.greetUntil>now)&&!(v.met[o.id]>t-180000)&&!S.travel.list.some(w=>w!==v&&w.talking===o.id&&w.wait>t))
  .sort((a,b)=>Math.hypot(v.x-a.cx,v.y-a.fy)-Math.hypot(v.x-b.cx,v.y-b.fy))[0];
  const dist=near?Math.hypot(near.cx-v.x,near.fy-v.y):Infinity;
  if(dist<2.9)return meetPilgrim(v,near,t);
@@ -255,14 +255,15 @@ function drawTraveler(o,x,y){
   surfFrame(ctx,v.look*3+surf,x,y+bob,surf===1?29:36,surf===1&&v.water.route[v.water.route.length-1]?.[0]>v.x);
   return
  }
- const bob=pose<3&&v.path.length?Math.abs(Math.sin(now/152))*1.8:0;
+ const gesture=extraRoadPose(v);
+ const gait=gesture===4&&rainMoving(v,v.path.length&&!v.critical&&!(v.happy>t));
+ const bob=gesture===4?rainBob(gait):pose<3&&v.path.length?Math.abs(Math.sin(now/152))*1.8:0;
  const dizzy=age>=-2850&&age<0||age<0&&t<v.dazed;
  const shove=v.pushed&&t-v.pushed<550?Math.sin(Math.PI*(t-v.pushed)/550)*v.dir*5:0;
  ctx.save();ctx.translate(x+shove,y-bob);
  oval(0,0,pose===5?15:10,1.8,'#20425b42');
  if(dizzy)ctx.translate(Math.sin(now/29)*.8,Math.cos(now/24)*.55);
- const gesture=extraRoadPose(v);
- if(gesture>=0&&streetSprite(ctx,v.look,gesture,0,0,gesture===4?rainHeight:39,v.walkFace==='right',v.id)){if(gesture===4)o.height=rainClearance;ctx.restore();return}
+ if(gesture>=0&&streetSprite(ctx,v.look,gesture,0,0,gesture===4?rainHeight:39,v.walkFace==='right',v.id,gesture===4?rainStride(gait):undefined)){if(gesture===4)o.height=rainClearance;ctx.restore();return}
  const reaction=roadFrame(v);
  if(reaction<0||v.path?.length||!momentFrame(ctx,v.look*4+reaction,0,0,reaction===1?34:39))pilgrimSprite(ctx,6*v.look+pose,0,0,o.height-3,pose===1&&v.walkFace==='right');
  ctx.restore()
@@ -273,7 +274,7 @@ function travelIcons(){
   cx.clearRect(0,0,c.width,c.height);
   // Leave room for the moving fluke on the right of this 140 px portrait.
   if(v?.settled&&guestFace(v,cx,59,130,114))return;
-  if(v&&!v.settled){const gesture=extraRoadPose(v,true);if(gesture>=0&&streetSprite(cx,v.look,gesture,64,130,114,false,v.id))return}
+  if(v&&!v.settled){const gesture=extraRoadPose(v,true);if(gesture>=0&&streetSprite(cx,v.look,gesture,64,130,114,false,v.id,'rainstill'))return}
   if(v&&surfPose(v)>=0&&surfArt.naturalWidth)return surfFrame(c.getContext('2d'),v.look*3+surfPose(v),62,125,78);
   if(v&&roadFrame(v)>=0&&momentFrame(c.getContext('2d'),v.look*4+roadFrame(v),59,130,114))return;
   if(v)pilgrimSprite(c.getContext('2d'),6*v.look+(v.happy>clock()&&clock()<v.until-3000?3:0),59,130,114)

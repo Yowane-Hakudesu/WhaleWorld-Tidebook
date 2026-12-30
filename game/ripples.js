@@ -112,9 +112,10 @@ function accept(id){
  // moves that particular present into the ordinary, usable inventory.
  gift.taken=clock();
  if(item==='shell')shells++;else changeStock(item,1);
+ const kept=pierMods.souvenirs?.incoming?.(item,'wish',null,gift.source);
  const line='溟月把「'+goals[id]+'」留下的'+title+'送给了你。';
  credit('accept-'+id,gift.place,'亲手交给你',line,gift.source);
- tellMoment(line,'smile','share');save();refreshHud();giftPage(title+' 已收到，放进了随身物品。')
+ tellMoment(line,'smile','share');save();refreshHud();giftPage(title+(kept?' 已收到，单独收进了纪念匣。':' 已收到，放进了随身物品。'))
 }
 function choose(id){
  if(!known(goals,id)||D().active===id||trip||watching||!awake())return;

@@ -157,6 +157,7 @@ function finish(p,line,where,actors,source=''){
  p.phase=5;p.closed=clock();
  p.source=source||p.origin||p.uid||'';
  p.receipt=proof(p,'留言办妥 · '+title(p),line,where,actors,p.source,true);
+ if(['hire','lost','invite','thanks'].includes(p.kind))pierMods.souvenirs?.remember?.(p.receipt);
  const s=box();s.active=0;intent=0;recall=null;
  if(s.day!==localDate(p.closed))refill();
  if(['lost','invite'].includes(p.kind)&&!s.resolved.includes(p.kind+p.i))s.resolved.push(p.kind+p.i);
@@ -295,7 +296,7 @@ function handoff(p,share){
  if(finish(p,line,where,['hero',visitorId(v)])){
   playPose(share?'work':'wave',1900);
   const thought=share?'把面包掰开时，她把果酱多的那半边塞给了我。':'听见她把工牌挂上去的声音，我也跟着松了一口气。';
-  S.thought=thought;recordDay(line+thought,'movein');save();detail(p,'交班完成。'+thought)
+  S.thought=thought;recordDay(line+thought,'help');save();detail(p,'交班完成。'+thought)
  }
 }
 function bake(p){
@@ -353,7 +354,8 @@ function investigate(p){
   const row=S.letters.replies[p.i];
   if(row?.last>=p.accepted&&row.count>p.baseCount){
    const [a,b]=errands[p.i];
-   finish(p,'溟月已经当面完成「'+title(p)+'」，回信收进了街角来信。',b,['hero',a,b]);
+   const where=typeof row.where==='string'&&maps[row.where]?.host===b?row.where:'town';
+   finish(p,'溟月已经当面完成「'+title(p)+'」，回信收进了街角来信。',where,['hero',a,b]);
    save();return '回信已到，沿用原来的跑腿报酬。'
   }
  }
@@ -438,7 +440,7 @@ function deliver(p){
  if(p.kind!=='lost'||!p.picked||!closeTo(id))return feedback('等她停稳，在她身边亲手归还。');
  const object=lost[p.i][2];
  const line='溟月在'+doorName(base(p))+'找回'+object+'，已经亲手还给'+resident(id)+'。';
- if(!finish(p,line,base(p),['hero',id]))return;
+ if(!finish(p,line,map.id,['hero',id]))return;
  p.returned=clock();bond(id,2);mood(2);
  recordDay(line,'help');speak(id,'就是它！我找了好久，谢谢你。',4600);playPose('wave');
  save();detail(p,'她收到了失物，失物袋已经空了。')

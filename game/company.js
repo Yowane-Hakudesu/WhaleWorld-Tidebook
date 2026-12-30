@@ -113,10 +113,11 @@ function nearBy(){
  quietStop()
 }
 function companyTick(){
+ if(pierMods.agenda?.holding?.())return;
  if(outing?.ask){askDirections();return}
  if((now>=checkRoutineAt||S.energy<16&&now>=stopAt)&&planSleep())return;
  
- if(humming||listenToSky()||dayAuto()||autoFurnish())return;
+ if(humming||listenToSky()||dayAuto()||pierMods.agenda?.tryDue?.()||autoFurnish())return;
  if(!meeting&&!thinking&&!waitingResult&&!outing&&!rushGoal&&now>=stopAt)chooseTempo();
  if(worldTick())return;
  const h=daydream;

@@ -247,6 +247,7 @@ function acceptGift(v){
  const q=v.outing,thanks=q.kind==='thanks',name=travelName(v.id);
  const [place,,k]=thanks?['海盐烘焙坊',0,'cake']:passagePlaces[q.place],item=wares[k]?.[0]||'月牙贝壳';
  if(k==='shell')shells++;else changeStock(k,1);
+ pierMods.souvenirs?.incoming?.(k,'guest',v);
  if(thanks)v.thanked=clock();else v.reunions=(v.reunions||0)+1;
  const line=thanks?name+'把自己花 '+q.paid+' 枚买的海莓蛋糕交给了溟月。':name+'从'+place+'回来，送给溟月一份'+item+'。';
  guestMilestone(v,line,thanks?'那时候，是溟月为我留了一张床。今天终于能用自己的工钱买一份海莓蛋糕，亲手送给她。':'在'+place+'挑的'+item+'已经交到溟月手里了。跟她说出「我回来了」，这趟旅程才算结束。');
@@ -262,7 +263,7 @@ function arriveHome(v){
  const old=homeTitle(v);v.home=house;v.homeUntil=clock()+120000;v.savings-=homeFee;renumberBeds();
  const name=homeTitle(v);
  guestMilestone(v,'从'+old+'搬进了'+name+'，交了 '+homeFee+' 枚安家费。','第一次打开'+name+'的门。'+lanternHomes[house-1][5]+'从前的小物件都带来了，今晚想给自己留一盏灯。');
- v.greetingUntil=clock()+4800;recordDay(travelName(v.id)+'搬进了'+name+'。','movein');
+ v.greetingUntil=clock()+4800;recordDay(travelName(v.id)+'搬进了'+name+'。','movein',{mirror:!!pierMods.leases?.finished,actors:[visitorId(v)],place:guestHome(v)});
  finishOuting(v,travelName(v.id)+'住进了'+name+'。可以去新家坐坐了。')
 }
 function completeErrand(v,s,t,dt){

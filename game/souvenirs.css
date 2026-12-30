@@ -1,0 +1,58 @@
+#phone #sheet .svBook{min-width:0;color:#1b4861;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#phone #sheet .svBook small{display:block;line-height:1.55;margin:3px 0 0;font-weight:500;color:#49686c;font-size:12px}
+#phone #sheet .svBook h3{font-size:15px;line-height:1.5;color:#174760;margin:14px 0 7px}
+#phone #sheet .svBook p{font-size:14px;line-height:1.72;margin:9px 0}
+#phone #sheet .svBook button{font:inherit;font-weight:700;min-width:0;line-height:1.45;touch-action:manipulation}
+#phone #sheet .svBook :is(.major,.option),#phone #sheet .svActions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;line-height:1.45;padding:8px 11px;margin:0;font-size:13px;text-align:center;white-space:normal}
+#phone #sheet .svActions{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0 13px}
+#phone #sheet .svActions button{flex:1 1 auto}
+#phone #sheet .svBook nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0 14px}
+#phone #sheet .svBook nav button{padding:6px 3px}
+#phone #sheet .svBand{display:flex;align-items:center;gap:9px;background:linear-gradient(115deg,#194668,#226e79);color:#ffdda3;padding:12px 13px;margin:10px 0 14px;border-radius:13px;box-shadow:0 2px #13364a,inset 0 0 0 2px #a4ffff1b}
+#phone #sheet .svBand b{font-size:16px;line-height:1.4}
+#phone #sheet .svBand small{font-size:13px;color:#e3fffb}
+#phone #sheet .svBand .pierIcon{width:44px;height:44px}
+#phone #sheet .svImage{position:relative;display:block;flex:none;width:49px;height:49px}
+#phone #sheet .svImage .goodsPic{position:static;display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;width:100%;height:100%;image-rendering:auto;object-fit:contain;cursor:inherit;pointer-events:none}
+#phone #sheet :is(.svFeature,.svEmpty,.svList){display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:64px;margin:9px 0;padding:10px;border:1px solid #d1ad76;border-radius:12px;box-shadow:0 2px #ac70343b,inset 0 2px #fff9;color:#69422f;background:linear-gradient(145deg,#fffdf0,#fde9c4)}
+#phone #sheet :is(.svFeature,.svEmpty){padding:14px;margin:12px 0;gap:14px}
+#phone #sheet :is(.svFeature,.svEmpty) b{font-size:16px}
+#phone #sheet :is(.svFeature,.svEmpty) .svImage{width:78px;height:78px}
+#phone #sheet .svList>span:not(.svImage,.pierIcon){min-width:0;flex:1}
+#phone #sheet :is(.svFeature,.svEmpty,.svList) small{color:#785138}
+#phone #sheet .svList em,#phone #sheet .svTile em{display:inline-block;font-size:12px;font-style:normal;color:#805138;background:#f7dfa9;padding:4px 7px;border-radius:8px;flex:none;line-height:1.4}
+#phone #sheet .svBook .svTrace{background:linear-gradient(145deg,#fffef4,#dff1ec);border-color:#90b8b4;box-shadow:0 2px #638f8d44,inset 0 2px #fffc;color:#194d61}
+#phone #sheet .svTrace small{color:#446868}
+#phone #sheet .svTrace em{color:#235868;background:#c4e6df}
+#phone #sheet .svProof{margin:12px 0;border:1px solid #d9b87f;border-radius:12px;background:#fffaea;box-shadow:0 3px #8d552b26;color:#5e4335;padding:9px 12px}
+#phone #sheet .svProof header{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;border-bottom:1px dashed #d8b57f;color:#875034;margin-bottom:9px;padding:2px 0 8px}
+#phone #sheet .svProof time{font-size:12px;color:#735641;font-variant-numeric:tabular-nums}
+#phone #sheet .svProof small{color:#735641}
+#phone #sheet .svProof details{font-size:13px;border-top:1px dashed #dcc49e;padding-top:7px}
+#phone #sheet .svProof summary{cursor:pointer;color:#775132;font-weight:700}
+#phone #sheet .svGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:11px;margin:12px 0;border-radius:14px;background:#bb8656;box-shadow:inset 0 0 0 2px #8d603d,inset 0 0 0 5px #f9d292,0 3px #6f482f}
+#phone #sheet .svTile{padding:10px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:152px;border-radius:10px;border:1px solid #82532e;color:#1b5264;background:radial-gradient(ellipse at 50% 4%,#ffffed,#d7ece1);box-shadow:inset 0 3px #6e604227}
+#phone #sheet .svTile .svImage{width:62px;height:62px}
+#phone #sheet .svTile small{margin:0;color:#3e6564}
+#phone #sheet .svTile em{padding:2px 7px}
+#phone #sheet .svTile:hover,#phone #sheet .svList:hover{filter:brightness(1.04);border-color:#397888}
+#phone #sheet .svBook p.svMessage{padding:9px 11px;border-radius:5px 10px 10px 5px;border-left:3px solid #398c8e;color:#245a62;font-size:13px;line-height:1.65;background:#e2f4ed}
+#phone #souvenirHint:not([hidden]){position:absolute;display:flex;align-items:center;justify-content:flex-start;gap:9px;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom));width:min(89%,352px);min-height:66px;padding:9px 12px;border:2px solid #b8945f;border-radius:15px;background:linear-gradient(130deg,#fffbed,#e5f5ec);color:#22556c;box-shadow:0 3px #61402744;text-align:left}
+#phone #souvenirHint b{font-size:14px}
+#phone #souvenirHint small{color:#486a6b;margin-top:3px;font-size:12px}
+#phone #souvenirHint i{margin-left:auto;font:700 23px sans-serif;color:#a56235}
+@media(max-width:355px){
+ #phone #sheet .svList{padding:8px;gap:7px}
+ #phone #sheet .svList em{font-size:11px;padding:4px 5px}
+ #phone #sheet .svImage{width:40px;height:40px}
+ #phone #sheet .svTile .svImage{width:52px;height:52px}
+ #phone #sheet .svTile{min-height:143px}
+ #phone #sheet .svBand{padding:10px;gap:8px}
+ #phone #sheet .svBand .pierIcon{width:37px;height:37px}
+ #phone #sheet .svActions button{padding:7px 8px;font-size:12px}
+ #phone #sheet :is(.svFeature,.svEmpty) .svImage{width:65px;height:65px}
+}
+#phone #sheet .svBook .svSpare{background:linear-gradient(152deg,#c4915e,#b98350);border:1px dashed #ffe2a9;box-shadow:inset 0 2px 7px #68411e55;color:#fffdef;gap:7px}
+#phone #sheet .svSpare small{color:#fff8dd}
+#phone #sheet .svBook .svSpare .pierIcon{width:47px;height:47px;opacity:.94;filter:drop-shadow(0 1px #fff5)}
+#phone #sheet .svSpare b,#phone #sheet .svSpare small{text-shadow:0 1px 2px #613814}

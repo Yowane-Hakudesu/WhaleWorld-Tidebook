@@ -89,7 +89,7 @@
    (f.kind==='market'?btn('shops','看实时货架'):f.kind==='weather'?btn('sky','天气手账'):'')+'</div>','gazette')
  }
  function calendar(){
-  const list=records({kind:'bay',actor:'town',limit:100,active:true}).map(bayDecode).filter(x=>x?.scope==='public');
+  const list=records({kind:'bay',actor:'town',limit:100,active:true}).filter(r=>pierMods.memories?.knows?.('owner',r)!==false).map(bayDecode).filter(publicClipping);
   const dates=[...new Set(list.map(r=>month(r.stamp)))].slice(0,10);
   openPanel('翻阅往期','<form class="pressPicker" id="issueDay"><input required type="date" aria-label="日报日期" value="'+date+'" max="'+month(clock())+'"><button class="major">找这一天</button></form>'+
    '<h3>最近的观测日</h3><div class="spots">'+dates.map(t=>btn('gazette/date/'+t,t)).join('')+'</div>'+nav(),'gazette');

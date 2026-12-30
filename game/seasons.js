@@ -16,20 +16,39 @@ function islandEdition(){
  const p=S.isle.papers,key=localDate(clock());
  if(p[0]?.date!==key){
   const i=p.findIndex(x=>x.date===key);
-  p.unshift(i===-1?{date:key,items:[],weather:skyNow(),event:events[eventNow()]}:p.splice(i,1)[0]);p.length=Math.min(7,p.length)
+  p.unshift(i===-1?{date:key,items:[],weather:skies[naturalSky()][0],event:events[eventNow()]}:p.splice(i,1)[0]);p.length=Math.min(7,p.length)
  }
  return p[0]
 }
-function reportIsland(kind,text){
+// Legacy unsigned editions once copied the journal verbatim. Keep the archive
+// intact and exclude only the specific private templates from public readers.
+function pressPersonal(kind,text){
+ if(typeof text!=='string')return true;
+ if(kind==='date')return text==='这次没去，改天再见。'||/^错过了和.+的约定，下次早点出发吧。$/.test(text)||
+  /^赶在暴雨前收好旧码头的缆绳和木箱，挣了 \d+ 枚贝壳币。$/.test(text);
+ if(kind==='movein')return text.endsWith('得到了救治，住进星灯旅舍。')||
+  text.includes('和溟月在星灯旅舍商量过，去')&&text.includes('完成了试工，确认留用后已到岗。');
+ return kind==='music'&&/^寄给.+一段小曲，回信里多了三个音。$/.test(text)
+}
+function publicClipping(e){
+ return e?.scope==='public'&&!e.hidden&&!pressPersonal(e.kind,e.body)
+}
+function reportIsland(kind,text,press){
+ if(press===false)return;
  const items=islandEdition().items;
- if(!columns[kind]||items[0]?.text===text)return;
- if(['song','music','wild','movein','date'].includes(kind))bayEvent({kind,place:map.id,title:columns[kind],body:short(text,100),scope:'public'});
+ if(!columns[kind]||items[0]?.text===text&&!press?.key)return;
+ // The lodging system already filed one signed fact for this move. Mirror it in the weekly list only.
+ if(!press?.mirror&&['song','music','wild','movein','date'].includes(kind))bayEvent({
+  kind,place:press?.place||map.id,actors:press?.actors||['hero'],key:press?.key,
+  title:columns[kind],body:short(text,100),scope:'public'
+ });
  items.unshift({kind,text:short(text,100),at:clock()});items.length=Math.min(items.length,12)
 }
-function observeDay(kind,note){
+function observeDay(kind,note,press){
  if(!S.isle)return;
+ pierMods.agenda?.observe?.(kind);
  // No chat transcripts, personal memories or dreams in the public paper.
- if(['date','music','song','movein','wild'].includes(kind))reportIsland(kind,note);
+ if(['date','music','song','movein','wild'].includes(kind))reportIsland(kind,press?.text||note,press);
  const k=habitMap[kind],r=S.isle;
  if(!k||r.after[k]>clock())return;
  r.after[k]=clock()+45000;
@@ -43,7 +62,8 @@ function leadWay(){
 }
 function temperament(){return ways[leadWay()]?.[0]||'还在尝试不同的生活'}
 function personalTempo(h,set){
- const k=leadWay();if(!k||h.personalUntil>now)return false;
+ if(h.personalUntil>now)return false;
+ const k=pierMods.agenda?.tempo?.()||leadWay();if(!k)return false;
  h.personalUntil=now+145000;
  if(k==='roam'&&map===town){set('curious','想看看别处有没有新的小动物。',42,65);return true}
  if(k==='nest'||k==='music'){set('quiet',k==='music'?'想哼一段熟悉的小曲。':'想在熟悉的地方待会儿。',36,54);return true}
@@ -67,11 +87,34 @@ function showGrowth(){
  const a=S.isle;
  openPanel('成长足迹','<div class="tideBanner"><canvas data-actor="me"></canvas><div><b>'+temperament()+'</b><span>经历会慢慢改变自己逛时的偏好。疲劳、吃饭和约定仍优先。</span></div></div>'+
  Object.entries(ways).map(([k,[name,line]])=>'<div class="trait"><b>'+name+'　'+a.traits[k]+'</b><div class="trustBar"><i style="width:'+a.traits[k]+'%"></i></div><small>'+line+'</small></div>').join('')+
- '<h3>最近留下的印象</h3>'+ (a.steps.map(s=>'<p class="paper"><b>'+ways[s.k][0]+' · '+when(s.at)+'</b><br>'+esc(s.note)+'</p>').join('')||'去观察一只小动物，或给邻居送点心。')+backIsle(),'traits')
+ (pierMods.agenda?.growthLink?.()||'')+'<h3>最近留下的印象</h3>'+  (a.steps.map(s=>'<p class="paper"><b>'+ways[s.k][0]+' · '+when(s.at)+'</b><br>'+esc(s.note)+'</p>').join('')||'去观察一只小动物，或给邻居送点心。')+backIsle(),'traits')
+}
+function visibleIslandNews(page){
+ const list=(Array.isArray(page?.items)?page.items:[]).slice(0,12).filter(e=>
+  e&&!e.hidden&&Number.isFinite(e.at)&&columns[e.kind]&&!pressPersonal(e.kind,e.text));
+ if(!list.length)return [];
+ // Old mirrors have no UID. Match the same kind, exact body and publication
+ // time. No correction text is ever substituted into either edition.
+ const times=list.map(e=>e.at),since=Math.min(...times)-2000,until=Math.max(...times)+2001;
+ const buckets=new Map(),limit=64;
+ try{
+  return list.filter(e=>{
+   const kind=e.kind==='errand'?'town':'bay';
+   if(!buckets.has(kind))buckets.set(kind,records({kind,since,until,limit},true));
+   let rows=buckets.get(kind);
+   if(rows.length>=limit)rows=records({kind,since:e.at-2000,until:e.at+2001,limit},true);
+   return rows.length<limit&&!rows.some(r=>{
+    if(Math.abs(r.stamp-e.at)>2000||!r.hidden&&pierMods.memories?.knows?.('owner',r)!==false)return false;
+    if(kind==='town')return r.body===e.text;
+    const f=bayDecode(r);
+    return f?.body===e.text&&(f.kind===e.kind||e.kind==='movein'&&f.kind==='lodging')
+   })
+  })
+ }catch{return []}
 }
 function readPress(page=0){
  islandEdition();const list=S.isle.papers,p=list[page]||list[0];
- const items=p.items;
+ const items=visibleIslandNews(p);
  openPanel('鲸湾小报',btn('gazette','看鲸湾日报和原始记录','major')+'<section class="news"><div>潮 汐 手 账　 /　'+p.date+'</div><h2>鲸 湾 小 报</h2><div>开刊天气 · '+p.weather+'　｜　'+p.event.split(' · ')[0]+'</div>'+
  pressExtra(p)+(items.length?items.map(e=>'<article><b>'+columns[e.kind]+'　'+when(e.at)+'</b><p>'+esc(e.text)+'</p></article>').join(''):'<p>今日还没有来稿。去探访新邻居、观察动物或与街坊合奏，回来就能看到动态。</p>')+
  '</section>'+btn('letters/day/'+p.date,'在我的时光轴回看这一天')+'<div class="row">'+list.map((s,i)=>btn('isle/press/'+i,i?s.date.slice(5):'今天',s===p?'major':'option')).join('')+'</div><small>保留最近七个有记录的日子。私人对话和梦境不会刊登。</small>'+backIsle(),'press')

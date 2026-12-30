@@ -1,4 +1,4 @@
-# Windows x64 · Whale World 1.6.1 正式版 · 1.6.1.1
+# Windows x64 · Whale World 1.6.2 正式版 · 1.6.2.1
 
 在 Windows 10 或 11 上安装 Node.js 24。在本目录执行以下命令。首次构建需要联网，正式包使用 Electron 45.8.2。
 
@@ -10,7 +10,7 @@ node build.mjs
 
 也可以将 `WHALE_ELECTRON_DIST` 指向校验过的 Windows x64 Electron 解压目录，其中应有 electron.exe 和 version。构建脚本会拒绝复用已有输出。请先把上次的目录另存，再重新构建。
 
-启动 `build/WhaleWorld-1.6.1-Windows/WhaleWorld.exe`，分发时保留整个文件夹，包括运行库、资源和许可。免安装版未做 Windows 代码签名。预编译包的校验值见对应 GitHub Release 的 SHA256SUMS。
+启动 `build/WhaleWorld-1.6.2-Windows/WhaleWorld.exe`，分发时保留整个文件夹，包括运行库、资源和许可。免安装版未做 Windows 代码签名。预编译包的校验值见对应 GitHub Release 的 SHA256SUMS。
 
 在主窗口按 F8 打开「桌边陪伴」。桌宠和小屋共用溟月的衣装与状态，拖动可以跨屏，双击回到游戏。F9 保留原来的置顶小窗。桌宠、天气窗和漂流瓶都默认关闭。桌边显示独立于后台陪伴开关。没有开启后台陪伴时，最小化会暂停小镇，已开始的专注倒计时仍按实际时间计算。锁屏时伴随窗自动隐藏。专注结束提示可关，暂停桌边显示也会暂停专注倒计时。
 

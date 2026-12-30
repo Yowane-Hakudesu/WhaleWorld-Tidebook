@@ -18,12 +18,12 @@ function crossroads(){
  seen.push(m.at);s.recalled=m.at;nextRecall=now+13500;
  const box=$('echoNote');box.hidden=false;box.dataset.end=String(now+6800);
  box.querySelector('b').textContent=m.site.label+' · '+people[m.id][0];
- box.querySelector('span').textContent=m.note;
+ box.querySelector('span').textContent=pierMods.memories.cleanNote(m.id,m);
  drawBust(box.querySelector('canvas'),m.id);save()
 }
 function echoArchive(){
  const entries=S.memories.filter(m=>m.site&&S.echo?.seen?.includes(m.at));
- openPanel('故地回忆',entries.map(m=>'<article class="dayCard"><b>'+esc(m.site.label)+' · '+people[m.id][0]+'</b><p>'+esc(m.note)+'</p></article>').join('')||'<p class="paper">经过曾与居民坐过、聊过或一起玩耍的地方，就有机会想起那一天。</p>','archive')
+ openPanel('故地回忆',entries.map(m=>'<article class="dayCard"><b>'+esc(m.site.label)+' · '+people[m.id][0]+'</b><p>'+esc(pierMods.memories.cleanNote(m.id,m))+'</p></article>').join('')||'<p class="paper">经过曾与居民坐过、聊过或一起玩耍的地方，就有机会想起那一天。</p>','archive')
 }
 function inviteFriend(){
  const t=clock();
@@ -50,10 +50,11 @@ function shiftInvite(){
  S.thought='和'+people[a.id][0]+'约好 '+when(a.due)+' 再见。';
  show(S.thought,4000);save()
 }
-function closeInvite(reason){
+function closeInvite(reason,met=false){
  const a=S.appointment;if(!a)return;
  S.appointment=null;S.nextInvite=clock()+600000;
- S.thought=reason;recordDay(reason,'date');logs.unshift(reason);logs.length=Math.min(60,logs.length);save()
+ S.thought=reason;if(met)return;
+ recordDay(reason,'date',false);logs.unshift(reason);logs.length=Math.min(60,logs.length);save()
 }
 function skyJob(){
  const k=skyNow();
@@ -63,14 +64,14 @@ function skyJob(){
  return null
 }
 function islandPanel(){
- const a=S.appointment,job=skyJob(),done=S.weatherDone===islandSlot(),late=a&&clock()>a.due;
+ const a=S.appointment,job=skyJob(),done=S.weatherDone>=islandSlot(),late=a&&clock()>a.due;
  let rows='<div class="fairInfo"><b>'+skyNow()+' · '+when(clock())+'</b><span>'+when(skyTrial>=0?skyUntil:(islandSlot()+1)*600000)+' 天气变化</span></div>'+btn('sky','天气手账 · 体验九种天气','major');
  if(a)rows+='<article class="dayCard"><div class="dayFrom"><canvas data-actor="'+a.id+'"></canvas><div><b>'+people[a.id][0]+'约你'+(a.tide?'看潮':'吃点心')+'</b><small>'+(a.move?'已改期 · ':'')+when(a.due)+' 见面'+(late?' · 正在等你':'')+'</small></div></div><p>'+inviteWords(a)+'</p><div class="row">'+btn('days/invite','现在赴约','major')+(a.move?'':btn('days/later','改期'))+btn('days/skip','这次不去')+'</div></article>';
  else rows+='<p class="paper">'+esc(S.lastOuting||'今天还没收到邀约。居民会主动捎来口信。')+'</p>';
  if(job)rows+='<article class="dayCard"><b>'+job.name+'</b><p>'+job.line+'</p>'+(done?'这次已经完成':btn('days/weather',job.kind==='fog'&&S.fogAt===islandSlot()?'继续找汐':'出发','major'))+'</article>';
  else rows+='<p class="paper">细雨时能一起听雨，雾里可以找路，大风时记得去码头帮忙。</p>';
  rows+='<small>每 10 分钟天气变化。赴约可以晚到 2 分钟。开启「自己逛」时溟月会考虑自己的状态。</small>';
- openPanel('小镇日历',rows,'days')
+ openPanel('小镇日历',(pierMods.agenda?.link?.()||'')+rows,'days')
 }
 function startDay(kind,automatic=false){
  if(healthState()||S.danger||S.swim||stunned()||lift||flight)return care();
@@ -80,7 +81,7 @@ function startDay(kind,automatic=false){
   if(!a||clock()>a.due+120000)return islandPanel();
   id=a.id;delete a.wait
  }else{
-  if(!job||S.weatherDone===slot)return islandPanel();
+  if(!job||S.weatherDone>=slot)return islandPanel();
   kind=job.kind;
   if(kind==='rain'){
    const p=map===town?hero:places[map.id];
@@ -93,7 +94,7 @@ function startDay(kind,automatic=false){
  else abandonPlan();
  go(id,true);
  if(!walking)return;
- dayRoute={kind,id,slot};action=kind==='invite'?'去赴约':job.name
+ dayRoute={kind,id,slot,trial:skyTrial>=0};action=kind==='invite'?'去赴约':job.name
 }
 function dayAuto(){
  const a=S.appointment;
@@ -106,14 +107,19 @@ function dayAuto(){
 }
 function dayArrival(o){
  if(!dayRoute||dayRoute.id!==o.id||todo.length)return false;
- const {kind,id,slot}=dayRoute;dayRoute=null;
- if(kind!=='invite'&&slot!==islandSlot()){show('天气已经变了，点时钟看看新活动。');return true}
+ const {kind,id,slot,trial}=dayRoute;dayRoute=null;
+ if(kind!=='invite'&&(slot!==islandSlot()||skyJob()?.kind!==kind||trial!==(skyTrial>=0)||S.weatherDone>=slot)){
+  show('天气或安排变了，点时钟看看新活动。');return true
+ }
  if(kind==='fog'&&id==='fountain'){
   S.fogAt=slot;speak('me','听到钟声了，往北找汐！');
-  go('shio',true);dayRoute={kind,slot,id:'shio'};return true
+  go('shio',true);if(walking)dayRoute={kind,slot,id:'shio',trial};return true
  }
  const a=S.appointment;
  if(kind==='invite'&&(!a||a.id!==id||clock()>a.due+120000)){show('错过了约定，等下次吧。');return true}
+ if(kind!=='storm'&&(!localFriend(id)||places[id]?.topple)){
+  show('她已经不在这里了，点时钟可以再出发。');return true
+ }
  const late=kind==='invite'&&clock()>a.due;
  const name=o.label;
  let note;
@@ -130,8 +136,13 @@ function dayArrival(o){
  }
  dayScene={kind,id,tide:kind==='invite'&&a.tide,at:now,until:now+(kind==='storm'?4000:12500)};
  stopAt=dayScene.until;daydream.nextLine=now+22000;
- if(kind==='invite'){S.lastOuting=note;closeInvite(note)}else S.weatherDone=slot;
- trustEvent('outing',3);recordDay(note,'date');keep(kind==='storm'?'me':id,note);log(note);return true
+ if(kind==='invite'){S.lastOuting=note;closeInvite(note,true)}else S.weatherDone=slot;
+ const press=map===town&&(kind==='invite'||!trial)?{
+  key:kind==='invite'?'outing-'+a.at+'-'+id:'weather-'+slot,
+  actors:kind==='storm'?['hero']:['hero',id],place:kind==='storm'?'dock':map.id,
+  text:kind==='storm'?'溟月赶在暴雨前收好了旧码头的缆绳和木箱。':note
+ }:false;
+ trustEvent('outing',3);keep(kind==='storm'?'me':id,note);log(note,'date',press);return true
 }
 function islandTick(){
  const box=$('echoNote');
@@ -143,10 +154,10 @@ function islandTick(){
  const t=clock(),a=S.appointment;
  if(a&&!S.echo&&t>a.due+120000){S.lastOuting='错过了和'+people[a.id][0]+'的约定，下次早点出发吧。';closeInvite(S.lastOuting)}
  const clockBtn=$('dayClock');
- clockBtn.classList.toggle('letter',!!S.appointment&&!condition);
+ clockBtn.classList.toggle('letter',(!!S.appointment||!!pierMods.agenda?.due?.())&&!condition);
  if(S.echo){crossroads();return}
  if(!S.nextInvite)S.nextInvite=t+90000;
- if(!condition&&!S.swim&&!S.danger&&!a&&!dayScene&&!walking&&!dash&&!resting&&!rescue&&!lift&&!flight&&!stunned()&&!guest&&!solace&&!meeting&&!visit&&!thinking&&!outing&&!fear()&&sheet.hidden&&t>=S.nextInvite&&S.mood>25&&new Date(t).getHours()>=7&&new Date(t).getHours()<22)inviteFriend()
+ if(!condition&&!S.swim&&!S.danger&&!a&&!dayScene&&!walking&&!dash&&!resting&&!rescue&&!lift&&!flight&&!stunned()&&!guest&&!solace&&!meeting&&!visit&&!thinking&&!outing&&!fear()&&sheet.hidden&&t>=S.nextInvite&&!pierMods.agenda?.holding?.()&&S.mood>25&&new Date(t).getHours()>=7&&new Date(t).getHours()<22)inviteFriend()
 }
 
 function drawDay(w,h,z){

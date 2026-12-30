@@ -22,14 +22,20 @@ function pierResident(o){
  for(const m of pierSteps)if(m.step(o))return true;
  return false
 }
-function pierStepTo(o,x,y,radius=1.65){
+// A meeting can cross the portrait, but never finish directly in front of
+// the player. Pick the same safe endpoint even if the player is still en route.
+function pierMeetingSpot(x,y,a,b,radius=2.12){
+ const distance=Math.hypot(x-a,y-b);
+ return Math.abs(x-a)>=.85&&distance>=1.25&&distance<=radius+.00001
+}
+function pierStepTo(o,x,y,radius=1.65,meeting=false){
  if(!o||o.indoors||o.commute||o.topple||!Number.isFinite(x+y+radius)||radius<0||radius>10)return 'blocked';
  if(o.walk)return 'walk';
- const near=(a,b)=>Math.hypot(x-a,y-b)<=radius+.00001;
+ const near=(a,b)=>meeting?pierMeetingSpot(x,y,a,b,radius):Math.hypot(x-a,y-b)<=radius+.00001;
  if(near(o.x,o.y)){pierLegs.delete(o);return 'here'}
  let leg=pierLegs.get(o);
- if(!leg||leg.x!==x||leg.y!==y||leg.radius!==radius){
-  leg={x,y,radius};pierLegs.set(o,leg)
+ if(!leg||leg.x!==x||leg.y!==y||leg.radius!==radius||leg.meeting!==meeting){
+  leg={x,y,radius,meeting};pierLegs.set(o,leg)
  }
  if(leg.wait>now)return 'blocked';
  const viable=(a,b)=>!strollBlocked(o,a,b)&&talkTile(o,a,b);
@@ -83,6 +89,7 @@ function bayFacts(q={}){
   const rows=records({kind:'bay',uid:q.uid,active:true,offset:i*80,limit:80,since:q.since,until:q.until,query:q.query});
   for(const row of rows){
    const e=bayDecode(row);
+   if(q.scope==='public'&&(!publicClipping(e)||pierMods.memories?.knows?.('owner',row)===false))continue;
    if(!e||q.uid&&e.uid!==q.uid||q.kind&&e.kind!==q.kind||q.scope&&e.scope!==q.scope||
      q.actor&&!e.actors.includes(q.actor)||q.place&&q.place!==e.place)continue;
    out.push(e);if(out.length>=limit)return out

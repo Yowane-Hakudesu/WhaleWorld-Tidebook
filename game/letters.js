@@ -175,7 +175,7 @@ function receiveLetter(o){
    recordDay(line,'errand');speak('me',line,3800)
   }else{
    const r=relation(a,d);const tip=10;
-   const note=b.replies[j.i]??={first:at,count:0};note.count++;note.last=at;
+   const note=b.replies[j.i]??={first:at,count:0};note.count++;note.last=at;note.where=map.id;
    b.job=null;b.delivered=(b.delivered||0)+1;if(b.posted.includes(j.i)&&!b.done.includes(j.i))b.done.push(j.i);
    pocketLine('帮忙 · '+title,tip);b.finished=(b.finished||0)+1;
    r.value=clamp(r.value+4,-50,100);r.count++;r.at=at;

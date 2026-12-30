@@ -62,15 +62,15 @@ function roadLocal(v,q){
  if(/碗|盆/.test(q))return v.look?'下雨时它能当帽子，晴天洗干净还能盛水。':'我把它敲得叮叮响，海鸟也会跟着唱。';
  return ['要听我哼一段船上的歌吗？','我在找一棵会在冬天开花的树。','这颗海玻璃，像不像一小块冻住的海？','听，浪花一声长，两声短。','有炉子就好了，我会烤红薯。','我想攒些木头，自己造条船。'][v.story]
 }
-function roadChat(id){
+function roadChat(id,localPair=null){
  const v=travelById(id);if(v?.journey)return voyagePage(v);if(!roadAlive(v)||v.water)return travelPanel(id);
  viewTravelId=id;
- const pend=roadPending.get(id),name=travelName(id),lines=v.dialog||[];
+ const pend=roadPending.get(id),name=travelName(id),lines=(v.dialog||[]).concat(localPair?[localPair]:[]);
  openPanel(name+(v.settled?' · 邻里闲聊':' · 路边聊聊'),'<div class="roadHead">'+travelIcon(v)+'<div><strong>'+roadFeeling(v)+'</strong><small>'+roadVoices[v.story]+'</small></div>'+btn('archive/chat/'+visitorId(v),'往期')+btn('travel/bio/'+id,'生平')+'</div>'+
  '<div id="roadLog">'+(lines.length?lines.map(([q,a])=>'<p class="fromYou">'+esc(q)+'</p><p>'+esc(a)+'</p>').join(''):'<p>'+esc(v.line||askLines[id%4])+'</p>')+
  (pend?'<p class="fromYou">'+esc(pend.q)+'</p><small>正在想怎么回答……</small>':'')+'</div>'+
  '<div class="row">'+['你从哪里来？',roadUpset(v)?'对不起，我会轻一点。':v.settled?'工作怎么样？':'你饿吗？','谁帮过你？',v.settled?'有什么作品？':'你的心愿是什么？'].map(q=>'<button class="option" data-road="'+q+'">'+q+'</button>').join('')+'</div>'+
- '<form id="roadForm"><input maxlength="240" aria-label="和旅人聊天" autocomplete="off" placeholder="想跟'+name+'说点什么？"><button '+(pend?'disabled':'')+'>发送</button></form><small>'+esc(v.source||(native?.hasAI()?'会使用已配置的在线服务':'本地对白'))+'</small>','roadChat');
+ '<form id="roadForm"><input maxlength="240" aria-label="和旅人聊天" autocomplete="off" placeholder="想跟'+name+'说点什么？"><button '+(pend?'disabled':'')+'>发送</button></form><small>'+esc(localPair?'本机核对 · 不写入在线聊天记录':v.source||(native?.hasAI()?'会使用已配置的在线服务':'本地对白'))+'</small>','roadChat');
  travelIcons();const box=$('roadLog');box.scrollTop=box.scrollHeight;
  $('roadForm').onsubmit=e=>{e.preventDefault();roadSay(v,e.target.elements[0].value)};
  sheet.querySelectorAll('[data-road]').forEach(el=>el.onclick=()=>roadSay(v,el.dataset.road))
@@ -79,11 +79,13 @@ function roadSay(v,line){
  const q=short(line,240).trim();if(!q||!roadAlive(v)||v.journey||v.water||roadPending.has(v.id))return;
  const tone=socialTone(q);if(tone<0){v.fright=Math.min(4,(roadUpset(v)?v.fright:0)+1);v.unsettled=clock()+47000;v.happy=v.calm=0}
  if(tone>=10)easeTraveler(v);
- const n=++serial,fact=tone>=0&&homeReply(v,q);roadPending.set(v.id,{n,q,fact});roadChat(v.id);
+ const lookup=tone>=0&&pierMods.memories.answer(visitorId(v),q);
+ if(lookup)return roadChat(v.id,[q,lookup]);
+ const n=++serial,fact=tone>=0&&(pierMods.souvenirs?.answer?.(visitorId(v),q)||homeReply(v,q));roadPending.set(v.id,{n,q,fact});roadChat(v.id);
  if(fact)return roadReceive(n,'','');
  if(native?.hasAI()){
   try{
-   native.ask('traveler',JSON.stringify({serial:n,姓名:travelName(v.id),经历:origins[v.story],安家:v.settled?tenantStory(v):undefined,旅途手账:homeContext(v),性格:roadVoices[v.story],装扮:(v.settled?lookTitle(activeLook(v)):v.look?'头顶银盆':'手捧碗')+'，有鲸尾',心情:roadFeeling(v),被粗暴拖动:v.rough||0,收到食物:v.fed,帮过我的人:v.helped.map(k=>people[k][0]),往事:longContext(visitorId(v),q),作息:v.settled?neighborLife(v):undefined,街坊:v.social||'',近期:(v.dialog||[]).slice(-6),玩家:q}));
+   native.ask('traveler',JSON.stringify({serial:n,姓名:travelName(v.id),经历:origins[v.story],安家:v.settled?tenantStory(v):undefined,旅途手账:homeContext(v),性格:roadVoices[v.story],装扮:(v.settled?lookTitle(activeLook(v)):v.look?'头顶银盆':'手捧碗')+'，有鲸尾',心情:roadFeeling(v),被粗暴拖动:v.rough||0,收到食物:v.fed,帮过我的人:v.helped.map(k=>people[k][0]),往事:longContext(visitorId(v),q),作息:v.settled?neighborLife(v):undefined,街坊:v.social||'',近期:pierMods.memories.transcript(visitorId(v),v.dialog||[]).slice(-6),玩家:q}));
    setTimeout(()=>roadReceive(n,'','等待超时'),55000);return
   }catch{}
  }

@@ -16,6 +16,8 @@ if(window.whalePC)(()=>{
   if(window.pcBackground===hidden)return;
   window.pcBackground=hidden;reset();
   if(hidden){
+   pierMods.projects?.interrupt?.();
+   pierMods.agenda?.suspend?.();
    cancelShutter();stopPersonal();
    if(snapshot.state)snapshot.state='';
    if(!prefs.notify){sleepGame();return}

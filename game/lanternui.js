@@ -93,11 +93,12 @@ function gestureName(look,n){
 }
 // The map may show an idle sprite while a sheet is being read. A labelled
 // wardrobe card must never pass that fallback off as the requested action.
-function poseLayers(look,pose){
- return pose===21?['rainwalk','raincanopy']:[guestLayer(look,pose)]
+function poseLayers(look,pose,gait){
+ if(pose!==21)return [guestLayer(look,pose)];
+ return gait==='play'?[...rainSheets,'raincanopy']:[gait==='still'?'rainstill':'rainwalk','raincanopy']
 }
-function retryPose(look,pose){
- for(const key of poseLayers(look,pose)){
+function retryPose(look,pose,gait){
+ for(const key of poseLayers(look,pose,gait)){
   const image=closetCache.get(key);
   if(image?.complete&&!image.naturalWidth)closetCache.delete(key)
  }
@@ -105,7 +106,8 @@ function retryPose(look,pose){
  if(mini.complete&&!mini.naturalWidth)mini.src='mini.png'
 }
 function paintGesture(el,look,pose,x,y,h,flip=false){
- const layers=poseLayers(look,pose).map(guestAtlas);
+ const gait=el.dataset.gait;
+ const layers=poseLayers(look,pose,gait).map(guestAtlas);
  layers.push(art('mini'));
  const state=layers.some(img=>img.complete&&!img.naturalWidth)?'error':
   layers.every(img=>img.complete&&img.naturalWidth)?'ready':'pending';
@@ -118,7 +120,11 @@ function paintGesture(el,look,pose,x,y,h,flip=false){
   if(retry)retry.hidden=state!=='error'
  }
  c.clearRect(0,0,el.width,el.height);
- if(state==='ready')return guestPose(c,look,pose,x,y,h,flip,3);
+ if(state==='ready'){
+  const key=gait?rainStride(gait==='play'):'rainwalk';
+  if(el.dataset.street)return streetSprite(c,look-4,4,x,y,h,flip,3,key);
+  return guestPose(c,look,pose,x,y,h,flip,3,key)
+ }
  c.save();
  c.font=(big?'20':'23')+'px sans-serif';c.textAlign='center';c.textBaseline='middle';
  c.fillStyle=state==='error'?'#974429':'#346676';
@@ -221,13 +227,15 @@ function lanternAction(k,t=''){
   const key=parts[1];S.isle[key]=!S.isle[key];nextNeighborChoice=now+6800;save();return lanternRules(id)
  }
  if(k==='street')return streetResidences(null,id);
- if(!v)return housingAction('folk');
+ if(k==='rainView')return streetRainPreview(id);
+ if(k==='rainGait')return setRainGait(id);
+ if(!v&&!((k==='retry'||k==='turn')&&$('gesturePreview')?.dataset.street))return housingAction('folk');
  if(k==='life')return lanternPage(v);
  if(k==='market')return marketPage(v);
  if(k==='move')return streetResidences(v);
  if(k==='pose')return previewGesture(v,i,j);
  if(k==='retry'&&$('gesturePreview')){
-  const el=$('gesturePreview');retryPose(+el.dataset.design,+el.dataset.slot);paintPreview(true);return
+  const el=$('gesturePreview');retryPose(+el.dataset.design,+el.dataset.slot,el.dataset.gait);paintPreview(true);return
  }
  if(k==='turn'&&$('gesturePreview')){const el=$('gesturePreview');el.dataset.flip=el.dataset.flip?'':'1';paintPreview(true);return}
  if(k==='closet')return guestCloset(v,i);
@@ -264,6 +272,24 @@ function lanternAction(k,t=''){
 
 // A larger, animated preview uses the exact same frames, direction and tail rig as the map.
 let closetPreviewAt=0;
+function rainTools(){
+ return '<div class="diaryTools" id="rainTools">'+['看原图','演示走路','站好'].map((n,i)=>'<button type="button" aria-pressed="'+(i===0)+'" class="'+(i?'option':'major')+'" data-ui="lantern/rainGait/'+i+'">'+n+'</button>').join('')+'</div>'
+}
+function streetRainPreview(i){
+ if(i!==0&&i!==1)return;
+ const label=(i?'顶盆':'抱碗')+'旅人';
+ retryPose(i+4,21);
+ openPanel('雨中细看','<div class="galleryStage"><span>'+label+'</span><canvas width="440" height="360" id="gesturePreview" data-street="1" data-design="'+(i+4)+'" data-slot="21" aria-label="'+label+'撑伞"></canvas><b>撑伞</b><button id="retryGesture" type="button" data-ui="lantern/retry/0" hidden>重新加载</button></div>'+
+  rainTools()+'<div class="diaryTools">'+btn('lantern/rainView/'+(1-i),'换一位')+btn('lantern/turn/0','转个身')+btn('lantern/streetArt','回动作册')+'</div>','pocketpose');
+ delete sheet.dataset.lodger;delete sheet.dataset.extra;paintPreview(true)
+}
+function setRainGait(i){
+ const el=$('gesturePreview'),buttons=$('rainTools')?.querySelectorAll('button');
+ if(!el||+el.dataset.slot!==21||!buttons?.[i])return;
+ el.dataset.gait=['','play','still'][i];
+ buttons.forEach((b,j)=>{b.classList.toggle('major',i===j);b.classList.toggle('option',i!==j);b.setAttribute('aria-pressed',String(i===j))});
+ retryPose(+el.dataset.design,21,el.dataset.gait);paintPreview(true)
+}
 function previewGesture(v,look,pose){
  const count=look<4?24:16;
  if(!Number.isInteger(look)||look<0||look>17||!Number.isInteger(pose)||pose<0||pose>=count)return guestCloset(v);
@@ -271,7 +297,7 @@ function previewGesture(v,look,pose){
  const action='lantern/pose/'+v.id+'-'+look+'-';
  const pager=btn(action+(pose+count-1)%count,'‹ 上一张')+btn('lantern/turn/'+v.id,'转个身')+btn(action+(pose+1)%count,'下一张 ›');
  const body='<div class="galleryStage"><span>'+lookTitle(look)+'</span><small>'+(pose+1)+' / '+count+'</small><canvas width="440" height="360" id="gesturePreview" data-design="'+look+'" data-slot="'+pose+'" aria-label="'+gestureName(look,pose)+'"></canvas><b>'+gestureName(look,pose)+'</b><button id="retryGesture" type="button" data-ui="lantern/retry/'+v.id+'" hidden>重新加载</button></div>'+
- '<div class="diaryTools">'+pager+'</div><div class="innActions">'+btn('lantern/closet/'+v.id+'-'+look,'回到这一套','major')+'</div>';
+ (pose===21?rainTools():'')+'<div class="diaryTools">'+pager+'</div><div class="innActions">'+btn('lantern/closet/'+v.id+'-'+look,'回到这一套','major')+'</div>';
  pocketOpen(v,'动作细看',body,'pose',look+'-'+pose);paintPreview(true)
 }
 function paintPreview(force=false){
@@ -280,6 +306,6 @@ function paintPreview(force=false){
  closetPreviewAt=now+40;
  const pose=+el.dataset.slot,look=+el.dataset.design;
  const walking=[1,8,9,17,21].includes(pose)||pose===2&&(look<4||look>=16);
- const breath=walking?Math.abs(Math.sin(now/152))*9:pose===13?Math.sin(now/390)*4:pose===4?Math.sin(now/250)*6:0;
+ const breath=pose===21?rainBob(el.dataset.gait==='play')*300/rainHeight:walking?Math.abs(Math.sin(now/152))*9:pose===13?Math.sin(now/390)*4:pose===4?Math.sin(now/250)*6:0;
  paintGesture(el,look,pose,el.dataset.flip?239:201,(pose===15?289:328)-breath,pose===15?190:pose===13?228:300,!!el.dataset.flip)
 }

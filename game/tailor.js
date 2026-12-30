@@ -82,9 +82,9 @@ function travelerFin(c,w,h,pose=0,seed=0,pivot){
  c.save();c.translate(h*pivot[0]/1000,-h*pivot[1]/1000);c.rotate(angle);
  c.scale(scale,scale);c.drawImage(r.fin,-r.x,-r.y);c.restore()
 }
-function guestPose(c,look,pose,x,y,height,flip=false,id=0){
+function guestPose(c,look,pose,x,y,height,flip=false,id=0,rainKey='rainwalk'){
  if(look>=4&&pose>=16)pose=0;
- if(pose===21){if(rainWalker(c,look,x,y,height,flip,id))return true;pose=1}
+ if(pose===21){if(rainWalker(c,look,x,y,height,flip,id,rainKey))return true;pose=1}
  let key=guestLayer(look,pose),img=guestAtlas(key);
  // Keep the current outfit while its expression sheet is decoding.
  if(!img?.naturalWidth){pose=0;key=guestLayer(look,0);img=guestAtlas(key)}
@@ -109,7 +109,7 @@ function guestAction(v,s=dailyRoutes.get(v.id)){
  if(q?.kind==='move'&&q.stage==='move')return 20;
  if(q?.kind==='shop'&&q.paid)return 17;
  if(q?.kind==='thanks'&&q.paid)return 16;
- if(q?.kind==='aid'&&q.stage!=='fetch')return q.stage==='meet'?18:q.stage==='umbrella'?22:wetSky(seaWeather())?21:11;
+ if(q?.kind==='aid'&&q.stage!=='fetch')return q.stage==='meet'?18:q.stage==='umbrella'?22:s?.room==='town'&&look<4&&wetSky(seaWeather())?21:11;
  if(!q&&look<4&&s?.room==='town'&&wetSky(seaWeather()))return 21;
  if(stride){
   const step=Math.floor(now/168)%4,daily=look<4||look>=16;
@@ -136,15 +136,16 @@ function guestAction(v,s=dailyRoutes.get(v.id)){
 function guestPortraitScale(pose){return pose===15?.615:pose===13?.72:pose===12?.9:1}
 function guestFace(v,c,x,y,h){
  const s=dailyRoutes.get(v.id),pose=guestAction(v,s),look=activeLook(v);
- return guestPose(c,look,pose,x,y,h*guestPortraitScale(pose),false,v.id)
+ return guestPose(c,look,pose,x,y,h*guestPortraitScale(pose),false,v.id,'rainstill')
 }
 function walkingGuest(v,x,y,pose=guestAction(v)){
  const s=dailyRoutes.get(v.id),look=activeLook(v),stride=s?.steps.length&&!(s.rest>now);
  const flip=pose===13?v.water.route.at(-1)?.[0]>v.x:stride?s.face==='right':pose===15?false:hero.x>s?.x;
- const bob=pose===13?Math.sin(now/400+v.id)*1.25:stride?Math.abs(Math.sin(now/107))*1.6:0;
+ const gait=pose===21&&rainMoving(s,stride);
+ const bob=pose===13?Math.sin(now/400+v.id)*1.25:pose===21?rainBob(gait):stride?Math.abs(Math.sin(now/107))*1.6:0;
  const height=pose===15?24:pose===13?28:pose===5?33:pose===21?rainHeight:38;
  if(!v.water)oval(x,y,pose===15?14:10,2,'#15394d44');
- if(!guestPose(ctx,look,pose,x,y-bob,height,flip,v.id))pilgrimSprite(ctx,v.look*6,x,y,35,flip);
+ if(!guestPose(ctx,look,pose,x,y-bob,height,flip,v.id,pose===21?rainStride(gait):undefined))pilgrimSprite(ctx,v.look*6,x,y,35,flip);
  const q=v.outing;
  if(q?.kind==='bloom'&&q.progress){
   frame(x-10,y-3,21,4,navy,brown);p(x-9,y-2,Math.floor(19*q.progress/bloomSeconds),2,'#85edbe');
@@ -173,8 +174,8 @@ function extraRoadPose(v,portrait=false){
  }
  return -1
 }
-function streetSprite(c,look,n,x,y,h,flip=false,id=0){
- if(n===4){if(rainWalker(c,look+4,x,y,h,flip,id))return true;n=5}
+function streetSprite(c,look,n,x,y,h,flip=false,id=0,rainKey='rainwalk'){
+ if(n===4){if(rainWalker(c,look+4,x,y,h,flip,id,rainKey))return true;n=5}
  const img=guestAtlas('roadsteps');if(!img?.naturalWidth)return false;
  const i=look*8+n,[a,b,w,k]=guestFrames.roadsteps[i],ratio=h/k;
  c.save();c.translate(x,y);c.scale(flip?-ratio:ratio,ratio);c.imageSmoothingEnabled=true;
@@ -190,32 +191,64 @@ function paintArrivalArt(){
 }
 function arrivalGallery(){
  const markup=[0,1].map(i=>'<h3>'+(i?'顶盆':'抱碗')+' · 街角相遇</h3><div class="pilgrimGrid">'+streetPoseNames.map((s,n)=>'<div><canvas data-arrival="'+i+'-'+n+'" width="200" height="156"></canvas>'+s+'</div>').join('')+['被抱起','跌坐','抹眼泪','安心'].map((s,j)=>'<div><canvas data-feel="'+(i*4+j)+'" width="200" height="156"></canvas>'+s+'</div>').join('')+'</div>').join('');
- openPanel('旅人动作册',btn('travel/art','‹ 赶路与落水')+markup+btn('isle/folk','去星灯旅舍看日常装','major'),'roadArt');
+ openPanel('旅人动作册',btn('travel/art','‹ 赶路与落水')+'<div class="row">'+btn('lantern/rainView/0','抱碗撑伞')+btn('lantern/rainView/1','顶盆撑伞')+'</div>'+markup+btn('isle/folk','去星灯旅舍看日常装','major'),'roadArt');
  paintArrivalArt();
  const moods=()=>{for(const el of sheet.querySelectorAll('[data-feel]'))momentFrame(el.getContext('2d'),+el.dataset.feel,90,145,135)};
  if(momentSheet.naturalWidth)moods();else momentSheet.addEventListener('load',moods,{once:true})
 }
 
-// Keep the hand, shaft and canopy in one local coordinate system. The rim is
-// above the entire alpha box of the hat, even at the low end of the tilt.
-const rainGrip=[[32,228],[31,227],[32,212],[32,227],[30,236],[31,201]];
+// The same hook stays under the hand, and the same brass cap stays above
+// the head, through both strides, the passing pose and a full stop.
+const rainGrip={
+ rainwalk:[[32,227],[31,226],[31,210],[32,225],[30,234],[30,199]],
+ rainstill:[[33,227],[32,227],[32,211],[31,226],[32,230],[31,202]],
+ rainpass:[[35,227],[34,227],[37,212],[36,228],[36,230],[36,202]],
+ rainother:[[34,226],[32,225],[33,211],[34,227],[34,233],[35,201]]
+};
+const rainArm=[.238,.230,.318,.240,.227,.255];
 const rainDome=[78,100,1862,573];
-function rainWalker(c,index,x,y,total,flip,id=0){
- const body=guestAtlas('rainwalk'),dome=guestAtlas('raincanopy');
+const rainSteps=['rainwalk','rainpass','rainother','rainpass'];
+const rainSheets=Array.from(new Set(rainSteps));
+// Queued paths can pause for a conversation, a rescue or a walking
+// companion. Observe world coordinates, not camera or save-file state.
+const rainPositions=new WeakMap();
+function rainMoving(s,planned){
+ if(!s||!planned){if(s)rainPositions.delete(s);return false}
+ let p=rainPositions.get(s);
+ if(!p){rainPositions.set(s,{x:s.x,y:s.y,at:now});return true}
+ if(now<p.at||p.x!==s.x||p.y!==s.y){p.x=s.x;p.y=s.y;p.at=now}
+ return now-p.at<100
+}
+function rainBob(moving){return moving?1.2*Math.sin((now-84)*Math.PI/336)**2:0}
+function rainStride(moving){
+ if(!moving)return 'rainstill';
+ for(const key of rainSheets)guestAtlas(key);
+ return rainSteps[Math.floor(now/168)%4]
+}
+function rainWalker(c,index,x,y,total,flip,id=0,key='rainwalk'){
+ if(!rainGrip[key]?.[index])return false;
+ const dome=guestAtlas('raincanopy');
+ let body=guestAtlas(key);
+ if(!body.naturalWidth&&key!=='rainwalk'){key='rainwalk';body=guestAtlas(key)}
  if(!body.naturalWidth||!dome.naturalWidth)return false;
- const [a,b,w,h]=guestFrames.rainwalk[index],hand=rainGrip[index];
+ const [a,b,w,h]=guestFrames[key][index],hand=rainGrip[key][index];
  const scale=total/(h*1.51),width=h*1.135,high=width*rainDome[3]/rainDome[2];
- const midX=-h*.018,midY=-h*1.126,tilt=.105;
- const gx=hand[0]-w*.5,gy=hand[1]-h;
+ const midX=-h*.048,midY=-h*1.142,tilt=-.128;
+ // Hold a common axis across frames, even when braids change the crop.
+ const gx=-h*rainArm[index],gy=hand[1]-h+6;
+ const shift=gx-hand[0]+w/2;
+ const tipX=midX+Math.sin(tilt)*high*.945,tipY=midY-Math.cos(tilt)*high*.945;
  c.save();c.translate(x,y);c.scale(flip?-scale:scale,scale);c.imageSmoothingEnabled=true;
- travelerFin(c,w,h,21,id,finRoots.rainwalk[index]);
- c.drawImage(body,a,b,w,h,-w/2,-h,w,h);
- // The shaft is in front of the brim, with the fabric covering the tip.
+ // The straight shaft aims at the cap but ends under the cloth. The real
+ // handle, face, bangs and wide brims must always occlude this rear layer.
  c.save();c.lineCap='round';c.lineJoin='round';
- c.beginPath();c.moveTo(gx,gy+4);c.lineTo(midX-h*.022,midY-high*.50);
- c.strokeStyle='#301f25';c.lineWidth=h*.029;c.stroke();
- c.strokeStyle='#a56b41';c.lineWidth=h*.016;c.stroke();
+ c.beginPath();c.moveTo(gx,gy);c.lineTo(gx+(tipX-gx)*.9,gy+(tipY-gy)*.9);
+ c.strokeStyle='#301f25';c.lineWidth=h*.025;c.stroke();
+ c.strokeStyle='#a56b41';c.lineWidth=h*.014;c.stroke();
  c.restore();
+ c.save();c.translate(shift,0);
+ travelerFin(c,w,h,21,id,finRoots[key][index]);
+ c.drawImage(body,a,b,w,h,-w/2,-h,w,h);c.restore();
  c.translate(midX,midY);c.rotate(tilt);
  c.drawImage(dome,...rainDome,-width/2,-high,width,high);
  c.restore();return true

@@ -46,7 +46,7 @@ function residentReply(id,q,e){
  if(/愿望|梦想/.test(q))return neighborsBook[id][5];
  if(/和谁|聊了什么|最近见了谁/.test(q)&&storiesFor(id).最近往来)return '上次聊起这件事的是'+storiesFor(id).最近往来;
  if(/你喜欢什么|你最喜欢什么/.test(q))return '我喜欢'+neighborsBook[id][3]+'。';
- if(/记得|我喜欢什么/.test(q)&&S.facts[id])return '你说过喜欢'+S.facts[id]+'，我还记得。';
+ if(/记得|我喜欢什么/.test(q)&&pierMods.memories.preference(id))return '你说过喜欢'+pierMods.memories.preference(id)+'，我还记得。';
  if(/溟月/.test(q)&&/哭|委屈|不开心|伤心|难过/.test(q))return '你可以先轻声问问她，愿不愿意有人陪着。';
  if(/难过|伤心|委屈|好累|害怕|不开心/.test(q))return comfortLine(id);
  if(/你好|在吗|初次见面/.test(q))return who;

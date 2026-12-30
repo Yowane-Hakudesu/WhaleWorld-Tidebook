@@ -21,7 +21,7 @@ function settings(){
  groupBox('陪伴与作息',tempoCard()+'<small>'+sleepInfo()+'</small>'+toggle('chatter','主动搭话')+toggle('away','离线生活')+toggle('notify',window.whalePC?'后台陪伴 · 最小化到托盘':'通知栏陪伴')+(window.whalePC?toggle('pcQuiet','接收桌面通知',!prefs.pcQuiet)+'<small>开启后台陪伴后，最小化仍会过日子。来访、奇景、心事和求助可在 Windows 提醒。后台不发起 AI 请求，点 × 退出。</small>':''))+
  groupBox('画面与声音',group('zoom',[[1,'标准'],[1.35,'近看'],[.76,'远眺']])+toggle('bubbles','对话气泡')+toggle('marks','地图名称')+toggle('night','跟随昼夜')+toggle('sound','互动音效'))+
  groupBox('互动与动作',toggle('impact','碰撞摔倒动画')+toggle('motion',window.whalePC?'大幅摇动窗口':'摇动手机')+'<div class="row">'+btn('tryShake','体验摇动')+btn('design','角色动作')+btn('wisp','幽灵动作')+'</div>')+
- '<small class="edition">Whale World　1.6.1 正式版 · 10802<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
+ '<small class="edition">Whale World　1.6.2 正式版 · 10803<br>由GPT-6.3 Astra 辅助制作<br>代码 GPLv3 · 溟月原始形象 @上善无形<br>鲸鱼娘形象 CC BY-NC-SA 4.0<br>完整署名见项目 ASSETS.md<br>github.com/Yowane-Hakudesu/WhaleWorld-Tidebook</small>','settings');
  for(const d of sheet.querySelectorAll('details'))d.open=expanded.includes(d.querySelector('summary').textContent)
 }
 function help(){
@@ -39,7 +39,7 @@ function help(){
 }
 function journal(){
  const notes=records({kind:'note',limit:6});
- openPanel('溟月的小本子',livingLink()+'<div class="row">'+btn('reflect/note','AI 写心事','major')+btn('archive/note','往期心事')+btn('archive/event','全部足迹')+btn('book/pages','日记')+'</div><article class="dayCard"><small>此刻</small>'+esc(S.thought||everydayThought())+'</article>'+
+ openPanel('溟月的小本子',livingLink()+'<div class="row">'+btn('reflect/note','AI 写心事','major')+btn('archive/note','往期心事')+btn('memories','潮汐时光轴')+btn('archive/event','全部足迹')+btn('book/pages','日记')+'</div><article class="dayCard"><small>此刻</small>'+esc(S.thought||everydayThought())+'</article>'+
  notes.map(e=>'<article class="dayCard"><small>'+travelTime(e.stamp)+'</small>'+esc(e.body)+'</article>').join('')+'<small>手动写心事和日记会将当天部分经历和重点对话发给已配置的服务，按手动请求计费。</small>','notes')
 }
 function market(){
@@ -89,15 +89,17 @@ function catchPrize(id,win){
  return logs[0]
 }
 function remember(id,q,r,e){
- storeEntries([chatEntry(id,q,r)]);
+ const row=chatEntry(id,q,r),stored=storeEntries([row]);
+ if(/^(?:记住|请记住|我喜欢|下次)/.test(q)&&priority(q)&&socialTone(q)>=0)
+  keep(id,'你说过「'+short(q,58)+'」',stored?row.uid:'');
  (S.history[id]??=[]).push([q,r]);S.history[id]=S.history[id].slice(-15);
  emote(id,e);save()
 }
-function chat(id='me'){
+function chat(id='me',localPair=null){
  if(condition==='ghost')return ghostChat(id);
  if(id!=='me'&&pierMods.circle?.resumeStory?.(id))return;
  talkId=id;
- const f=S.moods[id]||0,book=historyOf(id).filter(([q,r],i,a)=>q||!i||a[i-1][0]||a[i-1][1]!==r),message=book[book.length-1]?.[1]||({
+ const f=S.moods[id]||0,book=historyOf(id).concat(localPair?[localPair]:[]).filter(([q,r],i,a)=>q||!i||a[i-1][0]||a[i-1][1]!==r),message=book[book.length-1]?.[1]||({
  me:wind?'风吹过的时候，窗边会叮一下。':shells?'这枚有缺口的贝壳，挂在窗边会响吗？':'主人，陪我去海边捡贝壳好不好？',
  momo:gift?'那枚贝壳我还留着。':'退潮的时候，沙滩上会有粉色的小贝壳。',
  shio:'今天的风里，好像藏着一段鲸歌。',lulu:'我闻到蛋糕的香味了，去野餐好不好？'
@@ -109,6 +111,7 @@ function chat(id='me'){
  announce();
  if(pending[id]){const prompt=document.createElement('div');prompt.textContent='你　'+pending[id];sheet.querySelector('.history').append(prompt);$('line').textContent='正在想怎么回答…';$('compose').querySelector('button').disabled=true}
  if(id==='me'&&healthState()){$('line').textContent=stateText[healthState()];$('online').innerHTML=btn('care','照顾溟月','major')}
+ pierMods.agenda?.chatStrip?.(id);
  const area=sheet.querySelector('.history');area.scrollTop=area.scrollHeight;
  $('compose').onsubmit=e=>{e.preventDefault();const input=e.target.querySelector('input');if(!pending[id]&&input.value.trim()){say(id,input.value.trim());input.value=''}}
 }
@@ -130,6 +133,14 @@ function say(id,q){
   if(S.mood&&native?.hasAI())return playerRequest(id,q);
   return settle(id,q,S.mood?'这句话让我有点难过……':'……',3)
  }
+ if(tone>=0&&!keepingDistance&&pierMods.memories.offer?.(id,q))return;
+ const appointment=tone>=0&&pierMods.agenda?.chat?.(id,q);
+ if(appointment){replyInfo[id]={source:'潮汐日程',line:'本机日程 · 只有确认后的约定才写入手账'};return settle(id,q,appointment,0)}
+ const factCheck=tone>=0&&!keepingDistance&&pierMods.memories.answer(id,q);
+ // A lookup is a local view of a source, never a second transcript.
+ if(factCheck){replyInfo[id]={source:'潮汐时光轴',line:'本机核对 · 不写入在线聊天记录'};return chat(id,[q,factCheck])}
+ const savedItem=tone>=0&&pierMods.souvenirs?.answer?.(id,q);
+ if(savedItem){replyInfo[id]={source:'故地册',line:'按本人能查到的记录回答 · 本机互动'};return settle(id,q,savedItem,0)}
  const heard=id!=='me'&&tone>=0&&pierMods.circle?.chatFact?.(id,q);
  if(heard){replyInfo[id]={source:'街坊见闻',line:'她亲身经历或听到的事 · 本机回答'};return settle(id,q,heard,0)}
  const fact=profileFact(id,q);
@@ -145,7 +156,6 @@ function say(id,q){
  }
  const noteReply=letterReply(id,q);if(noteReply&&tone>=0)return settle(id,q,noteReply,1);
  const musicFact=tuneAnswer(id,q);if(musicFact&&tone>=0)return settle(id,q,musicFact,1);
- if(/^记住|^请记住|^我喜欢|^下次/.test(q))keep(id,'你说过「'+short(q,58)+'」');
  if(/^我喜欢.{1,35}$/.test(q)&&priority(q)&&!/哪|啥|谁|何时/.test(q))S.facts[id]=q.slice(3);
  if(id!=='me'){
   if(native?.hasAI())return playerRequest(id,q);
@@ -161,7 +171,7 @@ function say(id,q){
  }
  if(goal==='swimEntry'){settle(id,q,'我去岸边看看，先在浅水里游一会儿。',1);return goSwimming()}
  if(goal)r='好呀，去'+places[goal].label+'，这就动身。';
- else if(/我喜欢什么|我最爱什么/.test(q)&&S.facts[id])r='你说过喜欢'+S.facts[id]+'，我记着呢。';
+ else if(/我喜欢什么|我最爱什么/.test(q)&&pierMods.memories.preference(id))r='你说过喜欢'+pierMods.memories.preference(id)+'，我记着呢。';
  else if(/风铃|贝壳呢/.test(q))r=wind?'挂在小屋的窗边。':gift?'送出去了，我记得她很开心。':'一起去沙滩找找？';
  else if(/赚|钱/.test(q))r='茶屋帮工一次 24 枚。要是攒了鱼，去旅舍煮汤更划算。';
  else if(/今天做了|做了什么/.test(q))r=logs[0]||'刚到镇上，正想找人逛逛。';
@@ -241,7 +251,7 @@ function dispatch(v){
  if(a==='favor')return helpResident(k,t);
  if(a==='care')return k?tend(k):care();
  if(a==='mind')return mind();
- if(a==='forget'){const item=S.memories[+k];if(item){const fact=S.facts[item.id];if(fact&&item.note.includes('我喜欢'+fact))delete S.facts[item.id];S.memories.splice(+k,1)}save();return mind()}
+ if(a==='forget'){const item=S.memories[+k];if(item){const fact=S.facts[item.id];if(fact&&pierMods.memories.cleanNote(item.id,item).includes('我喜欢'+fact))delete S.facts[item.id];S.memories.splice(+k,1)}save();return mind()}
  if(a==='enableMind'||a==='resumeMind'){
   if(!native?.hasAI()){dispatch('ai');return}
   prefs.remoteAuto=a==='resumeMind'||!prefs.remoteAuto;aiError=S.aiError='';abandonPlan();save();return mind()

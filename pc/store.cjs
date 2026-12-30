@@ -41,13 +41,14 @@ module.exports=file=>{
    const q=JSON.parse(s),where=[],args=[];
    for(const k of ['actor','kind','uid'])if(q[k]){where.push(k+'=?');args.push(q[k])}
    if(q.active)where.push('hidden=0');
+   if(q.byDate||q.timeline)where.push("kind<>'amend'");
    if(q.timeline)where.push("kind NOT IN ('travelerDiary','postcard')");
    if(q.star)where.push('star>0');
    if(q.since){where.push('stamp>=? AND stamp<?');args.push(q.since,q.until)}
    if(q.query){where.push('instr(lower(body),lower(?))>0');args.push(q.query)}
    const terms=(q.keys||[]).slice(0,40);
    const score=q.keys?'(star*3'+terms.map(()=>'+4*(instr(lower(body),lower(?))>0)').join('')+') DESC,':'';
-   const sql='SELECT * FROM book'+(where.length?' WHERE '+where.join(' AND '):'')+' ORDER BY '+score+'rowid DESC LIMIT ? OFFSET ?';
+   const sql='SELECT * FROM book'+(where.length?' WHERE '+where.join(' AND '):'')+' ORDER BY '+score+(q.byDate?'stamp DESC,':'')+'rowid DESC LIMIT ? OFFSET ?';
    return JSON.stringify(db.prepare(sql).all(...args,...terms,q.limit||13,q.offset||0))
   },close:()=>db.close()
  }
