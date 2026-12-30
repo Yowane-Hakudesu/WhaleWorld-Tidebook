@@ -78,9 +78,10 @@ function draw(o){
  else if(t==='npc'){
   if(o.shove&&now-o.shove.at<450)ctx.translate(o.shove.dir*5*Math.sin(Math.PI*(now-o.shove.at)/450),0);
   if(!toppledResident(o,x,y)&&!friendPose(o,x,y))actor(x,y,o.id,residentFacing(o))}
- else if(t==='hero'){if(S.swim)drawSwimmer(x,y);else if(!resting&&(!lift||lift.passenger)&&!flight){if(dressIndex()||S.held&&quantity(S.held)||!dailyMotion(x,y))actor(x,y,'me',hero.face);drawHealthFX(x,y)}}
+ else if(t==='hero'){if(S.swim)drawSwimmer(x,y);else if(!resting&&(!lift||lift.passenger)&&!flight){if(livingPose()||dressIndex()||S.held&&quantity(S.held)||!dailyMotion(x,y))actor(x,y,'me',hero.face);drawHealthFX(x,y)}}
  else if(t==='fountain')fountain(x,y);
  else special(o,x,y);
+ if(map===home){if(t==='table')paintOwnDisplay(o,x,y);if(t==='bed'||t==='window')paintHomeLife(o,x,y)}
  if(t==='bench'&&resting?.o===o)sitBench(x,y);
  if(map.lantern||maps[o.id]?.lantern)paintLanternHome(o,x,y);
  ctx.restore()
@@ -114,6 +115,7 @@ function resize(){
 }
 function render(){
  if(!sheet.hidden&&sheet.dataset.open==='pocketpose')paintPreview();
+ if(!sheet.hidden&&sheet.dataset.open==='lifeStudy')paintLivingCards();
  const w=vw,h=vh,out=map===town;
  const zoom=magnification();
  sx=cv.clientWidth/w;sy=cv.clientHeight/h;
@@ -159,6 +161,7 @@ function render(){
  }
  if(out)drawDay(w,h,zoom);
  if(out)skyOverlay(w,h,zoom);
+ photoFrame();
  if(debug){
   for(const c of map.cells)if(c.x>=left&&c.x<=right&&c.y>=top&&c.y<=bottom){const x=c.x*T,y=c.y*V;if(c.solid)p(x,y,T,V,'#df40565e');else{p(x,y,T,1,'#176d793d');p(x,y,1,V,'#176d793d')}}
   for(const o of objects)if(o.label)frame(o.gx*T+6,o.gy*V+5,7,6,'#52fff3',navy);
@@ -175,7 +178,7 @@ function render(){
  for(let o of objects){
    if(!o.label||resting?.o===o)continue;
    const x=Math.round(ox+(o.cx+.5)*T*zoom),b=Math.round(oy+(o.fy+.84)*V*zoom);
-   const dy=halls[o.id]?42:({lodger:o.height||39,wild:20,deco:23,host:43,traveler:o.height,npc:prefs.model==='hd'?51:44,home:39,shop:39,tower:72,fountain:47,farm:50,scope:38,bed:57,counter:38,shelf:53,table:map.lantern?60:37,window:31,exit:1,bench:20,dockpost:20,shell:18})[o.type]||25;
+   const dy=halls[o.id]?42:({lodger:o.height||39,wild:20,deco:23,host:43,traveler:o.height,npc:prefs.model==='hd'?51:44,home:39,shop:39,tower:72,fountain:47,farm:50,scope:38,bed:57,counter:38,shelf:53,table:map.lantern?60:map===home&&S.ownWish?.display?54:37,window:31,exit:1,bench:20,dockpost:20,shell:18})[o.type]||25;
    let y=Math.round(b-dy*zoom-5);
    if(o.v&&dy===rainClearance)y=Math.min(y,Math.floor(b-57*zoom-19/sy));
    hits.push({x,y:b-dy*zoom*.45,a:Math.max(11,o.w*T*.46*zoom),b:Math.max(11,dy*.48*zoom),o});

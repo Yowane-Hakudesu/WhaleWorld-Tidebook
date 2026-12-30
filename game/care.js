@@ -79,9 +79,9 @@ function care(){
  openPanel('溟月的近况','<div class="careCard"><canvas data-actor="me"></canvas><div>'+meters+'</div></div><p class="paper">'+desc+(ghost?'':' '+moodNote()+' 压力 '+pressure()+' / 100。'+sleepInfo())+'</p><button class="trust scoreLink" data-ui="trust" id="trustLink">'+trustLabel()+'</button><b id="until">'+careTime()+'</b><div class="row">'+acts+'</div><small>生命连续 5 分钟不超过 10 会变成幽灵。饱食从满到空约 24 小时，饿晕 6 小时后会变成小幽灵。离线也计时。复活保留物品、关系和记忆。</small><div class="row">'+btn('mind','记忆与接管')+btn('people','小镇居民')+btn('bag','背包 · '+cash+' 枚')+'</div>','care')
 }
 function bestFriend(){return walkers.slice().sort((a,b)=>(S.bond[b.id]||0)-(S.bond[a.id]||0))[0].id}
-function nourish(points){
+function nourish(points,foodId){
  S.fullUntil=Math.min(clock()+24*HOUR,Math.max(clock(),S.fullUntil)+points*.24*HOUR);
- S.hp=Math.min(100,S.hp+6);criticalTick();mood(4,12)
+ S.hp=Math.min(100,S.hp+6);criticalTick();mood(4,12);if(foodId)rememberTaste(foodId)
 }
 function tend(kind){
  if(S.swim)return show("先长按溟月，把她捞回岸边。");
@@ -99,11 +99,11 @@ function tend(kind){
  }else if(kind==='bandage'&&v!=='faint'){
   dressingUntil=now+2300;stopAt=Math.max(stopAt,dressingUntil);S.hp=Math.min(100,S.hp+32);line='包扎好了。'
  }else{
-  if(kind==='parcel'&&S.aid){S.aid=0;nourish(48);line='吃掉了朋友带来的便当。'}
-  else if(kind==='cake'&&cake){cake--;nourish(55);line='海莓蛋糕好甜。'}
-  else if(kind==='berry'&&S.berry){S.berry--;nourish(25);line='吃下了一颗海莓。'}
-  else if(kind==='meal'&&pay(5)){nourish(50);line='热汤暖到心里了。'}
-  else if(kind==='porridge'&&!cake&&!S.berry&&cash<5){nourish(30);line='喝下了邻居送的粥。'}
+  if(kind==='parcel'&&S.aid){S.aid=0;nourish(48,kind);line='吃掉了朋友带来的便当。'}
+  else if(kind==='cake'&&cake){cake--;nourish(55,kind);line='海莓蛋糕好甜。'}
+  else if(kind==='berry'&&S.berry){S.berry--;nourish(25,kind);line='吃下了一颗海莓。'}
+  else if(kind==='meal'&&pay(5)){nourish(50,kind);line='热汤暖到心里了。'}
+  else if(kind==='porridge'&&!cake&&!S.berry&&cash<5){nourish(30,kind);line='喝下了邻居送的粥。'}
   else return $('until').textContent='食物或贝壳币不足，试试其他办法。'
  }
  if(kind==='bandage'||S.hp>=100||v==='ghost')S.bleedUntil=0;

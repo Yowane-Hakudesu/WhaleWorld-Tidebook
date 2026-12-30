@@ -166,7 +166,7 @@ function log(s){recordDay(s);
   logs.unshift(s);logs.length=Math.min(logs.length,60);show(s);save()}
 function follow(){camera.offset=null;camera.pan=false;camera.x=hero.x;camera.y=hero.y;$('focusBtn').hidden=true}
 function setAuto(v){bedtime=null;checkRoutineAt=now+10000;outing=bird=null;abandonPlan();auto=v;if(v)startCompany();else daydream.home=null;$('auto').classList.toggle('on',auto);$('auto').lastElementChild.textContent=v?'接手':'自己逛'}
-function cancel(){letterRoute=null;offering=stillPose=null;dayScene=dayRoute=null;huntTarget=null;solace=greeting=null;endRest();bedtime=null;dash=null;aiming=false;paintDash();setAuto(false);path=[];todo=[];walking=false;action='';stopAt=0;poseEnd=0}
+function cancel(){stopPersonal();livingMoment=null;letterRoute=null;offering=stillPose=null;dayScene=dayRoute=null;huntTarget=null;solace=greeting=null;endRest();bedtime=null;dash=null;aiming=false;paintDash();setAuto(false);path=[];todo=[];walking=false;action='';stopAt=0;poseEnd=0}
 function closePanel(){
  silenceConcert();
  if(startled?.pending){
@@ -179,7 +179,7 @@ function go(id,automatic=false){
  if(healthState()&&condition!=='ghost'&&!(solace&&condition==='sad'))return care();
  if(stunned())return show('等一下，先缓口气。');
   if(!automatic){if(condition==='sad')return care();cancel()}closePanel();follow();
- let goal=places[id];if(!goal)return;letterRoute=null;
+ let goal=places[id];if(!goal)return;stopPersonal();letterRoute=null;
  if(goal.type==='host'&&(!places[maps[goal.map].host].indoors||guest?.id===maps[goal.map].host))return show('她出门了，去居民册看看吧。');
  if(goal.type==='npc'&&goal.indoors){
   const host=places['host'+id];
@@ -201,7 +201,7 @@ function route(x,y,label=''){
  endRest();poseEnd=0; const sx=Math.round(hero.x),sy=Math.round(hero.y);
  if(condition==='ghost')return drift(x,y);
  const p=astar(map,sx,sy,x,y);
- if(!p){letterRoute=null;show('这里走不到，试试旁边的空地。');todo=[];path=[];walking=false;stopAt=now+(auto?27000:1000);return}
+ if(!p){stopPersonal();letterRoute=null;show('这里走不到，试试旁边的空地。');todo=[];path=[];walking=false;stopAt=now+(auto?27000:1000);return}
  if(Math.hypot(hero.x-sx,hero.y-sy)>.01){
   // Retargeting midway along this same edge must not take a step backwards.
   const a=hero.x-sx,b=hero.y-sy,i=p[0]?.[0]-sx,j=p[0]?.[1]-sy;

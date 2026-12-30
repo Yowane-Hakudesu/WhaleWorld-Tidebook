@@ -130,6 +130,12 @@ public final class Main extends Activity {
   @JavascriptInterface public boolean chronicleMark(String uid,int star,boolean hidden){
    try{archive.mark(uid,star,hidden);return true;}catch(Exception e){return false;}
   }
+  @JavascriptInterface public String photoRead(int slot){
+   try{return archive.photoRead(slot);}catch(Exception e){return "";}
+  }
+  @JavascriptInterface public boolean photoWrite(int slot,String value){
+   try{return archive.photoWrite(slot,value);}catch(Exception e){return false;}
+  }
   @JavascriptInterface public boolean motionAvailable(){return tremor.available();}
   @JavascriptInterface public void motion(boolean on){
    prefs.edit().putBoolean("motion",on).apply();runOnUiThread(Main.this::watchMotion);

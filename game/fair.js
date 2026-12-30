@@ -111,7 +111,7 @@ function fairAction(a,k,t){
    if(k==='plum')mood(14);
    (S.buffs??={})[k]=clock()+({soda:3,plum:2,fin:10}[k]||5)*60000
   }else return;
-  changeStock(k,-1);checkCare(false)
+  changeStock(k,-1);if(desc[4]==='food')rememberTaste(k);checkCare(false)
  }else if(desc[4]==='gift'&&stock(k)&&places[t]?.type==='npc'&&localFriend(t)){
   if(S.cool[t]>clock()){closePanel();return show(people[t][0]+'现在想静一静。')}
   const favorite=desc[5].split(' ').includes(t);

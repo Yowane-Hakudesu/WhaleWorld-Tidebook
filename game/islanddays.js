@@ -122,7 +122,7 @@ function dayArrival(o){
  }else{
   const tide=kind==='invite'&&a.tide;
   note=kind==='rain'?'和'+name+'撑着同一把伞听雨。':kind==='fog'?'沿着喷泉和钟声，在雾里找到了汐。':(late?'我来晚了一点，':'')+'和'+name+(tide?'一起看潮水拍上岸。':'分了一份点心。');
-  if(kind==='invite'&&!tide)nourish(12);
+  if(kind==='invite'&&!tide)nourish(12,'snack');
   conversation(id,late?'抱歉，我来晚了。':kind==='rain'?'一起撑伞吧！':kind==='fog'?'汐，我循着钟声找到你啦。':tide?'今天的浪花好高呀！':'给我留一小口就好。',late?'刚好，还赶得上。':kind==='rain'?'伞往你那边偏一点吧。':kind==='fog'?'这里就是灯塔，平安到了。':tide?'听，下一道浪来了。':'一人一半，刚刚好。');
   hero.face=o.cx<hero.x?'left':'right';o.nextWalk=now+14500;
   greeting={id,act:'sit',at:now,until:now+12500};playPose('sit',12500);bond(id,late?1:3);mood(5)

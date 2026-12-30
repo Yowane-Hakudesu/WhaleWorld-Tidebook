@@ -1,6 +1,6 @@
 # 从源码运行 Whale World
 
-1.5.3 正式版「一盏属于自己的灯」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.5.3.3`，Android 版本码为 `10511`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
+1.5.4 正式版「她有自己的生活」的 Windows 和 Android 共用 `game/` 目录。Windows 文件版本为 `1.5.4.1`，Android 版本码为 `10513`。复现旧版 1.5.0 睡姿修正包 10503 时，请切换到 `v1.5.0-build10503`。原标签 `v1.5.0` 对应初版 10502。各版 Android 安装包共用包名 `world.whale.mingyue`。本地运行不需要在线模型或 API 密钥。
 
 ## Windows x64
 
@@ -38,7 +38,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 | 路径 | 用途 |
 | --- | --- |
 | `game/index.html`、`game/life.js`、`game/world.js` | 加载顺序、时钟、主循环、地图和陆地路径 |
-| `game/desktop.js`、`game/swim.js` | 键盘续步、N 键入口、游泳与水中朝向 |
+| `game/desktop.js`、`game/swim.js` | 键盘续步、N、H、P 键入口、游泳与水中朝向 |
+| `game/living.js`、`game/livingui.js`、`game/living.css` | 她的生活、前台行程、中断检查、本地问答、动作册 |
+| `game/livingframes.js`、`game/livingart.js` | 四套装扮、144 个动作组合、尾根坐标、小物和画签 |
+| `game/homelife.js`、`game/ownwish.js`、`game/tidewalk.js` | 家务、口味、起床、零钱购物、画签、顺路拾贝 |
+| `game/photobook.js`、`game/photobook.css` | 从渲染中的游戏画布取景、预览与本机保存 |
 | `game/homebook.js`、`game/apprentice.js`、`game/guestroom.js` | 安家手账、工位预约、到岗试工和独立客房 |
 | `game/settlement.js`、`game/lantern.js` | 住处、衣服、花摊、日记、买礼与互助、前台行程和远行 |
 | `game/lanternmap.js`、`game/lanternart.js` | 六间独立小屋、室内陈设、风景明信片 |
@@ -56,13 +60,19 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\android\build.ps1 -key
 
 安卓回归先编译并运行 tests/AssetProbe.java，让与安装包相同的 Main.assetFile 检查每个本地资源名。衣橱测试会从 android/Main.java 提取相同的允许规则，模拟本地资源请求，并检验每次绘制的图集、裁框、朝向与重试。可把 WHALE_GAME_DIR 指向解出的 APK 的 assets 目录。静态截图输出目录可通过 WHALE_CLOSET_SHOTS 设定。
 
-使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖。源码包保留了 42 组浏览器用例和 5 个 Android 测试探针。下面列出 1.5.3 新增的 14 组用例和部分历史用例。
+使用 Node.js 24 和 Microsoft Edge。在根目录安装测试依赖。源码包保留了 48 组浏览器用例和 5 个 Android 测试探针。下面列出 1.5.4 新增的 6 组用例、1.5.3 的 14 组用例和部分历史用例。
 
 - `upgrade153b` 需要第一测试版 10509。可从手头的 `WhaleWorld-1.5.3-test.apk` 提取 `assets/` 的内容，放到 `build/baseline-10509/`。也可以使用该版配套源码中的 `game/`。入口是 `build/baseline-10509/index.html`。
 - `upgrade153` 使用 1.5.2 APK 的 `assets/`，放到 `build/baseline-1.5.2/`。没有旧版时，可以先单独运行与这些基线无关的用例。
 
 ```powershell
 npm install --no-save --package-lock=false playwright-core@1.66.0
+node tests/living154.cjs
+node tests/livingart154.cjs
+node tests/homelife154.cjs
+node tests/ownwish154.cjs
+node tests/photobook154.cjs
+node tests/shore154.cjs
 node tests/closet153f.cjs
 node tests/poses153b.cjs
 node tests/lantern153b.cjs
@@ -88,6 +98,8 @@ node tests/sky151.cjs
 node tests/aid151.cjs
 node tests/startup151.cjs
 ```
+
+`living154` 逐个点开 144 格、放大、转身并测试加载失败。`livingart154` 检查两叶尾鳍的可见度、尾根重叠和地图绘制。`homelife154` 检查床、窗、进食、起床和中断。`ownwish154` 验证用自己的零钱按实际价格购买、到家、收画签、读档、残缺收支簿、失效送礼记录、最小化取消快门和无重复扣款。`photobook154` 检查取景、隐私、删除确认、珍藏、容量和读写失败。`shore154` 走通拾贝、继续前往目的地和本地问答。可按需设置 WHALE_LIVING_SHOTS、WHALE_PHOTO_SHOTS、WHALE_HOME_SHOTS 和 WHALE_OWN_SHOTS，指定静态截图目录。
 
 `poses153b` 对比溟月原图和旅人的两片尾鳍，逐姿态检查根部、辫子遮挡、侧睡和游泳的边缘，以及六套衣服双向撑伞时的间距。`lantern153b` 检查花摊、消费、搬家与衣橱。`aid153b` 检查雨天照应、床位和库存变化。`journal153b` 检查日记归属、写作位置、检索与跨日。`voyage153b` 验证明信片、保留岗位与返程。另有 `screens153b` 跨尺寸交互、`capacity153b` 满员存档、`upgrade153b` 从 10509 升级。
 

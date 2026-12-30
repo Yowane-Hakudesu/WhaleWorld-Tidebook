@@ -16,13 +16,14 @@ if(window.whalePC)(()=>{
   if(window.pcBackground===hidden)return;
   window.pcBackground=hidden;reset();
   if(hidden){
+   cancelShutter();stopPersonal();
    if(snapshot.state)snapshot.state='';
    if(!prefs.notify){sleepGame();return}
    resetFingers();landTraveler();if(flight)land();abandonPlan();
    if(['concert','settings','sky','keys'].includes(sheet.dataset.open))closePanel();
    frameT=0;save()
   }else if(paused)wake();
-  else{frameT=0;resize();render()}
+  else{frameT=0;resize();refreshLivingPanel();render()}
  }
  pc.on('background',background);
  function checkPost(){

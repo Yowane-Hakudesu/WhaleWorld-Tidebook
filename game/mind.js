@@ -94,6 +94,7 @@ function think(){
 function startTrip(id,rush=false){
  if(!auto||healthState()||!places[id]||id==='bed'&&S.wakeGrace>clock())return;
  previous=id;
+ if(!rush&&prefs.shellWalk&&coastalWalk(id,true))return;
  const o=places[id],dx=o.gx-hero.x,dy=o.gy-hero.y;
  if(rush&&map.id===o.map&&Math.hypot(dx,dy)>2.5&&S.hp>20){
   rushGoal=id;sprint(o.gx,o.gy,true);return
@@ -112,7 +113,7 @@ function applyPlan(result,task){
  startTrip(goal,result.rush===true);show('溟月　'+S.thought,5100)
 }
 function snack(){
- if(cake){cake--;nourish(55)}else if(S.berry){S.berry--;nourish(25)}else return false;
+ if(cake&&preferredSnack()!=='berry'){cake--;nourish(55,'cake')}else if(S.berry){S.berry--;nourish(25,'berry')}else return false;
  log('溟月坐下来吃了点心。');playPose('sit',3800);return true
 }
 function meetFriend(id){
@@ -158,7 +159,7 @@ function worldTick(){
   return true
  }
  if(fullness()<25&&snack()){quietStop();return true}
- if(letterAuto()||actWish())return true;
+ if(letterAuto()||tryLiving()||actWish())return true;
  if(now<letterRetry&&now<stopAt&&(S.letters.job?.auto||S.letters.free&&S.letters.shopping?.paid))return true;
  return think()
 }

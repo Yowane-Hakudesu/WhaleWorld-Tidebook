@@ -9,7 +9,7 @@ let nextFold=0;
 // Keep active costumes and release idle sheets after the player has left the wardrobe.
 function foldCloset(){
  if(now<nextFold)return;
- nextFold=now+15000;
+ nextFold=now+15000;forgetLivingArt();
  for(const [key,at] of lastWorn)if(key!=='harborwear'&&now-at>45000){
   closetCache.delete(key);lastWorn.delete(key)
  }

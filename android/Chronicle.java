@@ -71,4 +71,33 @@ final class Chronicle extends SQLiteOpenHelper {
   v.put("star",star);v.put("hidden",hidden?1:0);
   getWritableDatabase().update("log",v,"uid=?",new String[]{uid});
  }
+ // Existing installations already have chronicle.db. Add this isolated table
+ // lazily so that opening old history does not depend on a new album.
+ private SQLiteDatabase albumDb;
+ private synchronized SQLiteDatabase album(){
+  SQLiteDatabase db=getWritableDatabase();
+  if(albumDb!=db){
+   db.execSQL("CREATE TABLE IF NOT EXISTS album(slot INTEGER PRIMARY KEY CHECK(slot BETWEEN 0 AND 12),card TEXT NOT NULL)");
+   albumDb=db;
+  }
+  return db;
+ }
+ String photoRead(int slot){
+  if(slot<0||slot>12)return "";
+  // Keep even a malformed record bounded before it enters a CursorWindow.
+  String sql="SELECT CASE WHEN length(card) BETWEEN 1 AND CAST(? AS INTEGER) THEN card ELSE '!' END FROM album WHERE slot=?";
+  try(Cursor c=album().rawQuery(sql,new String[]{slot==12?"128":"96000",Integer.toString(slot)})){
+   return c.moveToFirst()?c.getString(0):"null";
+  }
+ }
+ boolean photoWrite(int slot,String value){
+  if(slot<0||slot>12||value==null||value.isEmpty()||value.length()>(slot==12?128:96000))return false;
+  if("null".equals(value)){
+   album().delete("album","slot=?",new String[]{Integer.toString(slot)});
+   return true;
+  }
+  ContentValues row=new ContentValues();
+  row.put("slot",slot);row.put("card",value);
+  return album().replaceOrThrow("album",null,row)==slot;
+ }
 }

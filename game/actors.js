@@ -22,7 +22,9 @@ function motion(id){
 function actor(x,y,id,face){
  const m=motion(id),me=id==='me';
  if(me&&spiritReturn(x,y))return;
- if(me&&drawReaction(ctx,sceneAct(),x,y)){if(!S.danger&&!condition&&!stunned()&&now>=dressingUntil)drawHeld(x,y,face);return}
+ const reaction=me?sceneAct():-1;
+ if(me&&reaction===1&&livingMoment?.waking&&morningFace?.grumpy&&now<morningFace.end&&paintLivingActor(x,y,face))return;
+ if(me&&drawReaction(ctx,reaction,x,y)){if(!S.danger&&!condition&&!stunned()&&now>=dressingUntil)drawHeld(x,y,face);return}
  if(me&&fear()&&(startled.freeze&&now-startled.at>1300||prefs.model!=='hd')){distress(x,y);return}
  if(me&&!dressIndex()&&(!condition||condition==='sad')&&!m.k&&m.poseNow==='brood'){restSprite(5,x,y,39);return}
  if(me&&condition==='ghost'){spirit(x,y);return}
@@ -33,6 +35,7 @@ function actor(x,y,id,face){
   }
   return
  }
+ if(me&&paintLivingActor(x,y,face))return;
  if(prefs.model!=='hd'||!fullActor(x,y,id,face,m)){
  ctx.save();ctx.translate(x,y);
  if(m.fall){ctx.translate(-m.k.sign*16*m.fall,-9*m.fall);if(m.hurt)ctx.translate(Math.sin(now/23)*.7,Math.sin(now/19)*.5);ctx.rotate(m.k.sign*m.fall*1.52);face='front'}

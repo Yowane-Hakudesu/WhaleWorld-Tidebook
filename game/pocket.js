@@ -58,7 +58,7 @@ function pocketAction(k,id){
  }
  if(k==='eat'&&id==='berry'&&n){
   if(healthState())return care();
-  changeStock(id,-1);nourish(12);log('吃了一颗海莓。');refreshHud();return bag()
+  changeStock(id,-1);nourish(12,'berry');log('吃了一颗海莓。');refreshHud();return bag()
  }
  const uses={fish:'stew',flour:'bake',fragment:'exhibit',shell:'window',mail:S.mail,pearl:'craft',basket:'berry',rod:'spot'};
  let use='';
@@ -125,7 +125,7 @@ function wakeReaction(){
  resting.called=true;
  const grumpy=now-resting.at>2000&&(S.energy<32||Math.random()<.32);
  morningFace={grumpy,end:now+4200};
- const line=grumpy?'唔……我的梦还差一点点就做完了。':'醒啦，尾巴还压在被子里呢。';
+ const line=grumpy?'唔……差一点就梦完啦。':'醒啦，尾巴还压在被子里呢。';
  if(grumpy)mood(-2);
  speak('me',line,5100);storeEntries([entry('note','me',line)])
 }

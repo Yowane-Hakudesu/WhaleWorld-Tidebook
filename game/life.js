@@ -20,6 +20,7 @@ function save(){
  nextSave=now+5000
 }
 function wake(){
+ stopPersonal();livingMoment=null;
  if(letterRoute){letterRoute=null;todo=[];path=[];walking=false;action=""}
  paused=false;nextRecall=nextIsland=0;dayScene=dayRoute=null;nextSearch=0;solace=greeting=null;rescue=null;resting=null;$('restBar').hidden=true;guest=startled=lift=flight=bedtime=null;voicesOnMap.clear();let d=null;
  try{d=JSON.parse(native?native.load():localStorage.getItem('whale.town1'))}catch{}
@@ -37,24 +38,25 @@ function wake(){
    show('离开期间 · '+note,6500);save()
   }
  }else{daily();initCare();initDays()}
- loadTravel();loadIsland();initLetters();syncCottages();migrateArchive();
+ loadTravel();loadIsland();initLetters();initHomeLife();initOwnWish();initPhotoBook();syncCottages();migrateArchive();
  aiError=S.aiError||'';
  checkCare(false);
  if(condition)show(stateText[condition]+'，点上方状态栏查看。',5300);
  if(prefs.model==='hd')loadCast();if(auto)startCompany();follow();prefs.notify=!!(native&&native.notificationsOn());
- refreshHud();save()
+ refreshHud();refreshLivingPanel();save()
 }
-function sleepGame(){if(!paused){if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
+function sleepGame(){if(!paused){cancelShutter();stopPersonal();if(sheet.dataset.open==='concert')closePanel();resetFingers();landTraveler();if(flight)land();abandonPlan();save();paused=true;frameT=0}}
 window.addEventListener('pagehide',sleepGame);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
+  stopPersonal();
   if(window.whalePC&&prefs.notify){
    resetFingers();landTraveler();if(flight)land();abandonPlan();
    if(sheet.dataset.open==='concert')closePanel();
    frameT=0;save()
   }else sleepGame()
  }else if(paused)wake();
- else if(window.whalePC){frameT=0;resize();render()}
+ else if(window.whalePC){frameT=0;resize();refreshLivingPanel();render()}
 });
 function count(k,n=1){daily();S.counts[k]=(S.counts[k]||0)+n;S.daily[k]=(S.daily[k]||0)+n}
 function earn(n){cash+=n;S.earned+=n}
@@ -120,7 +122,7 @@ function cool(k,seconds){
 }
 function emote(id,v){S.moods[id]=v;reactionUntil[id]=now+2600}
 function playPose(key,ms=1450){pose=key;poseEnd=now+ms}
-function poseName(){if(fear())return startled.freeze?'装死中':'吓得发抖';if(resting)return restName();return now<poseEnd?({water:'浇菜',brood:'想静一静',gather:'弯腰拾取',rest:'休息中',jump:'好开心',wave:'打招呼',work:'忙着呢',fish:'在钓鱼',seaView:'坐着看海',listen:'听喷泉的声音',write:'在写小本子',sit:'坐着听风',down:'晕乎乎的'})[pose]:''}
+function poseName(){if(fear())return startled.freeze?'装死中':'吓得发抖';if(resting)return restName();const life=livingIndex[livingPose()];if(life)return life.label;return now<poseEnd?({water:'浇菜',brood:'想静一静',gather:'弯腰拾取',rest:'休息中',jump:'好开心',wave:'打招呼',work:'忙着呢',fish:'在钓鱼',seaView:'坐着看海',listen:'听喷泉的声音',write:'在写小本子',sit:'坐着听风',down:'晕乎乎的'})[pose]:''}
 function activity(id){
  if(map.lantern&&id==='album'+map.lantern)return residenceSign(map.lantern);
  if(id.startsWith('deco'))return enjoyDecor(+id.slice(4));
@@ -164,7 +166,7 @@ function activity(id){
  case 'sell':{const value=S.fish*30+S.pearl*38;if(value){S.fish=S.pearl=0;earn(value);log('在鱼市卖掉鱼和珍珠 ＋'+value+' 枚')}else show('带鱼和珍珠来卖吧，鱼市收价比集市高。');break}
  case 'stew':if(S.fish){S.fish--;playPose('work');mood(6,16);earn(42);log('卖出鲜鱼汤，给自己留一碗。＋42 枚')}else show('还缺一条鱼，去海钓台试试。');break;
  case 'picnic2':case 'picnic':if(!cake){show('带一块蛋糕到野餐桌来。');break}
- cake--;count('picnic');bond('lulu',4);nourish(36);mood(6,6);playPose('sit',3200);log('分了海莓蛋糕，露露给你留了最甜的一块。');break;
+ cake--;count('picnic');bond('lulu',4);nourish(36,'cake');mood(6,6);playPose('sit',3200);log('分了海莓蛋糕，露露给你留了最甜的一块。');break;
  case 'bath':case 'bed':beginRest(id);break;
  case 'spring':playPose('gather',2300);mood(0,8);log('舀了一捧清凉的山泉水。');break;
  case 'table':playPose('write',4400);if(!auto){show('写下几句话，点这里看小本子。',4350);$('hint').disabled=false;$('hint').dataset.journal='yes'}else log('在日记里画了两条鱼。');break;
@@ -184,7 +186,7 @@ function arrive(){
  if(maps[id]){transit(maps[id],6,12,'back');if(id==='shop'&&!auto&&!todo.length&&condition!=='ghost')fair()}
  else if(o.type==='exit'){const z=places[map.id];transit(town,z.gx,z.gy,'front')}
  else if(condition==='ghost'){ghostArrive(o);save();return}
- else if(receiveLetter(o))return;
+ else if(personalArrival(o)||receiveLetter(o))return;
  else if(dayArrival(o))return;
  else if(o.type==='npc'&&S.danger&&auto){launchRescue(0,true);save();return}
  else if(o.type==='npc'&&solace?.id===id){confide(o);save();return}
@@ -275,6 +277,7 @@ function update(dt){
  for(const o of walkers)if(o.surprised&&now>=o.surprised){o.surprised=0;emote(o.id,0)}
  if(knock&&now>=knock.end){knock=null;emote('me',0);stopAt=now+1400;save()}
  if(lift?.passenger||roadAir){/* Keep the camera on the carried traveler. */}
+ else if(personalTrip&&personalTick(dt)){/* Pause or settle only the matching visit. */}
  else if(dash)tickDash(dt);
  else if(walking&&!(stunned()&&knock.shake)){
   let d=dt*(map===town&&weather==='大雾'?.82:1)*((activeGood('soda')?1.24:1)*(activeGood('plum')?.77:1))*(condition==='ghost'?1.4:recovering()?.62:troubled()?.8:1)*(auto?3.1:(prefs.pace>1?6.3:3.75));

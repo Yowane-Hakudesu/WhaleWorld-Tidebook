@@ -1,11 +1,11 @@
-![溟月和八位街坊在栈桥上迎接你](images/cover.png)
+![Whale World · 潮汐手账｜溟月和八位街坊在栈桥上迎接你](images/cover.png)
 
-# Whale World · 潮汐手账
+<h1 align="center">Whale World<br>潮汐手账</h1>
 
 <p align="center">
   <strong>和鲸鱼娘溟月一起，在跟着本地时间生活的海岛上住下来。</strong><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.3/WhaleWorld-1.5.3-Windows.zip"><strong>下载 Windows x64 · ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.3/WhaleWorld-1.5.3.apk"><strong>下载 Android · APK</strong></a><br>
-  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.3">正式版 v1.5.3</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">历代下载</a>　·　<a href="BUILD.md">自己构建</a>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.4/WhaleWorld-1.5.4-Windows.zip"><strong>Windows ZIP</strong></a>　｜　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/download/v1.5.4/WhaleWorld-1.5.4.apk"><strong>Android APK</strong></a><br>
+  <a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases/tag/v1.5.4">v1.5.4</a>　·　<a href="SHA256SUMS">校验值</a>　·　<a href="https://github.com/Yowane-Hakudesu/WhaleWorld-Tidebook/releases">往期</a>　·　<a href="BUILD.md">构建</a>
 </p>
 
 <img align="right" width="32%" src="images/mingyue.gif" alt="溟月在鲸鱼广场的喷泉前眨眼、呼吸和摆尾">
@@ -102,7 +102,21 @@
 
 在 **鲸湾生活** 布置家具。蓝白女仆装、柠檬雨衣、星星睡衣和海风浴衣都能试穿。忙完可以泡温泉、午睡，夜里上床后还能翻身、叫醒或 **入梦**，在梦中群岛收集星贝。
 
-想睡个好觉，试试换上星星睡衣，点床再点「翻身」。早上把她叫醒，看看她是先揉眼睛，还是想再赖一下床。
+打开 **头像 → 她的生活**。梳洗、挑想买的东西，或在海边按下快门。电脑上也能按 **H** 进入，按 **P** 翻相册。
+
+<p align="center">
+ <img width="31%" src="images/living-390.png" alt="她的生活">
+ <img width="31%" src="images/card-320.png" alt="溟月送你的贝壳信">
+ <img width="31%" src="images/v154-photo-detail.png" alt="鲸歌极夜留影">
+</p>
+
+- **早安，溟月**　睡醒可能抱着枕头、顶着乱发，或半夜起来捧杯水。早晨在家时她有时会叠被子、擦窗子。你也能陪她一起收拾。进动作册试试四套衣服，每套有 36 个日常姿态。
+- **今天想吃什么**　近七天吃过的东西会影响她的口味，连吃三次可能会想换一换。问问她“你最近喜欢吃什么？”。
+- **给自己的小心愿**　攒零钱买邮票、发带、海图或果酱。走到杂货铺，核价付款，提着纸袋走回家。放上日记桌后，她会画一张小画签送你。途中停下也能继续带回家，收过的画签随时可以重读。
+- **绕个小弯**　回小屋或去灯塔之前，到月牙海滩顺路拾一枚贝壳。找到了，再接着走。
+- **海岛相册**　站稳后拍下小镇。每张都有时间、地点、天气和她的短句。照片只留在本机，最多 12 张，可珍藏，满了不会覆盖。只取游戏场景，不用摄像头，也不截桌面和聊天框。
+
+想让她自己买小物、顺路拾贝或遇到奇景时随拍，可以分别开启。三个开关默认关闭。
 
 ![小屋里的揉眼、睁眼、仰睡和侧睡](images/bedwear150.png)
 
@@ -141,11 +155,12 @@
 | 空格、F、滚轮 | 自己逛或接手、回到溟月、缩放地图 |
 | B、C、M、J | 背包、聊天、地图、小本子 |
 | R、L、N、T | 居民册、小镇生活、街角来信、天气手账 |
+| H、P | 她的生活、海岛相册 |
 | Tab、F9、F11、Esc | 收起侧栏、置顶小窗、全屏、收起面板 |
 
 开启 **后台陪伴** 后最小化，托盘里会继续过日子。点通知或托盘图标回到小镇。到访、奇景、心事和求助有不同的通知表情，可以单独静音。点窗口关闭按钮退出。
 
-**Android 10 及以上**　安装 APK（构建 10511）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
+**Android 10 及以上**　安装 APK（构建 10513）。拖动地图，双指缩放，长按抱起。大幅摇动手机和来回晃动电脑窗口都能触发反应，可在设置中关闭。已有同签名版本请直接覆盖升级，不要卸载或清除数据。
 
 <a id="local"></a>
 ## 在线 AI 与本机存档

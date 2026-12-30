@@ -5,6 +5,11 @@ const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=requi
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  // Hold the later script until a genuine early image event, even when
+  // parallel launches make the preload scanner run far ahead of the parser.
+  let release;
+  const firstImage=new Promise(resolve=>{release=resolve});
+  await page.exposeFunction('onEarlyImage',()=>release());
   await page.addInitScript(()=>{
    window.earlyLoads=0;
    const draw=CanvasRenderingContext2D.prototype.drawImage;
@@ -17,12 +22,15 @@ const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=requi
    window.Image=class extends ImageClass{
     constructor(...args){
      super(...args);
-     this.addEventListener('load',()=>{if(typeof window.drawReaction==='undefined')window.earlyLoads++})
+     this.addEventListener('load',()=>{if(typeof window.drawReaction==='undefined'&&++window.earlyLoads===1)window.onEarlyImage()})
     }
    }
   });
   await page.route('**/firstaid.js',async route=>{
-   await new Promise(resolve=>setTimeout(resolve,1400));await route.continue()
+   let deadline;
+   try{await Promise.race([firstImage,new Promise(resolve=>{deadline=setTimeout(resolve,12000)})])}
+   finally{clearTimeout(deadline)}
+   await route.continue()
   });
   await page.goto(pathToFileURL(path.resolve(__dirname,'../game/index.html')).href);
   await page.waitForFunction(()=>castReady&&window.portraitDrawn);

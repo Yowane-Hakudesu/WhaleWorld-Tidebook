@@ -1,0 +1,61 @@
+/* Cream paper and enamel panels. Canvas sizes here override the map canvas defaults. */
+#phone #sheet :is(canvas.livingFigure,canvas.lifeGood){position:static;inset:auto;display:block;flex:none;pointer-events:none;image-rendering:auto;border:0;background:none;margin:0;padding:0;border-radius:0;height:auto;box-shadow:none}
+#phone #sheet canvas.livingFigure{width:76px}
+#phone #sheet canvas.lifeGood{width:43px}
+#phone #sheet :is(.lifeLink,.lifeTile){display:flex;gap:10px;width:100%;align-items:center;justify-content:flex-start;margin:11px 0;padding:9px 13px 9px 4px;min-width:0;color:#19465e;text-align:left;font-size:16px;line-height:1.45;border:1px solid #ae804e;border-radius:14px;box-shadow:inset 0 0 0 3px #fff9,0 3px #b27f52;background:linear-gradient(110deg,#ffe9b5,#fff8dc 75%)}
+#phone #sheet :is(.lifeLink,.lifeTile) small{display:block;font-size:12px;line-height:1.54;color:#65442f;margin:2px 0 0;font-weight:500}
+#phone #sheet :is(.lifeLink,.lifeTile) i{margin-left:auto;line-height:1;font:700 23px/1 Georgia;color:#956039}
+#phone #sheet :is(.lifeLink,.lifeTile) span{min-width:0}
+#phone #sheet .lifeLink{padding-block:3px;background:linear-gradient(125deg,#205578,#246d77 70%,#39868a);color:#fff0b5;border-color:#18405b;box-shadow:inset 0 0 0 2px #73bbbf77,0 3px #18394f;margin-top:13px}
+#phone #sheet .lifeLink small{color:#e6fff4}
+#phone #sheet .lifeLink i{color:#fff3cf}
+#phone #sheet .lifeLink canvas{width:68px}
+#phone #sheet .lifeTiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:14px 0}
+#phone #sheet .lifeTile{margin:0;min-height:90px}
+#phone #sheet .lifeTile canvas{width:min(29%,104px)}
+#phone #sheet .lifeHouse{background:linear-gradient(112deg,#b9e0df,#eef7e8);border-color:#77a5a6;box-shadow:inset 0 0 0 3px #fff9,0 3px #82a6a5}
+#phone #sheet .lifePhoto{background:linear-gradient(110deg,#194074,#2b6984);border-color:#23435a;color:#ffe8ad;box-shadow:inset 0 0 0 2px #74bcd455,0 3px #19344a}
+#phone #sheet .lifePhoto :is(small,i){color:#dcfff4}
+#phone #sheet .lifeLooks{background:linear-gradient(110deg,#e3d9f4,#fff5ef);border-color:#a898af;box-shadow:inset 0 0 0 3px #fff9,0 3px #ac959d}
+#phone #sheet :is(.livingTop,.lifePause,.lifeCaption){display:flex;gap:6px;align-items:center;justify-content:space-between;min-width:0;margin:12px 0;color:#23526a}
+#phone #sheet .livingTop{padding:5px 0 9px;border-bottom:1px dashed #999f8e}
+#phone #sheet .livingTop small{margin:0;font-size:11px}
+#phone #sheet .livingTop b{display:block;font-size:15px;line-height:1.4}
+#phone #sheet .lifeTrinkets{display:flex;gap:3px;margin-left:auto}
+#phone #sheet .lifeTrinkets span{display:grid;place-items:center;width:clamp(28px,8vw,43px);aspect-ratio:1;background:#fefffb;border:1px solid #cfbf98;border-radius:9px}
+#phone #sheet .lifeTrinkets canvas{width:85%;opacity:.43;filter:saturate(.28)}
+#phone #sheet .lifeTrinkets .planned{background:#fff1cb;border-color:#ec9e40}
+#phone #sheet .lifeTrinkets :is(.placed,.planned) canvas{opacity:1;filter:none}
+#phone #sheet .lifeFoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+#phone #sheet .lifeFoot button{text-align:center;font-size:14px;min-width:0;padding:7px 2px}
+#phone #sheet .lifePause{padding:7px 8px;border-radius:10px;background:#e2f3ec;font-size:13px;flex-wrap:wrap}
+#phone #sheet .lifePause button{font-size:13px;padding:6px 9px;min-height:34px}
+#phone #sheet :is(.lifeTabs,.lifeGrid,.lifeControls){display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr));margin:13px 0}
+#phone #sheet :is(.lifeTabs,.lifeControls) button{padding:6px 1px;min-height:38px;min-width:0;text-align:center;line-height:1.4;font-size:14px}
+#phone #sheet .lifeControls{grid-template-columns:repeat(3,minmax(0,1fr))}
+#phone #sheet .lifeTabs .picked{color:#fffbe8;background:linear-gradient(#328c95,#176b79);border:1px solid #13465a;border-radius:10px;box-shadow:0 2px #215269}
+#phone #sheet .lifeCaption{font-size:12px}
+#phone #sheet .lifeCaption b{font-size:15px}
+#phone #sheet button.lifePose{padding:3px 0 5px;font-weight:bold;font-size:clamp(11px,3vw,14px);min-width:0;line-height:1.6;border:1px solid #d5bb92;border-radius:10px;background:linear-gradient(#fffdf3,#faebc8);color:#604331;box-shadow:0 2px #a1856244;margin:0}
+#phone #sheet .lifePose canvas{width:100%;max-width:154px;margin:auto}
+#phone #sheet .lifeStudy{margin:12px 0;border:1px solid #85a2ae;border-radius:16px;background:radial-gradient(ellipse 18% 3% at 45% 95%,#48756849 45%,transparent 100%),linear-gradient(#b9dce6,#e7f4e2)}
+#phone #sheet canvas#lifeStudy{margin:auto;width:100%;max-width:min(440px,52vh)}
+#phone #sheet [data-state=error]{cursor:pointer}
+#phone #sheet canvas.wishPrint{box-sizing:border-box;position:static;inset:auto;width:100%;height:auto;display:block;max-width:540px;border:6px solid #fffbef;border-radius:5px;background:#ffefbc;box-shadow:0 3px 6px #57453342;margin:12px auto;image-rendering:auto}
+#phone #sheet .goodsRow canvas.lifeGood{width:40px}
+#phone #sheet .postCard header canvas.livingFigure{width:min(25%,85px)}
+#phone #sheet .pb canvas.livingFigure{width:min(34%,104px)}
+#phone #sheet :is(.lifeLink,.lifeTile,.lifePose):hover{filter:brightness(1.04)}
+@media(max-width:360px){
+ #phone #sheet :is(.lifeLink,.lifeTile){gap:5px;font-size:15px}
+ #phone #sheet .lifeTile{min-height:82px}
+ #phone #sheet .lifeGrid{gap:5px}
+ #phone #sheet .lifeTrinkets{display:grid;grid-template-columns:1fr 1fr}
+ #phone #sheet .lifeTrinkets span{width:25px}
+}
+@media(min-width:800px){
+ #phone #sheet .lifeTile{min-height:104px}
+ #phone #sheet .lifeTile :is(b){font-size:18px}
+ #phone #sheet .lifeTile small{font-size:14px}
+ #phone #sheet .lifeGrid{gap:10px}
+}

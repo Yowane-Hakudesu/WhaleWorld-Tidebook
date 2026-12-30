@@ -25,6 +25,22 @@ async function test(){
  assert.equal(drag([0,180,360,550,710]),0);
  assert.equal(drag([0,22,0,25,0,26]),0);
  const db=require('./store.cjs')(':memory:');
+ for(const slot of [0,11,12]){
+  const card='x'.repeat(slot===12?128:96000);
+  assert.equal(db.photoRead(slot),'null');
+  assert.equal(db.photoWrite(slot,card),true);
+  assert.equal(db.photoWrite(slot,card+'x'),false);
+  assert.equal(db.photoRead(slot),card);
+  assert.equal(db.photoWrite(slot,'null'),true);
+  assert.equal(db.photoRead(slot),'null')
+ }
+ for(const slot of [-1,0.5,'0',13]){
+  assert.equal(db.photoRead(slot),'');
+  assert.equal(db.photoWrite(slot,'x'),false)
+ }
+ assert.equal(db.photoWrite(1,'{"line":"小岛随拍"}'),true);
+ assert.deepEqual(JSON.parse(db.list('{"query":"小岛随拍"}')),[]);
+ assert.equal(db.get('album'),undefined);
  const rows=['潮汐','贝壳','鲸鱼'].map((body,i)=>({body,uid:String(i),stamp:10+i,kind:'chat',actor:i<2?'me':'rin'}));
  const list=q=>JSON.parse(db.list(JSON.stringify(q))).map(r=>r.body);
  db.insert(JSON.stringify(rows));db.insert(JSON.stringify(rows));

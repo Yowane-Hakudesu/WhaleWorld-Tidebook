@@ -71,10 +71,10 @@ function restTick(){
    if(S.book.date===localDate(clock()))curateDiary()
   }
   r.duration=t+Math.max(0,S.slumber.until-clock())+1200;
-  if(clock()>=S.slumber.until){finishSleep(true);r.scheduled=false;save()}
+  if(clock()>=S.slumber.until){r.wakeCause=S.slumber.kind==='夜眠'?'morning':'nap';finishSleep(true);r.scheduled=false;save()}
  }
  if(bed&&!r.scheduled&&sheet.dataset.open==='dream')r.duration=Math.max(r.duration,t+3100);
- if(t>=r.duration){endRest();return}
+ if(t>=r.duration){endRest();if(bed)livingWake(r.wakeCause||'rest');return}
  if(!r.earned&&t>=(bed?4800:bath?4000:1900)&&t<r.duration-1300){
   r.earned=true;if(r.scheduled&&S.slumber)S.slumber.earned=true;
   const dim=troubled(),key=bed?'sleepBonus':bath?'bathBonus':'benchBonus';
@@ -96,6 +96,7 @@ function turnInBed(){
  resting.duration=Math.max(resting.duration,now-resting.at+5500);save()
 }
 function rise(){
+ if(resting?.o.id==='bed')resting.wakeCause??=resting.scheduled?'called':'rise';
  wakeReaction();
  if(resting?.scheduled){finishSleep(false);resting.scheduled=false;save()}
  if(resting)resting.duration=Math.min(resting.duration,now-resting.at+(resting.o.id==='bed'?1200:1500))

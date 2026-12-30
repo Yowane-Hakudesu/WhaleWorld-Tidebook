@@ -12,9 +12,36 @@ const errands=[
 const boardName=id=>people[id][0];
 const errandSite=id=>places[id].map==='town'?places[id].label:maps[places[id].map].name;
 let letterRoute=null,letterRetry=0;
+// Older worlds can have a balance without a ledger, or a gift SKU no
+// longer sold. Preserve valid receipts and never reauthorize either auto buyer
+// on the basis of incomplete wallet data.
 function initLetters(){
- const b=S.letters??={day:'',posted:[],done:[],job:null,pocket:0,book:[],gifts:0,free:false,shopping:null};
- b.replies??={};b.volunteer??=false;
+ const record=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ const count=v=>Number.isSafeInteger(v)&&v>=0;
+ const date=v=>count(v)&&v<=8640000000000000;
+ const index=i=>Number.isInteger(i)&&i>=0&&i<errands.length;
+ const indices=a=>Array.isArray(a)?[...new Set(a.filter(index))]:[];
+ const b=record(S.letters)?S.letters:(S.letters={});
+ const lines=Array.isArray(b.book)?b.book.filter(r=>record(r)&&date(r.at)&&typeof r.text==='string'&&Number.isSafeInteger(r.amount)).slice(0,16):[];
+ const g=b.shopping;
+ let incomplete=!count(b.pocket)||!Array.isArray(b.book)||b.book.length!==lines.length;
+ if(!count(b.pocket))b.pocket=0;
+ b.book=lines;
+ for(const key of ['gifts','finished','delivered'])if(!count(b[key]))b[key]=0;
+ if(g!=null&&(!record(g)||!residentKeys.includes(g.who)||!['stamp','ribbon','jam','chart'].includes(g.item)||!count(g.paid))){
+  // A damaged receipt is evidence, never a second debit or an automatic refund.
+  b.unmatchedGift={who:typeof g.who==='string'?g.who.slice(0,32):'',item:typeof g.item==='string'?g.item.slice(0,48):'',paid:count(g.paid)?g.paid:0,at:date(g.at)?g.at:0};
+  b.shopping=null;incomplete=true
+ }
+ b.shopping??=null;
+ if(incomplete&&record(S.ownWish))S.ownWish.enabled=false;
+ b.free=!incomplete&&b.free===true;b.volunteer=b.volunteer===true;
+ if(!record(b.job)||!index(b.job.i))b.job=null;
+ b.posted=indices(b.posted);b.done=indices(b.done);
+ if(typeof b.day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(b.day))b.day='';
+ const replies=record(b.replies)?b.replies:{};
+ b.replies=Object.fromEntries(Object.entries(replies).filter(([k,v])=>
+  String(+k)===k&&index(+k)&&record(v)&&date(v.first)&&date(v.last)&&count(v.count)));
  letterRoute=null;letterRetry=now+18000;
  resetStroll();refreshBoard();return b
 }
@@ -32,6 +59,7 @@ function refreshBoard(){
 }
 function pocketLine(text,amount=0){
  const b=S.letters;
+ if(!Array.isArray(b.book))b.book=[];
  b.pocket+=amount;
  b.book.unshift({at:clock(),text,amount});b.book.length=Math.min(16,b.book.length)
 }

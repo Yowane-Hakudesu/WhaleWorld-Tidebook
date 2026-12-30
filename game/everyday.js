@@ -174,7 +174,7 @@ function everydayTick(){
  if(!b.plan.done&&b.plan.kind==='wind'&&wind)wishProgress('window');
  if(offering&&now>=offering.end)offering=null;
  if(sideTalk&&now>=sideTalk.end)sideTalk=null;
- if(!sheet.hidden||condition||S.swim||resting||stunned()||lift||flight||fear()||rescue||meeting||greeting?.until>now||dayScene)return;
+ if(personalTrip||livingPose()||!sheet.hidden||condition||S.swim||resting||stunned()||lift||flight||fear()||rescue||meeting||greeting?.until>now||dayScene)return;
  if(!walking&&!dash&&!guest){
   if(now>=nextIdle&&now>=poseEnd){
    const n=S.energy<30?8:[10,11,8,9][(b.idles||0)%4];b.idles=(b.idles||0)+1;
@@ -288,7 +288,7 @@ function openNotebook(tab='wish',id){
  const card=html=>'<article class="dayCard">'+html+'</article>';let html='';
  if(tab==='wish'){
   const status=healthState();
-  html=card('<small>'+locationName()+'　·　溟月在想</small><h3>'+esc(everydayThought())+'</h3><p>'+(status?'等好起来，再接着完成心愿。':p.done?'心愿已完成':(p.kind==='pie'?'采海莓 → 磨面粉 → 烤派':p.kind==='wind'?'捡贝壳 → 回家挂风铃':p.line))+'</p>'+
+  html=livingLink()+card('<small>'+locationName()+'　·　溟月在想</small><h3>'+esc(everydayThought())+'</h3><p>'+(status?'等好起来，再接着完成心愿。':p.done?'心愿已完成':(p.kind==='pie'?'采海莓 → 磨面粉 → 烤派':p.kind==='wind'?'捡贝壳 → 回家挂风铃':p.line))+'</p>'+
    (status?btn('care',status==='ghost'?'去复活':'照顾溟月','major'):p.done?'':btn('book/go','一起去 · '+places[wishStep()].label,'major')))+
    '<small>已完成 '+b.wins+' 个心愿。开启「自己逛」后她会找空闲时间出门。「陪我发呆」只在附近行动。</small>'+
    '<h3>今天的小事</h3>'+btn('letters/day','时光轴')+btn('archive/event','全部足迹')+b.events.slice(-4).reverse().map(e=>'<p class="paper">'+when(e.at)+'　'+esc(e.note)+'</p>').join('');
